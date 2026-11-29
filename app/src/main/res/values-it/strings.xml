@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Music Bridge</string>
+    <string name="intro">Ponte sperimentale verso Amazon Music. Configura e prova a macchina ferma.</string>
+    <string name="setup">1. Abilita l’accesso alla sessione multimediale.\n2. Apri Amazon Music e avvia un brano una volta.\n3. Abilita i metadati online per i comandi vocali ricevuti come solo testo.\n4. In Android Auto, se necessario consenti le origini sconosciute nelle impostazioni sviluppatore, poi apri Music Bridge.</string>
+    <string name="access_button">Abilita accesso alla sessione</string>
+    <string name="access_explanation">Android richiede l’accesso ampio alle notifiche per trovare e controllare la sessione musicale di un’altra app. Music Bridge lo usa solo per Amazon Music e non legge i messaggi delle notifiche. Puoi revocarlo nelle stesse impostazioni. Alcune versioni Android richiedono prima «Consenti impostazioni con limitazioni» nel menu Informazioni app.</string>
+    <string name="settings_button">Apri impostazioni</string>
+    <string name="open_amazon">Apri Amazon Music</string>
+    <string name="install_amazon">Installa prima Amazon Music.</string>
+    <string name="metadata_option">Abilita identificazione online di titolo e artista</string>
+    <string name="metadata_explanation">Facoltativo, disattivato inizialmente. Se mancano titolo e artista separati, il testo della ricerca viene inviato via HTTPS al catalogo pubblico iTunes di Apple (catalogo italiano). Apple riceve il tuo indirizzo IP. Nessun audio, credenziale Amazon o account Apple viene inviato. La riproduzione resta in Amazon Music. I risultati incerti vengono rifiutati.</string>
+    <string name="voice_phrase">Frase italiana verificata:\n«Chiedi a Music Bridge di riprodurre Poker Face di Lady Gaga».</string>
+    <string name="limitations">Gemini può rifiutare di inviare il comando a questa app. Il ponte non può correggere un comando che non riceve. Verificato con telefono reale e simulatore ufficiale Android Auto; non ancora verificato in auto. Riproduci senza una nuova ricerca viene rifiutato; riprendi da Amazon Music.</string>
+    <string name="manual_intro">Prova facoltativa dal telefono: compila entrambi i campi. Questi campi non scelgono il brano richiesto da Android Auto.</string>
+    <string name="title_hint">Titolo del brano</string>
+    <string name="artist_hint">Artista</string>
+    <string name="test_button">Prova questa richiesta</string>
+    <string name="share_report">Condividi rapporto diagnostico locale</string>
+    <string name="report_warning">Il rapporto contiene ricerche musicali, artisti, orari e identificativi delle app. Controllalo nell’app scelta prima di inviarlo. Nessun invio automatico.</string>
+    <string name="clear_report">Cancella rapporto e ultima richiesta</string>
+    <string name="documentation">Documentazione e codice sorgente</string>
+    <string name="no_activity">Nessuna app disponibile per questa azione.</string>
+    <string name="require_fields">Inserisci titolo e artista.</string>
+    <string name="bridge_unavailable">Ponte non pronto. Riapri Music Bridge e riprova.</string>
+    <string name="no_request">Nessuna richiesta ricevuta dal ponte.</string>
+    <string name="no_metadata">Metadati non disponibili</string>
+    <string name="current_track">Amazon dichiara: %1$s\nCodice stato: %2$s (3 riproduzione, 2 pausa). I metadati non certificano l’audio ascoltato.</string>
+    <string name="no_session">Nessuna sessione Amazon. Apri Amazon Music e avvia un brano.</string>
+    <string name="need_access">Accesso alla sessione non ancora concesso.</string>
+    <string name="access_label">Music Bridge · accesso sessione musicale</string>
+    <string name="car_help">Chiedi un brano a Gemini</string>
+    <string name="car_subtitle">Chiedi a Music Bridge di riprodurre titolo e artista</string>
+</resources>

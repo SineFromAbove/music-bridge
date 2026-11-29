@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.sinefromabove.musicbridge'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.sinefromabove.musicbridge'
+        minSdk 30
+        targetSdk 36
+        versionCode 8
+        versionName '0.4.0-beta.1'
+        testInstrumentationRunner 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'
+    }
+    buildFeatures { buildConfig = true }
+    signingConfigs {
+        release {
+            if (System.getenv('MUSICBRIDGE_KEYSTORE_PATH')) {
+                storeFile file(System.getenv('MUSICBRIDGE_KEYSTORE_PATH'))
+                storePassword System.getenv('MUSICBRIDGE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MUSICBRIDGE_KEY_ALIAS') ?: 'musicbridge'
+                keyPassword System.getenv('MUSICBRIDGE_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.dev'; versionNameSuffix '-dev' }
+        release { signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.media:media:1.8.0'
+    testImplementation 'junit:junit:4.13.2'
+}

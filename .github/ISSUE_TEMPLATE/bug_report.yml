@@ -1,0 +1,22 @@
+name: Playback or compatibility bug
+description: Report a reproducible issue with Music Bridge
+body:
+  - type: textarea
+    id: versions
+    attributes:
+      label: App and device versions
+      description: Music Bridge, Android, phone model, Android Auto, Amazon Music; real car or Desktop Head Unit. No serial numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Command and observed result
+      description: Exact phrase, bridge callback received or absent, expected and actual song, online metadata enabled or disabled.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Optional redacted report
+      description: Publicly visible. Remove personal data, locations and account information before sharing.

@@ -1,0 +1,198 @@
+package io.github.sinefromabove.musicbridge;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.provider.MediaStore;
+import android.support.v4.media.MediaBrowserCompat;
+import android.support.v4.media.session.MediaControllerCompat;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+/** Explicit on-device integration checks; playback changes are confined to two requested test tracks. */
+public final class BridgeDeviceChecks extends Instrumentation {
+    private MediaBrowserCompat browser;
+    private MediaControllerCompat controller;
+    private Context target;
+    private SharedPreferences prefs;
+    private final StringBuilder report = new StringBuilder();
+    private String error;
+    private Bundle options;
+
+    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); options = arguments; start(); }
+
+    @Override public void onStart() {
+        Bundle result = new Bundle();
+        int code = Activity.RESULT_OK;
+        try {
+            target = getTargetContext();
+            prefs = target.getSharedPreferences("probe", Context.MODE_PRIVATE);
+            verifyGoogleVisibility();
+            connect();
+            catalogHasNoPlayableDefault();
+            rejectGenericPlay();
+            rejectLegacyItem();
+            if (options != null && "true".equals(options.getString("playback"))) {
+                if (amazon() == null) throw new AssertionError("Manca una sessione Amazon leggibile: aprire Amazon e abilitare accesso alle notifiche.");
+                verifyTrack("Bad Romance", "Lady Gaga");
+                verifyTrack("Poker Face", "Lady Gaga");
+                verifyRawTrack("Bad Romance", "Lady Gaga");
+                verifyRawTrack("Poker Face", "Lady Gaga");
+            } else note("Prove audio non eseguite: specificare playback=true per abilitarle esplicitamente.");
+            note("CONTROLLI COMPLETATI");
+        } catch (Exception | AssertionError failure) {
+            code = Activity.RESULT_CANCELED;
+            note("ERRORE: " + failure);
+        } finally {
+            if (browser != null) runOnMainSync(() -> browser.disconnect());
+            result.putString("stream", report.toString());
+            finish(code, result);
+        }
+    }
+
+    private void connect() throws Exception {
+        CountDownLatch ready = new CountDownLatch(1);
+        runOnMainSync(() -> {
+            browser = new MediaBrowserCompat(target, new ComponentName(target, BridgeService.class), new MediaBrowserCompat.ConnectionCallback() {
+                @Override public void onConnected() { ready.countDown(); }
+                @Override public void onConnectionFailed() { error = "Connessione browser fallita"; ready.countDown(); }
+                @Override public void onConnectionSuspended() { error = "Connessione browser sospesa"; ready.countDown(); }
+            }, null);
+            browser.connect();
+        });
+        check(ready.await(15, TimeUnit.SECONDS), "Timeout connessione browser");
+        check(error == null, error);
+        controller = new MediaControllerCompat(target, browser.getSessionToken());
+        note("OK: browser collegato al provider reale");
+        long readyUntil = SystemClock.elapsedRealtime() + 5000;
+        while (!controller.isSessionReady() && SystemClock.elapsedRealtime() < readyUntil) SystemClock.sleep(50);
+        check(controller.isSessionReady(), "Protocollo MediaSessionCompat incompleto: sessione non pronta");
+        note("OK: protocollo MediaSessionCompat completo e sessione pronta");
+    }
+
+    private void verifyGoogleVisibility() throws Exception {
+        int uid = target.getPackageManager().getPackageUid("com.google.android.googlequicksearchbox", 0);
+        String[] packages = target.getPackageManager().getPackagesForUid(uid);
+        boolean found = false;
+        if (packages != null) for (String name : packages)
+            if ("com.google.android.googlequicksearchbox".equals(name)) found = true;
+        check(found, "Il ponte non riesce a verificare l'identità dell'app Google");
+        note("OK: identità dell'app Google visibile e verificabile, uid=" + uid);
+    }
+
+    private void catalogHasNoPlayableDefault() throws Exception {
+        CountDownLatch ready = new CountDownLatch(1);
+        runOnMainSync(() -> browser.subscribe(browser.getRoot(), new MediaBrowserCompat.SubscriptionCallback() {
+            @Override public void onChildrenLoaded(String root, List<MediaBrowserCompat.MediaItem> children) {
+                for (MediaBrowserCompat.MediaItem child : children) if (child.isPlayable()) error = "Il catalogo contiene ancora un brano predefinito riproducibile";
+                ready.countDown();
+            }
+            @Override public void onError(String root) { error = "Caricamento catalogo fallito"; ready.countDown(); }
+        }));
+        check(ready.await(10, TimeUnit.SECONDS), "Timeout catalogo");
+        check(error == null, error);
+        note("OK: nessun brano salvato selezionabile come ripiego");
+    }
+
+    private long forwarded() { return prefs.getLong("bridgeForwardCount", 0); }
+
+    private void rejectGenericPlay() {
+        long before = forwarded();
+        runOnMainSync(() -> controller.getTransportControls().play());
+        SystemClock.sleep(1000);
+        check(before == forwarded(), "PLAY generico ha inoltrato una ricerca");
+        PlaybackStateCompatCheck();
+        note("OK: PLAY senza ricerca viene rifiutato");
+    }
+
+    private void PlaybackStateCompatCheck() {
+        check(controller.getPlaybackState() != null && controller.getPlaybackState().getState() == PlaybackState.STATE_ERROR,
+            "Il ponte non ha segnalato la mancanza della ricerca");
+    }
+
+    private void rejectLegacyItem() {
+        long before = forwarded();
+        runOnMainSync(() -> controller.getTransportControls().playFromMediaId(
+            "musicbridge://saved_request?title=Love+Drug&artist=Lady+Gaga", null));
+        SystemClock.sleep(1000);
+        check(before == forwarded(), "Un ID della vecchia versione ha inoltrato una ricerca");
+        PlaybackStateCompatCheck();
+        note("OK: ID salvato della versione precedente rifiutato");
+    }
+
+    private void verifyTrack(String title, String artist) throws Exception {
+        verifyTrack(title, artist, true);
+    }
+
+    private void verifyRawTrack(String title, String artist) throws Exception {
+        verifyTrack(title, artist, false);
+    }
+
+    private void verifyTrack(String title, String artist, boolean structured) throws Exception {
+        CountDownLatch found = new CountDownLatch(1);
+        String[] id = new String[1];
+        Bundle extras = new Bundle();
+        if (structured) {
+            extras.putString(MediaStore.EXTRA_MEDIA_TITLE, title);
+            extras.putString(MediaStore.EXTRA_MEDIA_ARTIST, artist);
+        }
+        runOnMainSync(() -> browser.search(title + " " + artist, extras, new MediaBrowserCompat.SearchCallback() {
+            @Override public void onSearchResult(String query, Bundle bundle, List<MediaBrowserCompat.MediaItem> items) {
+                if (items == null || items.size() != 1) error = "La ricerca non restituisce una singola richiesta";
+                else id[0] = items.get(0).getMediaId();
+                found.countDown();
+            }
+            @Override public void onError(String query, Bundle bundle) { error = "Ricerca browser non supportata"; found.countDown(); }
+        }));
+        check(found.await(10, TimeUnit.SECONDS), "Timeout ricerca");
+        check(error == null, error);
+        check(id[0] != null && id[0].startsWith("musicbridge-search:"), "La ricerca restituisce un ID predefinito");
+        long before = forwarded();
+        runOnMainSync(() -> controller.getTransportControls().playFromMediaId(id[0], null));
+        long until = SystemClock.elapsedRealtime() + 25_000;
+        String last = "nessun metadato";
+        while (SystemClock.elapsedRealtime() < until) {
+            MediaController amazon = amazon();
+            MediaMetadata metadata = amazon == null ? null : amazon.getMetadata();
+            PlaybackState state = amazon == null ? null : amazon.getPlaybackState();
+            if (metadata != null) {
+                String actualTitle = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+                String actualArtist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+                last = actualTitle + " / " + actualArtist + "; stato=" + (state == null ? "?" : state.getState());
+                if (forwarded() > before && state != null && state.getState() == PlaybackState.STATE_PLAYING
+                    && SearchRequest.sameTitle(title, actualTitle)
+                    && MainActivity.normalized(artist).equals(MainActivity.normalized(actualArtist == null ? "" : actualArtist))) {
+                    note("OK: ricerca " + (structured ? "strutturata" : "solo testo, come Gemini")
+                        + " -> nuovo ID -> Amazon dichiara in riproduzione " + last);
+                    return;
+                }
+            }
+            SystemClock.sleep(500);
+        }
+        throw new AssertionError("Richiesto " + title + " / " + artist + "; osservato " + last);
+    }
+
+    private MediaController amazon() {
+        try {
+            MediaSessionManager manager = (MediaSessionManager) target.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            for (MediaController item : manager.getActiveSessions(new ComponentName(target, SessionAccess.class)))
+                if ("com.amazon.mp3".equals(item.getPackageName())) return item;
+        } catch (SecurityException ignored) {}
+        return null;
+    }
+
+    private static void check(boolean valid, String message) { if (!valid) throw new AssertionError(message); }
+    private void note(String line) {
+        report.append(line).append('\n');
+        Bundle progress = new Bundle(); progress.putString("stream", line + "\n"); sendStatus(1, progress);
+    }
+}
