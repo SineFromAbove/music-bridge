@@ -37,6 +37,17 @@ public final class UiDeviceChecks extends Instrumentation {
                 Drawable icon = activity.getPackageManager().getApplicationIcon(activity.getApplicationInfo());
                 Bitmap bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
                 icon.setBounds(0, 0, 512, 512); icon.draw(new Canvas(bitmap)); save(bitmap, "icon.png");
+                Bitmap round = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+                Canvas roundCanvas = new Canvas(round);
+                android.graphics.Path mask = new android.graphics.Path();
+                mask.addCircle(256, 256, 256, android.graphics.Path.Direction.CW);
+                roundCanvas.clipPath(mask); icon.draw(roundCanvas); save(round, "icon-round.png");
+                Drawable mono = activity.getDrawable(R.drawable.ic_launcher_monochrome).mutate();
+                mono.setTint(0xFF123C3D);
+                Drawable themed = new android.graphics.drawable.AdaptiveIconDrawable(
+                    new android.graphics.drawable.ColorDrawable(0xFFB9E5E4), mono);
+                Bitmap themedBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+                themed.setBounds(0, 0, 512, 512); themed.draw(new Canvas(themedBitmap)); save(themedBitmap, "icon-themed.png");
                 activity.findViewById(R.id.settings_button).performClick();
             });
             waitForIdleSync();

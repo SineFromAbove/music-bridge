@@ -6,7 +6,7 @@ Reference: [Start building with Material 3 Expressive](https://m3.material.io/bl
 
 The user-supplied Amazon Music APK was inspected read-only for visual reference. Its resource table declares `cyan_accent` #25D1DA, `vivace_blue_light` #6AE8EE, `background_dark_blue` #090B0F and `cyan_charcoal` #14191A. These informed the turquoise/navy palette. No Amazon code, artwork, font or packaged assets are redistributed. Static resource declarations do not establish every runtime screen colour. The ARM64 and density splits were unnecessary for this colour reference.
 
-The original adaptive icon combines a front-facing car, music notes and a curved smile/arrow inspired by the supplied reference. It uses a turquoise background and its own drawing, without Amazon's wordmark. System-themed icon support is included.
+The adaptive icon uses the author's supplied `artwork/MusicBridge_Logo.svg`: its four path strings are preserved exactly, including the car, musical notes and smile/arrow. Only a shared scale/translation and foreground colour adapt it to Android's safe zone and the turquoise background. A monochrome version supports themed icons. The supplied SVG is retained as the editable source.
 
 ## Product flow
 

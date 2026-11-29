@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.2 — icon preview
+
+- Use the author-supplied SVG paths for the adaptive car, music-note and smile icon.
+- Keep the original SVG as editable source and provide a matching monochrome icon.
+
+
 ## 0.5.0-beta.1 — preview
 
 - Replace the diagnostic phone screen with guided setup and automatic prerequisite detection.
