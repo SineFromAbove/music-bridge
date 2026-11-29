@@ -34,3 +34,38 @@ adb shell am instrument -w io.github.sinefromabove.musicbridge.dev.test/io.githu
 Optional `-e playback true` additionally changes playback to four requests (structured and raw Bad Romance/Poker Face). It needs notification access, an existing Amazon session and online metadata explicitly enabled for the raw requests. Run only while parked and expecting playback changes. The ordinary checks do not require these playback prerequisites.
 
 For a new voice test, record the exact phrase, whether the bridge received a callback, Amazon's returned title/artist/state, and what you heard. Do not conflate successful routing with exact audio verification.
+
+## Expressive UI preview (0.5.0-beta.1)
+
+The redesigned setup passes 25 JVM tests (the original 20 plus five setup regressions). Device checks on the attached OPPO phone verified actual Material component inflation, no manual search fields on the home, exactly one settings switch, explicit online-recognition disclosure, and switch/preference consistency after cancelling consent. Existing browser/session and default-rejection checks were also repeated. No new Gemini voice matrix or vehicle test was performed for this redesign.
+
+Build the alternate UI instrumentation runner with:
+
+```sh
+./gradlew -PuiChecks assembleDebug assembleDebugAndroidTest
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w io.github.sinefromabove.musicbridge.dev.test/io.github.sinefromabove.musicbridge.UiDeviceChecks
+```
+
+The UI runner draws the actual Android views into `home.png`, `settings.png`, `consent.png` and `icon.png` in the debug app's external files directory. It does not grant notification access, start music or enable online recognition. Consent cancellation is exercised only when recognition was initially off; an existing opt-in is preserved. Captures may contain current track metadata, so review before sharing. For the standard bridge runner, rebuild the instrumentation APK without `-PuiChecks`.
+
+Debug builds are labelled **Music Bridge Preview** and keep the `.dev` package suffix. This separates interface testing from the existing installation. The tested historical voice wording names the release app **Music Bridge**; voice routing to the preview name has not been verified.
+
+## Local commands and European language resources (0.5.0-beta.3)
+
+37 JVM tests pass, including the command interpreter's grammar openings and quoted boundaries in all 27 language definitions, provider-first/verb-last examples, ambiguous interpretations, negation-like text, multiple-song requests, oversized inputs and recording-version preservation. These are text parsing tests, not speech tests. Android Lint reports no errors (two advisories: Gradle version and the Android 13+ localeConfig attribute ignored on older devices).
+
+On the same real phone, the UI runner resolves privacy/help/error resources and inflates Material layouts for all 27 locales without changing the phone language. Native-speaker translation review remains pending. The six browser/session/default-rejection checks also pass.
+
+The explicit command integration runner was tested through the actual browser search → one-use ID → bridge → Amazon media-session route:
+
+| Delivered text | Amazon-reported result |
+| --- | --- |
+| Music Bridge, mi fai sentire Bad Romance di Lady Gaga per favore? | Bad Romance [Explicit] / Lady Gaga / PLAYING |
+| Spiele Poker Face von Lady Gaga auf Music Bridge | Poker Face [Explicit] / Lady Gaga / PLAYING |
+| Joue «Bad Romance» de «Lady Gaga» sur Music Bridge | Bad Romance [Explicit] / Lady Gaga / PLAYING |
+
+The first attempt stopped because Amazon exposed an empty session with STATE_NONE. Opening Amazon and starting a song once established the session; the repeat passed. Recognition was already explicitly enabled for the two unquoted requests. The quoted request obtains both fields locally. No Gemini speech/routing or DHU test was performed for these three text requests, and no audio-content verification or actual-car test is implied. Playback was returned to pause afterward.
+
+Build the default instrumentation runner and run with `-e commands true` to repeat these three playback-changing requests. The UI runner requires a separate build with `-PuiChecks`. See [language scope and limitations](LANGUAGES.md).

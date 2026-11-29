@@ -14,10 +14,7 @@ final class MetadataMatcher {
         for (SearchRequest candidate : candidates) {
             if (candidate == null || candidate.title.isEmpty() || candidate.artist.isEmpty()) continue;
             String title = candidate.title.replaceFirst("(?i)\\s*\\[Explicit\\]\\s*$", "");
-            boolean matches = wanted.equals(key(title + " " + candidate.artist))
-                || wanted.equals(key(title + " di " + candidate.artist))
-                || wanted.equals(key(title + " by " + candidate.artist))
-                || wanted.equals(key(candidate.artist + " " + title));
+            boolean matches = CommandInterpreter.matches(raw, title, candidate.artist);
             if (!matches) continue;
             String current = key(title) + "|" + key(candidate.artist);
             if (identity != null && !identity.equals(current)) return null;

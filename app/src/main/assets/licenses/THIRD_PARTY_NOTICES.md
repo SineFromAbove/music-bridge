@@ -3,6 +3,7 @@
 Music Bridge source is MIT-licensed. Its dependencies and build tools keep their own licenses.
 
 - AndroidX Media 1.8.0 and transitive AndroidX libraries: Android Open Source Project, Apache License 2.0. See [AndroidX licensing](https://source.android.com/docs/setup/about/licenses) and the notices/licenses in the upstream artifacts.
+- Material Components for Android 1.14.0: Google and contributors, Apache License 2.0. [Upstream source and license](https://github.com/material-components/material-components-android/tree/1.14.0).
 - Gradle wrapper 8.13: Gradle, Inc. and contributors, Apache License 2.0. See `LICENSES/Apache-2.0.txt` and [Gradle source](https://github.com/gradle/gradle/tree/v8.13.0).
 - JUnit 4.13.2 is used for tests only, Eclipse Public License 1.0; it is not packaged in the release APK.
 

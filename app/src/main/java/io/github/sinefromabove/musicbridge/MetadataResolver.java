@@ -24,7 +24,7 @@ final class MetadataResolver {
         String key = MetadataMatcher.key(query);
         if (cache.containsKey(key)) return cache.get(key);
         URL url = new URL("https://itunes.apple.com/search?entity=song&media=music&country=IT&limit=25&term="
-            + URLEncoder.encode(query, StandardCharsets.UTF_8.name()));
+            + URLEncoder.encode(CommandInterpreter.searchText(query), StandardCharsets.UTF_8.name()));
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setConnectTimeout(4500);
         connection.setReadTimeout(5500);
