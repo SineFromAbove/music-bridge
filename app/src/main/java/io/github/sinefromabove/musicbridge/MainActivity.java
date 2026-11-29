@@ -26,6 +26,8 @@ public final class MainActivity extends Activity {
     private TextView now, status;
     private EditText title, artist;
     private MediaBrowserCompat browser;
+    private String pendingQuery;
+    private Bundle pendingExtras;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() {
         @Override public void run() { update(); handler.postDelayed(this, 1500); }
@@ -89,8 +91,35 @@ public final class MainActivity extends Activity {
         button(root, R.string.documentation, () -> open(new Intent(Intent.ACTION_VIEW,
             Uri.parse("https://github.com/SineFromAbove/music-bridge"))));
         browser = new MediaBrowserCompat(this, new ComponentName(this, BridgeService.class),
-            new MediaBrowserCompat.ConnectionCallback() {}, null);
+            new MediaBrowserCompat.ConnectionCallback() {
+                @Override public void onConnected() { sendPendingSearch(); }
+            }, null);
         browser.connect();
+        acceptSearchIntent(getIntent());
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent); setIntent(intent); acceptSearchIntent(intent);
+    }
+    private void acceptSearchIntent(Intent intent) {
+        if (intent == null || !MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH.equals(intent.getAction())) return;
+        // Preserve the phone search-intent route as well as the car media-session route.
+        // Only the incoming request is used; manual form fields are never consulted.
+        pendingQuery = intent.getStringExtra(android.app.SearchManager.QUERY);
+        pendingExtras = new Bundle();
+        for (String key : new String[]{MediaStore.EXTRA_MEDIA_TITLE, MediaStore.EXTRA_MEDIA_ARTIST, MediaStore.EXTRA_MEDIA_ALBUM}) {
+            String value = intent.getStringExtra(key);
+            if (value != null) pendingExtras.putString(key, value);
+        }
+        intent.setAction(null); // Do not replay a consumed request after activity recreation.
+        sendPendingSearch();
+    }
+    private void sendPendingSearch() {
+        if (pendingExtras == null || browser == null || !browser.isConnected()) return;
+        Bundle extras = pendingExtras;
+        String query = pendingQuery;
+        pendingExtras = null; pendingQuery = null;
+        new MediaControllerCompat(this, browser.getSessionToken()).getTransportControls().playFromSearch(query, extras);
     }
 
     private void open(Intent intent) {
