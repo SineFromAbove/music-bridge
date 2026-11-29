@@ -35,7 +35,7 @@
     <string name="amazon_action">Open Amazon Music</string>
     <string name="ready_title">All set on your phone.</string>
     <string name="ready_body">Open Music Bridge in Android Auto, then ask Gemini for a song and artist.</string>
-    <string name="ready_limited">Connected. Automatic recognition is off: requests need separate title and artist.</string>
+    <string name="ready_limited">Connected. With automatic recognition off, requests need separate title and artist, or explicit quoted boundaries.</string>
     <string name="ready_action">How to use it in the car</string>
     <string name="voice_label">TRY SAYING</string>
     <string name="voice_phrase">Ask Music Bridge to play Poker Face by Lady Gaga.</string>
@@ -49,7 +49,7 @@
     <string name="beta_note">Experimental beta · Gemini may still refuse a request.</string>
     <string name="settings_caption">Music Bridge %1$s · Free and open source</string>
     <string name="quick_help">Quick guide</string>
-    <string name="help_body">1. Set up Music Bridge on the phone and start a song in Amazon Music once.\n\n2. Open Music Bridge in Android Auto. If it is missing, enable Android Auto developer settings by tapping its version repeatedly, then allow “Unknown sources”. Reconnect and check the launcher list.\n\n3. Ask Music Bridge to play a song and artist. The Italian “Chiedi a Music Bridge di riprodurre…” phrasing worked in our tests. English phrasing is unverified.\n\nIf Gemini asks for Spotify or YouTube Music, the request may never reach Music Bridge. The app cannot change that routing. To resume an existing queue, use Amazon Music.\n\nNeeds Android 11+ and an Amazon plan with on-demand playback. Tested with a real phone and Google’s Desktop Head Unit; actual-car testing is pending. Configure and test while parked.</string>
+    <string name="help_body">1. Set up Music Bridge on the phone and start a song in Amazon Music once.\n\n2. Open Music Bridge in Android Auto. If it is missing, enable Android Auto developer settings by tapping its version repeatedly, then allow “Unknown sources”. Reconnect and check the launcher list.\n\n3. Ask Music Bridge to play a song and artist. The Italian “Chiedi a Music Bridge di riprodurre…” phrasing worked in our tests. English phrasing is unverified.\n\nIf Gemini asks for Spotify or YouTube Music, the request may never reach Music Bridge. The app cannot change that routing. To resume an existing queue, use Amazon Music.\n\nNeeds Android 11+ and an Amazon plan with on-demand playback. Tested with a real phone and Google’s Desktop Head Unit; actual-car testing is pending. Configure and test while parked.\n\nLocal command rules run on this phone after Gemini delivers a request. They do not send prompts back to Gemini or change its routing. Quoted title and artist can be separated locally; other incomplete requests need optional catalogue recognition.</string>
     <string name="privacy_project">Privacy and project</string>
     <string name="support_title">Need a hand?</string>
     <string name="support_action">Help and support</string>
@@ -62,4 +62,9 @@
     <string name="close">Done</string>
     <string name="cancel">Cancel</string>
     <string name="no_activity">No app is available to open this action.</string>
+    <string name="error_request">No valid song request received. Specify a title and artist. No default song was started.</string>
+    <string name="error_identification">Title or artist is missing. Enable automatic recognition in settings, or provide both fields separately or in quotes.</string>
+    <string name="error_amazon">Open Amazon Music and play a song once before trying again.</string>
+    <string name="error_lookup">The title and artist could not be identified uniquely. No song was started.</string>
+    <string name="request_amazon">Request to Amazon Music</string>
 </resources>

@@ -12,8 +12,10 @@ Sharing a report is manual through Android's share sheet, after an explanation. 
 
 ## Optional network lookup
 
+The offline command interpreter runs on the phone, without a microphone, downloaded model, language-detection service or requests back to Gemini. It can remove recognised command wrappers from lookup text. Interface resources are bundled locally.
+
 Online identification is off by default. If enabled, a request lacking separate title and artist is sent as search text to `https://itunes.apple.com/search`, using the Italian metadata catalogue. Apple receives the query and network information including your IP address. Apple's own service policies apply. No microphone audio, Amazon credentials, Apple account, music previews or artwork are sent/fetched. Matching results are cached in memory (up to 50 entries).
 
-Structured requests containing both title and artist do not require this lookup. Ambiguous or unavailable metadata stops the request. Amazon Music separately handles streaming, its account and its own network activity. Gemini and Android Auto separately handle voice recognition and their account/network activity.
+Structured requests and explicit quoted title/artist pairs parsed locally do not require this lookup. Ambiguous or unavailable metadata stops the request. Amazon Music separately handles streaming, its account and its own network activity. Gemini and Android Auto separately handle voice recognition and their account/network activity.
 
 The app does not request microphone, location or accessibility permissions. Its documentation button opens GitHub in an external app; donation links in GitHub documentation open PayPal, which has its own policies. Donations are optional and have no effect on features.

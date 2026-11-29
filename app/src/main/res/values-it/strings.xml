@@ -35,7 +35,7 @@
     <string name="amazon_action">Apri Amazon Music</string>
     <string name="ready_title">Sul telefono è tutto pronto.</string>
     <string name="ready_body">Apri Music Bridge in Android Auto, poi chiedi a Gemini un brano e un artista.</string>
-    <string name="ready_limited">Collegato. Il riconoscimento automatico è disattivato: servono richieste con titolo e artista separati.</string>
+    <string name="ready_limited">Collegato. Con riconoscimento automatico disattivato servono titolo e artista separati, oppure entrambi tra virgolette.</string>
     <string name="ready_action">Come usarlo in auto</string>
     <string name="voice_label">PROVA A DIRE</string>
     <string name="voice_phrase">Chiedi a Music Bridge di riprodurre Poker Face di Lady Gaga.</string>
@@ -49,7 +49,7 @@
     <string name="beta_note">Beta sperimentale · Gemini può ancora rifiutare una richiesta.</string>
     <string name="settings_caption">Music Bridge %1$s · Gratuito e open source</string>
     <string name="quick_help">Guida rapida</string>
-    <string name="help_body">1. Configura Music Bridge sul telefono e avvia un brano in Amazon Music una volta.\n\n2. Apri Music Bridge in Android Auto. Se non compare, abilita le impostazioni sviluppatore di Android Auto toccando più volte la versione, poi consenti «Origini sconosciute». Ricollega e controlla il launcher.\n\n3. Di’ «Chiedi a Music Bridge di riprodurre [titolo] di [artista]». Questa formula ha funzionato nelle nostre prove.\n\nSe Gemini chiede Spotify o YouTube Music, il comando potrebbe non arrivare al ponte. L’app non può modificare questo instradamento. Per riprendere una coda esistente usa Amazon Music.\n\nServono Android 11+ e un piano Amazon con ascolto su richiesta. Verificato con telefono reale e simulatore ufficiale Google; prova in auto ancora da fare. Configura e prova a macchina ferma.</string>
+    <string name="help_body">1. Configura Music Bridge sul telefono e avvia un brano in Amazon Music una volta.\n\n2. Apri Music Bridge in Android Auto. Se non compare, abilita le impostazioni sviluppatore di Android Auto toccando più volte la versione, poi consenti «Origini sconosciute». Ricollega e controlla il launcher.\n\n3. Di’ «Chiedi a Music Bridge di riprodurre [titolo] di [artista]». Questa formula ha funzionato nelle nostre prove.\n\nSe Gemini chiede Spotify o YouTube Music, il comando potrebbe non arrivare al ponte. L’app non può modificare questo instradamento. Per riprendere una coda esistente usa Amazon Music.\n\nServono Android 11+ e un piano Amazon con ascolto su richiesta. Verificato con telefono reale e simulatore ufficiale Google; prova in auto ancora da fare. Configura e prova a macchina ferma.\n\nLe regole locali lavorano sul telefono dopo che Gemini ha consegnato il comando. Non inviano nuove richieste a Gemini e non ne modificano l’instradamento. Titolo e artista tra virgolette possono essere separati localmente; per le altre richieste incomplete serve il riconoscimento opzionale tramite catalogo.</string>
     <string name="privacy_project">Privacy e progetto</string>
     <string name="support_title">Serve una mano?</string>
     <string name="support_action">Aiuto e assistenza</string>
@@ -62,4 +62,9 @@
     <string name="close">Chiudi</string>
     <string name="cancel">Annulla</string>
     <string name="no_activity">Nessuna app disponibile per questa azione.</string>
+    <string name="error_request">Non è arrivata una richiesta valida. Specifica titolo e artista. Nessun brano predefinito avviato.</string>
+    <string name="error_identification">Mancano titolo o artista. Attiva il riconoscimento nelle impostazioni, oppure fornisci entrambi separati o tra virgolette.</string>
+    <string name="error_amazon">Apri Amazon Music e avvia un brano una volta, poi riprova.</string>
+    <string name="error_lookup">Non è stato possibile identificare con certezza titolo e artista. Nessun brano avviato.</string>
+    <string name="request_amazon">Richiesta ad Amazon Music</string>
 </resources>

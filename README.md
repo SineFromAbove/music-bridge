@@ -25,13 +25,17 @@ Requires Android 11+, Android Auto, Amazon Music installed and signed in, and an
 
 The phone interface guides setup one step at a time and detects the Amazon connection automatically. Settings contains a single recognition switch; help and reports are in secondary sheets. Voice requests never use a saved test song. A generic Play without a prepared search is rejected; use Amazon Music to resume an existing queue.
 
+## Local command interpretation and languages
+
+The 0.5.0-beta.3 preview recognises bounded command patterns and provides interface resources in 27 European languages, selected automatically. It handles more text formulations **after delivery to Music Bridge**; it cannot intercept a refusal by Gemini or send a rewritten prompt back to Gemini. Explicitly quoted title/artist pairs can be parsed locally; other incomplete requests still need optional catalogue recognition. Titles and artists are never translated. [Language coverage, examples and limits](docs/LANGUAGES.md). Other-language voice routing is unverified.
+
 ## Troubleshooting
 
 - **Gemini asks for Spotify or YouTube Music:** the request was probably refused before delivery. Try “Chiedi a Music Bridge di riprodurre [title] di [artist]”. There is no guaranteed workaround if Gemini still refuses.
 - **No Amazon session:** grant media session access, open Amazon Music and start a song. Check battery restrictions if Android later kills either app.
 - **Missing title/artist or ambiguous match:** enable optional automatic recognition and specify both the title and artist. The bridge deliberately stops rather than choosing the first similar search result. The Italian metadata catalogue may not include your recording.
 - **Wrong recording:** check Amazon's actual title/artist/version. The bridge sends structured search metadata; Amazon still chooses the final recording. It does not play a verified catalogue ID.
-- **App missing or a request fails:** consult the local report. Diagnostic messages currently use Italian; the setup interface supports English and Italian. Reports stay on the phone unless you share them. Remove private details before attaching a report to a public issue.
+- **App missing or a request fails:** consult the local report. Detailed diagnostic logs currently use Italian; interface and controller error resources cover 27 languages. Reports stay on the phone unless you share them. Remove private details before attaching a report to a public issue.
 
 ## Build
 

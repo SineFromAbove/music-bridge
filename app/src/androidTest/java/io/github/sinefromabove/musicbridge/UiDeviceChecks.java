@@ -29,6 +29,7 @@ public final class UiDeviceChecks extends Instrumentation {
             activity = startActivitySync(new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();
             runOnMainSync(() -> {
+                checkLocales();
                 View root = activity.getWindow().getDecorView();
                 check(activity.findViewById(R.id.primary_action) instanceof MaterialButton, "Material primary action missing");
                 check(count(root, EditText.class) == 0, "Developer search fields leaked into home");
@@ -83,6 +84,36 @@ public final class UiDeviceChecks extends Instrumentation {
             });
         } catch (Exception | AssertionError error) { result = Activity.RESULT_CANCELED; report.append("FAIL: ").append(error); }
         Bundle output = new Bundle(); output.putString("stream", report.toString()); finish(result, output);
+    }
+
+    private void checkLocales() {
+        for (String language : "en it fr de es pt nl pl ro cs sk hu el bg hr sl sv da nb fi et lv lt uk ru tr ca".split(" ")) {
+            android.content.res.Configuration config = new android.content.res.Configuration(activity.getResources().getConfiguration());
+            config.setLocales(new android.os.LocaleList(java.util.Locale.forLanguageTag(language)));
+            android.content.Context localized = activity.createConfigurationContext(config);
+            android.view.ContextThemeWrapper themed = new android.view.ContextThemeWrapper(localized, R.style.Theme_MusicBridge);
+            View layout = android.view.LayoutInflater.from(themed).inflate(R.layout.activity_main, null, false);
+            check(layout.findViewById(R.id.primary_action) instanceof MaterialButton, language + ": Material layout inflation failed");
+            for (int key : new int[]{R.string.metadata_consent, R.string.access_explanation, R.string.report_warning,
+                R.string.help_body, R.string.error_request, R.string.error_lookup}) {
+                String translated = localized.getString(key);
+                check(!translated.trim().isEmpty(), language + ": empty translation");
+                if (!language.equals("en")) {
+                    android.content.res.Configuration english = new android.content.res.Configuration(config);
+                    english.setLocales(new android.os.LocaleList(java.util.Locale.ENGLISH));
+                    check(!translated.equals(activity.createConfigurationContext(english).getString(key)), language + ": English fallback");
+                }
+            }
+            // Draw a long-word and a non-Latin example without changing the phone's language.
+            if (language.equals("de") || language.equals("uk")) {
+                int width = Math.round(360 * localized.getResources().getDisplayMetrics().density);
+                layout.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                layout.layout(0, 0, layout.getMeasuredWidth(), layout.getMeasuredHeight());
+                capture(layout, "locale-" + language + ".png");
+            }
+        }
+        report.append("PASS: 27 locales resolved privacy/help/error resources and inflated Material layouts.\n");
     }
     private View sheetView(View window) {
         View sheet = window.findViewById(com.google.android.material.R.id.design_bottom_sheet);

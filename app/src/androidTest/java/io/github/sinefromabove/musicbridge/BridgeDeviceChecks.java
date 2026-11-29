@@ -41,7 +41,12 @@ public final class BridgeDeviceChecks extends Instrumentation {
             catalogHasNoPlayableDefault();
             rejectGenericPlay();
             rejectLegacyItem();
-            if (options != null && "true".equals(options.getString("playback"))) {
+            if (options != null && "true".equals(options.getString("commands"))) {
+                check(amazon() != null, "No readable Amazon session");
+                verifyTrack("Bad Romance", "Lady Gaga", false, "Music Bridge, mi fai sentire Bad Romance di Lady Gaga per favore?");
+                verifyTrack("Poker Face", "Lady Gaga", false, "Spiele Poker Face von Lady Gaga auf Music Bridge");
+                verifyTrack("Bad Romance", "Lady Gaga", false, "Joue «Bad Romance» de «Lady Gaga» sur Music Bridge");
+            } else if (options != null && "true".equals(options.getString("playback"))) {
                 if (amazon() == null) throw new AssertionError("Manca una sessione Amazon leggibile: aprire Amazon e abilitare accesso alle notifiche.");
                 verifyTrack("Bad Romance", "Lady Gaga");
                 verifyTrack("Poker Face", "Lady Gaga");
@@ -138,6 +143,10 @@ public final class BridgeDeviceChecks extends Instrumentation {
     }
 
     private void verifyTrack(String title, String artist, boolean structured) throws Exception {
+        verifyTrack(title, artist, structured, title + " " + artist);
+    }
+
+    private void verifyTrack(String title, String artist, boolean structured, String searchText) throws Exception {
         CountDownLatch found = new CountDownLatch(1);
         String[] id = new String[1];
         Bundle extras = new Bundle();
@@ -145,7 +154,7 @@ public final class BridgeDeviceChecks extends Instrumentation {
             extras.putString(MediaStore.EXTRA_MEDIA_TITLE, title);
             extras.putString(MediaStore.EXTRA_MEDIA_ARTIST, artist);
         }
-        runOnMainSync(() -> browser.search(title + " " + artist, extras, new MediaBrowserCompat.SearchCallback() {
+        runOnMainSync(() -> browser.search(searchText, extras, new MediaBrowserCompat.SearchCallback() {
             @Override public void onSearchResult(String query, Bundle bundle, List<MediaBrowserCompat.MediaItem> items) {
                 if (items == null || items.size() != 1) error = "La ricerca non restituisce una singola richiesta";
                 else id[0] = items.get(0).getMediaId();

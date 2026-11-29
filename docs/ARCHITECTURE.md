@@ -11,3 +11,6 @@ The bridge forwards `MediaController.TransportControls.playFromSearch` to Amazon
 `SessionAccess` is an empty notification listener needed for Android media-session access. `MainActivity` provides guided phone-only setup, explicit metadata consent, current session metadata and manual report sharing under help. It never supplies a default for car requests.
 
 There is no custom Gemini extension, backend, Amazon credential handling, accessibility automation or audio interception. If Gemini does not dispatch a request, this architecture has no opportunity to fix it.
+
+
+The 0.5.0-beta.3 preview adds a bounded on-device command grammar before optional catalogue identification and canonical title/artist forwarding. It does not send rewritten requests to Gemini. See [local interpretation and languages](LANGUAGES.md) for quoted offline requests, matching ambiguity and language limits.

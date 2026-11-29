@@ -13,14 +13,20 @@ final class SearchRequest {
 
     static SearchRequest from(String raw, String title, String artist) {
         String query = clean(raw), song = clean(title), performer = clean(artist);
+        if (query.length() > 4096 || song.length() > 1024 || performer.length() > 1024) return null;
         if (query.isEmpty()) {
             if (song.isEmpty()) return null;
             query = (song + " " + performer).trim();
-        } else if (!song.isEmpty() && !normalized(query).contains(normalized(song))) {
+        } else if (!song.isEmpty() && (!normalized(query).contains(normalized(song))
+            || (!performer.isEmpty() && !sameTitle(query, song) && !CommandInterpreter.matches(query, song, performer)))) {
             // A spoken query must not be replaced/constrained by stale structured fields.
             song = ""; performer = "";
         }
-        if (query.length() > 4096 || song.length() > 1024 || performer.length() > 1024) return null;
+        if (song.isEmpty() || performer.isEmpty()) {
+            String[] explicit = CommandInterpreter.quotedPair(query);
+            if (explicit != null) { song = explicit[0]; performer = explicit[1]; }
+        }
+        if (song.length() > 1024 || performer.length() > 1024) return null;
         return new SearchRequest(query, song, performer);
     }
 

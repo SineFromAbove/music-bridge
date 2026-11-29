@@ -93,7 +93,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PREPARE_FROM_MEDIA_ID: " + mediaId);
                 SearchRequest selected = requests.consume(mediaId, SystemClock.elapsedRealtime());
                 requests.prepare(selected, SystemClock.elapsedRealtime());
-                if (selected == null) failure("Preparazione senza una ricerca valida.");
+                if (selected == null) failure(R.string.error_request);
             }
             @Override public void onPlayFromSearch(String query, Bundle extras) {
                 if (trustedCaller()) forward(query, extras);
@@ -109,7 +109,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PLAY_FROM_MEDIA_ID: " + mediaId);
                 SearchRequest selected = requests.consume(mediaId, SystemClock.elapsedRealtime());
                 if (selected == null) {
-                    failure("Nessuna ricerca valida associata al brano. Il titolo salvato nell’app non viene usato.");
+                    failure(R.string.error_request);
                 } else forward(selected.query, bundle(selected));
             }
             @Override public void onPlay() {
@@ -117,7 +117,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PLAY senza ricerca");
                 SearchRequest prepared = requests.takePrepared(SystemClock.elapsedRealtime());
                 if (prepared != null) forward(prepared.query, bundle(prepared));
-                else failure("È arrivato solo Riproduci, senza titolo o artista. Nessun brano predefinito avviato.");
+                else failure(R.string.error_request);
             }
             @Override public void onPause() { if (trustedCaller()) { cancelLookup(); if (target()) amazon.getTransportControls().pause(); } }
             @Override public void onStop() { if (trustedCaller()) { cancelLookup(); if (target()) amazon.getTransportControls().stop(); } }
@@ -185,7 +185,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private MediaBrowserCompat.MediaItem searchItem(String id, SearchRequest search) {
         MediaDescriptionCompat description = new MediaDescriptionCompat.Builder().setMediaId(id)
             .setTitle(search.title.isEmpty() ? search.query : search.title)
-            .setSubtitle("Richiesta ad Amazon Music" + (search.artist.isEmpty() ? "" : " · " + search.artist)).build();
+            .setSubtitle(getString(R.string.request_amazon) + (search.artist.isEmpty() ? "" : " · " + search.artist)).build();
         // This is a request to Amazon, not a claim that its catalog has already been searched.
         return new MediaBrowserCompat.MediaItem(description, MediaBrowserCompat.MediaItem.FLAG_PLAYABLE);
     }
@@ -207,7 +207,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         String query = string(extras, android.app.SearchManager.QUERY);
         SearchRequest search = request(query, extras);
         if (search == null) {
-            failure("È arrivato un collegamento senza titolo e artista. Nessun collegamento aperto o brano predefinito avviato.");
+            failure(R.string.error_request);
         } else if (prepare) requests.prepare(search, SystemClock.elapsedRealtime());
         else forward(search.query, bundle(search));
     }
@@ -222,14 +222,14 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         requests.clearPrepared();
         record("Ricevuto PLAY_FROM_SEARCH: query=" + rawQuery + "; titolo=" + string(incoming, MediaStore.EXTRA_MEDIA_TITLE)
             + "; artista=" + string(incoming, MediaStore.EXTRA_MEDIA_ARTIST));
-        SearchRequest search = request(rawQuery, incoming);
-        if (search == null) { failure("Richiesta senza titolo. Specifica il brano e l’artista su Music Bridge."); return; }
         cancelLookup();
+        SearchRequest search = request(rawQuery, incoming);
+        if (search == null) { failure(R.string.error_request); return; }
         final int sequence = requestSequence;
         final String album = string(incoming, MediaStore.EXTRA_MEDIA_ALBUM);
         if (search.title.isEmpty() || search.artist.isEmpty()) {
             if (!prefs.getBoolean("onlineMetadata", false)) {
-                failure("Mancano titolo o artista separati. Attiva il riconoscimento automatico dei brani nelle impostazioni di Music Bridge."); return;
+                failure(R.string.error_identification); return;
             }
             record("Identificazione metadati Apple: " + search.query);
             publishState(new PlaybackState.Builder().setActions(SEARCH_ACTIONS | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP)
@@ -244,8 +244,10 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                     });
                 } catch (Exception error) {
                     handler.post(() -> {
-                        if (!destroyed && sequence == requestSequence)
-                            failure("Ricerca non identificata con certezza: " + error.getMessage() + ". Nessun brano avviato.");
+                        if (!destroyed && sequence == requestSequence) {
+                            record("Identificazione: " + error.getClass().getSimpleName());
+                            failure(R.string.error_lookup);
+                        }
                     });
                 }
             });
@@ -260,14 +262,16 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
 
     private void deliver(SearchRequest search, String album) {
-        String title = search.title, artist = search.artist, query = search.query;
+        String title = search.title, artist = search.artist;
+        // Amazon gets canonical fields, never conversational wrappers or a saved example.
+        String query = (title + " " + artist).trim();
         if (!target()) return;
         PlaybackState state = amazon.getPlaybackState();
         if (state != null && state.getState() == PlaybackState.STATE_NONE) {
-            failure("Amazon Music non è ancora pronto. Prima di partire avvia un brano nell’app e riprova."); return;
+            failure(R.string.error_amazon); return;
         }
         if (state == null || (state.getActions() & PlaybackState.ACTION_PLAY_FROM_SEARCH) == 0) {
-            failure("La sessione Amazon Music non dichiara la ricerca musicale."); return;
+            failure(R.string.error_amazon); return;
         }
         Bundle extras = new Bundle();
         extras.putString(android.app.SearchManager.QUERY, query);
@@ -286,13 +290,13 @@ public final class BridgeService extends MediaBrowserServiceCompat {
             amazon.getTransportControls().playFromSearch(query, extras);
             prefs.edit().putLong("bridgeForwardCount", prefs.getLong("bridgeForwardCount", 0) + 1).apply();
             record("Inoltrata alla sessione Amazon: " + query + ". Esito non ancora verificato.");
-        } catch (RuntimeException error) { failure("Inoltro non riuscito: " + error.getClass().getSimpleName()); }
+        } catch (RuntimeException error) { record("Inoltro: " + error.getClass().getSimpleName()); failure(R.string.error_amazon); }
     }
 
     private boolean target() {
         attach();
         if (amazon != null) return true;
-        failure("Avvia Amazon Music sul telefono prima di partire e collega Amazon Music dalla schermata di Music Bridge.");
+        failure(R.string.error_amazon);
         return false;
     }
 
@@ -310,7 +314,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         if (candidate == null) {
             if (amazon != null) {
                 detach(); session.setMetadata(null);
-                failure("Sessione Amazon Music non disponibile.");
+                failure(R.string.error_amazon);
             }
             return;
         }
@@ -334,7 +338,8 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         if (!snapshot.equals(lastSnapshot)) { lastSnapshot = snapshot; record("Amazon dichiara: " + snapshot); }
     }
 
-    private void failure(String message) {
+    private void failure(int resource) {
+        String message = getString(resource);
         publishState(new PlaybackState.Builder().setActions(SEARCH_ACTIONS)
             .setState(PlaybackState.STATE_ERROR, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 0)
             .setErrorMessage(message).build());

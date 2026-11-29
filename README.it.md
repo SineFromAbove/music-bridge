@@ -37,6 +37,6 @@ La schermata sul telefono guida la configurazione un passaggio alla volta e rile
 - Brano o versione errati: Amazon sceglie la registrazione finale dalla ricerca strutturata; non viene riprodotto un ID di catalogo verificato.
 - Il rapporto diagnostico resta sul telefono e viene condiviso solo su tua richiesta. Contiene ricerche e orari: rimuovi le informazioni personali prima di pubblicarlo in una issue.
 
-Interfaccia di configurazione in italiano e inglese; messaggi diagnostici attualmente in italiano. Per compilazione, architettura e contributi consulta il [README inglese](README.md).
+La preview 0.5.0-beta.3 include comandi locali e risorse di interfaccia in 27 lingue europee, con selezione automatica. Le regole lavorano solo sulle frasi che Gemini consegna al ponte: non possono intercettare un rifiuto né riproporre un comando a Gemini. Le coppie titolo/artista esplicitamente tra virgolette sono separabili sul telefono; per le altre richieste incomplete resta il riconoscimento opzionale tramite catalogo. Le prove vocali reali restano limitate all’italiano nel simulatore. [Lingue, esempi e limiti](docs/LANGUAGES.md). I log diagnostici dettagliati restano in italiano. Per compilazione, architettura e contributi consulta il [README inglese](README.md).
 
 Licenza [MIT](LICENSE), progetto indipendente da Google, Amazon e Apple. Donazioni del tutto facoltative tramite [PayPal](https://paypal.me/morealuca): app e sorgenti restano gratuiti.
