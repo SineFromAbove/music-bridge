@@ -7,8 +7,8 @@
         <package android:name="com.google.android.apps.bard" />
         <package android:name="com.google.android.gms" />
     </queries>
-    <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:label="@string/app_name" android:icon="@drawable/ic_probe"
+    <application android:theme="@style/Theme.MusicBridge"
+        android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false" android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">

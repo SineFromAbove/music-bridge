@@ -54,6 +54,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private Future<?> lookupTask;
     private int requestSequence;
     private boolean destroyed;
+    private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener = (preferences, key) -> {
+        if ("onlineMetadata".equals(key) && !preferences.getBoolean(key, false)) {
+            handler.post(() -> { if (!destroyed) cancelLookup(); });
+        }
+    };
     private final MediaController.Callback amazonCallback = new MediaController.Callback() {
         @Override public void onMetadataChanged(MediaMetadata metadata) { mirror(); }
         @Override public void onPlaybackStateChanged(PlaybackState state) { mirror(); }
@@ -66,6 +71,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     @Override public void onCreate() {
         super.onCreate();
         prefs = getSharedPreferences("probe", MODE_PRIVATE);
+        prefs.registerOnSharedPreferenceChangeListener(preferenceListener);
         prefs.edit().remove("bridgePreparedQuery").remove("bridgePreparedTitle").remove("bridgePreparedArtist").apply();
         session = new MediaSessionCompat(this, "MusicBridge");
         session.setFlags(MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS | MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS);
@@ -223,7 +229,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         final String album = string(incoming, MediaStore.EXTRA_MEDIA_ALBUM);
         if (search.title.isEmpty() || search.artist.isEmpty()) {
             if (!prefs.getBoolean("onlineMetadata", false)) {
-                failure("Mancano titolo o artista separati. Abilita la ricerca metadati online sul telefono per interpretare la frase."); return;
+                failure("Mancano titolo o artista separati. Attiva il riconoscimento automatico dei brani nelle impostazioni di Music Bridge."); return;
             }
             record("Identificazione metadati Apple: " + search.query);
             publishState(new PlaybackState.Builder().setActions(SEARCH_ACTIONS | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP)
@@ -286,7 +292,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private boolean target() {
         attach();
         if (amazon != null) return true;
-        failure("Avvia Amazon Music sul telefono prima di partire e abilita la lettura del brano in Music Bridge.");
+        failure("Avvia Amazon Music sul telefono prima di partire e collega Amazon Music dalla schermata di Music Bridge.");
         return false;
     }
 
@@ -347,6 +353,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
 
     @Override public void onDestroy() {
+        prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener);
         destroyed = true; cancelLookup(); lookupExecutor.shutdownNow();
         handler.removeCallbacksAndMessages(null); detach(); session.setActive(false); session.release(); super.onDestroy();
     }

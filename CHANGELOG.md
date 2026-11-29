@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0-beta.1 — preview
+
+- Replace the diagnostic phone screen with guided setup and automatic prerequisite detection.
+- Adopt Material 3 Expressive components with a turquoise and dark navy palette.
+- Add an original adaptive car, music-note and smile icon, including themed-icon support.
+- Keep one recognition setting, with explicit consent; move reports and technical help to secondary sheets.
+- Preserve optional-recognition choices and existing opt-in when upgrading.
+- Cancel pending metadata work when recognition is disabled.
+- Add setup regression tests and device checks for the interface and consent cancellation.
+
+
 ## 0.4.0-beta.1 — first public beta
 
 - Publish the Android Auto media bridge with a separate public application ID.

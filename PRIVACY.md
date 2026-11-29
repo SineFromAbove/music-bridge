@@ -6,7 +6,7 @@ Music Bridge has no account, advertising, analytics, telemetry or project-operat
 
 Android notification access is used to obtain Amazon Music's active media session and send playback controls. This Android permission is broad. The notification listener implements no notification-reading callbacks and does not collect notification messages. Revoke access at any time in Android notification access settings.
 
-The app stores the online metadata preference, last request/observation, and a bounded local diagnostic report in private app preferences. The report includes requested songs/artists, timestamps, playback metadata, caller package names and Android UIDs. It is capped at approximately 45,000 characters. Clear it with **Clear local report and last request**; uninstalling also removes app data. Android backup and device-transfer extraction are disabled.
+The app stores the online metadata preference, whether that optional setup choice was made, last request/observation, and a bounded local diagnostic report in private app preferences. The report includes requested songs/artists, timestamps, playback metadata, caller package names and Android UIDs. It is capped at approximately 45,000 characters. Clear it with **Settings → Help and support → Clear local report**; uninstalling also removes app data. Android backup and device-transfer extraction are disabled.
 
 Sharing a report is manual through Android's share sheet, after an explanation. Review and redact it in the receiving app before sending. Nothing is sent automatically to the maintainer. Public GitHub issues are public.
 

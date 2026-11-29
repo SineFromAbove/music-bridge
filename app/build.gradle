@@ -7,9 +7,11 @@ android {
         applicationId 'io.github.sinefromabove.musicbridge'
         minSdk 30
         targetSdk 36
-        versionCode 8
-        versionName '0.4.0-beta.1'
-        testInstrumentationRunner 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'
+        versionCode 9
+        versionName '0.5.0-beta.1'
+        testInstrumentationRunner project.hasProperty('uiChecks')
+            ? 'io.github.sinefromabove.musicbridge.UiDeviceChecks'
+            : 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'
     }
     buildFeatures { buildConfig = true }
     signingConfigs {
@@ -33,6 +35,7 @@ android {
 }
 
 dependencies {
+    implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.media:media:1.8.0'
     testImplementation 'junit:junit:4.13.2'
 }

@@ -1,0 +1,119 @@
+package io.github.sinefromabove.musicbridge;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inspector.WindowInspector;
+import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.materialswitch.MaterialSwitch;
+import java.io.File;
+import java.io.FileOutputStream;
+
+/** Real Android inflation, consent-cancellation and layout captures. Never grants system access or plays music. */
+public final class UiDeviceChecks extends Instrumentation {
+    private Activity activity;
+    private final StringBuilder report = new StringBuilder();
+    @Override public void onCreate(Bundle args) { super.onCreate(args); start(); }
+    @Override public void onStart() {
+        int result = Activity.RESULT_OK;
+        try {
+            activity = startActivitySync(new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            waitForIdleSync();
+            runOnMainSync(() -> {
+                View root = activity.getWindow().getDecorView();
+                check(activity.findViewById(R.id.primary_action) instanceof MaterialButton, "Material primary action missing");
+                check(count(root, EditText.class) == 0, "Developer search fields leaked into home");
+                ScrollView scroll = activity.findViewById(R.id.main_scroll);
+                capture(scroll.getChildAt(0), "home.png");
+                Drawable icon = activity.getPackageManager().getApplicationIcon(activity.getApplicationInfo());
+                Bitmap bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+                icon.setBounds(0, 0, 512, 512); icon.draw(new Canvas(bitmap)); save(bitmap, "icon.png");
+                activity.findViewById(R.id.settings_button).performClick();
+            });
+            waitForIdleSync();
+            runOnMainSync(() -> {
+                View window = windowWith(activity.getString(R.string.settings_title));
+                check(window != null, "Settings sheet failed to open");
+                check(count(window, MaterialSwitch.class) == 1, "Settings must contain exactly one switch");
+                capture(sheetView(window), "settings.png");
+                if (!activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false)) {
+                    MaterialSwitch toggle = (MaterialSwitch) first(window, MaterialSwitch.class);
+                    toggle.performClick();
+                }
+            });
+            waitForIdleSync();
+            runOnMainSync(() -> {
+                if (!activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false)) {
+                    View consent = windowWith(activity.getString(R.string.metadata_consent_title));
+                    check(consent != null, "Enabling recognition bypassed the disclosure");
+                    capture(sheetView(consent), "consent.png");
+                    View cancel = text(consent, activity.getString(R.string.cancel));
+                    check(cancel != null, "Consent cancellation unavailable"); cancel.performClick();
+                }
+            });
+            waitForIdleSync();
+            runOnMainSync(() -> {
+                View settings = windowWith(activity.getString(R.string.settings_title));
+                MaterialSwitch toggle = (MaterialSwitch) first(settings, MaterialSwitch.class);
+                boolean stored = activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false);
+                check(toggle.isChecked() == stored, "Cancelling consent left switch and stored choice inconsistent");
+                report.append("PASS: Material UI inflated; no manual search fields; one setting; switch matches stored choice.\n");
+                report.append(stored ? "Existing opt-in preserved; cancellation path skipped.\n" : "Disclosure and consent cancellation verified.\n");
+                activity.finish();
+            });
+        } catch (Exception | AssertionError error) { result = Activity.RESULT_CANCELED; report.append("FAIL: ").append(error); }
+        Bundle output = new Bundle(); output.putString("stream", report.toString()); finish(result, output);
+    }
+    private View sheetView(View window) {
+        View sheet = window.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+        return sheet == null ? window : sheet;
+    }
+    private View windowWith(String value) {
+        for (View root : WindowInspector.getGlobalWindowViews()) if (text(root, value) != null) return root;
+        return null;
+    }
+    private View text(View root, String value) {
+        if (root instanceof TextView && value.contentEquals(((TextView) root).getText())) return root;
+        if (root instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) root).getChildCount(); i++) {
+            View found = text(((ViewGroup) root).getChildAt(i), value); if (found != null) return found;
+        }
+        return null;
+    }
+    private View first(View root, Class<?> type) {
+        if (root == null) return null;
+        if (type.isInstance(root)) return root;
+        if (root instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) root).getChildCount(); i++) {
+            View found = first(((ViewGroup) root).getChildAt(i), type); if (found != null) return found;
+        }
+        return null;
+    }
+    private int count(View root, Class<?> type) {
+        int count = type.isInstance(root) ? 1 : 0;
+        if (root instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) root).getChildCount(); i++)
+            count += count(((ViewGroup) root).getChildAt(i), type);
+        return count;
+    }
+    private void capture(View view, String name) {
+        check(view.getWidth() > 0 && view.getHeight() > 0, "Layout not measured for " + name);
+        Bitmap bitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap); canvas.drawColor(0xFF090E13); view.draw(canvas); save(bitmap, name);
+    }
+    private void save(Bitmap bitmap, String name) {
+        File destination = new File(getTargetContext().getExternalFilesDir(null), name);
+        try (FileOutputStream output = new FileOutputStream(destination)) {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, output);
+            report.append("Capture: ").append(name).append('\n');
+        } catch (Exception error) { throw new AssertionError(error); }
+        finally { bitmap.recycle(); }
+    }
+    private static void check(boolean condition, String message) { if (!condition) throw new AssertionError(message); }
+}
