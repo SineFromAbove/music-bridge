@@ -119,7 +119,7 @@ public final class MainActivity extends AppCompatActivity {
         }
         MediaMetadata song = amazon == null ? null : amazon.getMetadata();
         String title = song == null ? null : song.getString(MediaMetadata.METADATA_KEY_TITLE);
-        if (title == null || title.isBlank()) { nowCard.setVisibility(View.GONE); return; }
+        if (title == null || title.trim().isEmpty()) { nowCard.setVisibility(View.GONE); return; }
         nowCard.setVisibility(View.VISIBLE);
         setTextIfChanged(trackTitle, title);
         String artist = song.getString(MediaMetadata.METADATA_KEY_ARTIST);
@@ -127,7 +127,7 @@ public final class MainActivity extends AppCompatActivity {
         int state = playback == null ? PlaybackState.STATE_NONE : playback.getState();
         String stateLabel = getString(state == PlaybackState.STATE_PLAYING ? R.string.now_playing :
             state == PlaybackState.STATE_PAUSED ? R.string.now_paused : R.string.now_other);
-        setTextIfChanged(trackArtist, (artist == null || artist.isBlank() ? "" : artist + " · ") + stateLabel);
+        setTextIfChanged(trackArtist, (artist == null || artist.trim().isEmpty() ? "" : artist + " · ") + stateLabel);
     }
     private static void setTextIfChanged(TextView view, String text) {
         if (!Objects.equals(view.getText().toString(), text)) view.setText(text);
