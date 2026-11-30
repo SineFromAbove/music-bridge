@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Sesin ile Amazon Music arasında daha kolay bir bağlantı.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Kurulum gerekiyor</string>
-    <string name="status_almost">Neredeyse hazır</string>
-    <string name="status_ready">Amazon Music’e bağlı</string>
+    <string name="status_ready">Sesli komutlar</string>
     <string name="install_title">Amazon Music’i yükle</string>
     <string name="install_body">Amazon Music’i yükle ve oturum aç. Uygulama otomatik bulunur.</string>
     <string name="install_action">Amazon Music’i yükle</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Şarkı tanıma</string>
     <string name="metadata_body">Gerektiğinde isteğe bağlı Apple genel kataloğuyla başlık ve sanatçıyı tanır.</string>
     <string name="metadata_action">Şarkı tanıma</string>
+    <string name="metadata_upgrade">Eksiksiz istekleri de kontrol et</string>
     <string name="metadata_skip">Şimdi değil</string>
     <string name="metadata_consent_title">Şarkı tanıma?</string>
-    <string name="metadata_consent">Başlık veya sanatçı eksikse arama metni HTTPS ile Apple’ın herkese açık iTunes kataloğuna (İtalya) gönderilir. Apple IP adresini de alır. Mikrofon sesi, Amazon giriş bilgileri veya Apple hesabı gönderilmez. Müzik Amazon Music’te kalır. Belirsiz eşleşmeler reddedilir. İsteğe bağlıdır; ayarlardan istediğin zaman kapatabilirsin.</string>
+    <string name="metadata_consent">Music Bridge yakın sonuçları bulmak için her iki alan da bilinse bile arama metnini, şarkı adını ve sanatçıyı HTTPS üzerinden Apple’ın herkese açık iTunes kataloğuna (İtalya) gönderebilir. Apple IP adresini de alır. Mikrofon sesi, Amazon giriş bilgileri veya Apple hesabı gönderilmez. Müzik Amazon Music’te kalır. İsteğe bağlıdır; ayarlardan istediğin zaman kapatabilirsin.</string>
     <string name="metadata_allow">Etkinleştir ve devam et</string>
     <string name="metadata_setting">Şarkı tanıma</string>
     <string name="metadata_setting_body">Gerektiğinde isteğe bağlı Apple genel kataloğuyla başlık ve sanatçıyı tanır.</string>
-    <string name="amazon_title">Amazon Music’i aç</string>
-    <string name="amazon_body">Amazon Music’te bir kez şarkı çal ve geri dön. Bağlantı otomatik bulunur.</string>
-    <string name="amazon_action">Amazon Music’i aç</string>
     <string name="ready_title">Telefonda hazır</string>
-    <string name="ready_body">Android Auto’da Music Bridge’i aç ve Gemini’den şarkı adı ve sanatçı iste.</string>
-    <string name="ready_limited">Tanıma kapalı veya istek belirsiz: başlık ve sanatçıyı ayrı ya da tırnak içinde belirt.</string>
+    <string name="ready_body">Android Auto’da Gemini’den Music Bridge ile bir şarkı çalmasını iste. Music Bridge ilk istekte Amazon Music’e bağlanmayı dener.</string>
+    <string name="ready_limited">Çevrimiçi tanıma kapalı. Amazon Music, Gemini’nin anladığı kelimelerle arama yapar.</string>
     <string name="ready_action">Hızlı kılavuz</string>
     <string name="voice_label">Hızlı kılavuz</string>
     <string name="voice_phrase">Music Bridge ile Lady Gaga Poker Face çal.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Deneysel beta · Gemini istekleri reddedebilir.</string>
     <string name="settings_caption">Music Bridge %1$s · Ücretsiz ve açık kaynak</string>
     <string name="quick_help">Hızlı kılavuz</string>
-    <string name="help_body">Uygulamayı kur ve Amazon Music’te müzik başlat. Android Auto’da Music Bridge’i aç. Görünmüyorsa Android Auto sürümüne art arda dokun, geliştirici ayarlarında bilinmeyen kaynaklara izin ver ve yeniden bağlan. Başlık ve sanatçıyı belirt. Gemini Spotify veya YouTube Music isterse istek uygulamaya ulaşmayabilir; uygulama yönlendirmeyi değiştiremez. Android 11+ ve isteğe bağlı oynatma sunan Amazon planı gerekir. Gerçek telefonda Desktop Head Unit ile test edildi, henüz arabada değil. Araç dururken test et.</string>
+    <string name="help_body">Android Auto’da Gemini’den Music Bridge ile bir şarkı çalmasını iste. Music Bridge ilk istekte Amazon Music’e bağlanmayı dener.\n\nGörünmüyorsa Android Auto sürümüne art arda dokun, geliştirici ayarlarında bilinmeyen kaynaklara izin ver ve yeniden bağlan. Başlık ve sanatçıyı belirt. Gemini Spotify veya YouTube Music isterse istek uygulamaya ulaşmayabilir; uygulama yönlendirmeyi değiştiremez. Android 11+ ve isteğe bağlı oynatma sunan Amazon planı gerekir. Araç dururken test et.</string>
     <string name="privacy_project">Gizlilik ve proje</string>
     <string name="support_title">Yardım ve destek</string>
     <string name="support_action">Yardım ve destek</string>
@@ -62,9 +59,7 @@
     <string name="close">Bitti</string>
     <string name="cancel">İptal</string>
     <string name="no_activity">Bu işlem için uygun uygulama yok.</string>
-    <string name="error_request">Tanıma kapalı veya istek belirsiz: başlık ve sanatçıyı ayrı ya da tırnak içinde belirt.</string>
-    <string name="error_identification">Tanıma kapalı veya istek belirsiz: başlık ve sanatçıyı ayrı ya da tırnak içinde belirt.</string>
-    <string name="error_amazon">Amazon Music’te bir kez şarkı çal ve geri dön. Bağlantı otomatik bulunur.</string>
-    <string name="error_lookup">Tanıma kapalı veya istek belirsiz: başlık ve sanatçıyı ayrı ya da tırnak içinde belirt.</string>
+    <string name="error_request">Henüz istek alınmadı. Music Bridge ile Lady Gaga Poker Face çal.</string>
+    <string name="error_amazon">Amazon Music yanıt vermedi. Park ettikten sonra Amazon Music oturumunu ve Music Bridge iznini kontrol edip yeniden dene.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

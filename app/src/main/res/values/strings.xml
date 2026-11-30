@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Music Bridge</string>
+    <string name="voice_provider_name" translatable="false">Music Bridge</string>
     <string name="access_label">Music Bridge · media session access</string>
     <string name="car_help">Ask Gemini for a song</string>
     <string name="car_subtitle">Ask Music Bridge to play a title by an artist</string>
@@ -9,8 +10,7 @@
     <string name="hero_subtitle">A simpler connection between your voice and Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Let’s get connected</string>
-    <string name="status_almost">Almost there</string>
-    <string name="status_ready">Connected to Amazon Music</string>
+    <string name="status_ready">Ready for voice requests</string>
     <string name="install_title">Start with Amazon Music</string>
     <string name="install_body">Install Amazon Music and sign in to your account. Music Bridge will find it automatically.</string>
     <string name="install_action">Get Amazon Music</string>
@@ -22,20 +22,18 @@
     <string name="access_restricted">If Android blocks the option, open Music Bridge’s App info, then the three-dot menu and “Allow restricted settings”.</string>
     <string name="access_open">Open Android settings</string>
     <string name="metadata_title">Help find the right song</string>
-    <string name="metadata_body">When a voice request arrives as text, automatic identification helps separate the song title from the artist.</string>
+    <string name="metadata_body">Let Music Bridge look up a close match when Gemini mishears a song or artist.</string>
     <string name="metadata_action">Enable song recognition</string>
+    <string name="metadata_upgrade">Check complete requests too</string>
     <string name="metadata_skip">Not now</string>
     <string name="metadata_consent_title">Recognise songs automatically?</string>
-    <string name="metadata_consent">When a request is missing separate title and artist, Music Bridge sends its search text to Apple’s public iTunes catalogue (Italy) over HTTPS. Apple also receives your IP address.\n\nNo microphone audio, Amazon credentials or Apple account are sent. Music stays in Amazon Music. Unclear matches are rejected.\n\nThis is optional. You can turn it off in settings at any time.</string>
+    <string name="metadata_consent">Music Bridge can send the search text, song title and artist to Apple’s public iTunes catalogue (Italy) over HTTPS, even when Gemini supplies both fields. Apple receives your IP address. Music Bridge may try another search using just the title or the artist.\n\nIt sends no microphone audio, Amazon credentials or Apple account. A close match may play a different song. If the catalogue has no suitable match, Amazon Music can try the words Gemini heard.\n\nYou can turn this off in settings.</string>
     <string name="metadata_allow">Enable and continue</string>
     <string name="metadata_setting">Automatic song recognition</string>
-    <string name="metadata_setting_body">Identify title and artist when needed. Uses Apple’s public catalogue.</string>
-    <string name="amazon_title">Give Amazon Music\na quick start</string>
-    <string name="amazon_body">Open Amazon Music and play a song once. Come back here: we’ll detect the connection automatically.</string>
-    <string name="amazon_action">Open Amazon Music</string>
+    <string name="metadata_setting_body">Use Apple’s public catalogue to find likely matches for a voice request.</string>
     <string name="ready_title">All set on your phone.</string>
-    <string name="ready_body">Open Music Bridge in Android Auto, then ask Gemini for a song and artist.</string>
-    <string name="ready_limited">Connected. With automatic recognition off, requests need separate title and artist, or explicit quoted boundaries.</string>
+    <string name="ready_body">In Android Auto, ask Gemini to play a song through Music Bridge. The first request will try to connect to Amazon Music.</string>
+    <string name="ready_limited">Ask for a song through Music Bridge in Android Auto. With online recognition off, Amazon Music searches using the words Gemini heard.</string>
     <string name="ready_action">How to use it in the car</string>
     <string name="voice_label">TRY SAYING</string>
     <string name="voice_phrase">Ask Music Bridge to play Poker Face by Lady Gaga.</string>
@@ -49,7 +47,7 @@
     <string name="beta_note">Experimental beta · Gemini may still refuse a request.</string>
     <string name="settings_caption">Music Bridge %1$s · Free and open source</string>
     <string name="quick_help">Quick guide</string>
-    <string name="help_body">1. Set up Music Bridge on the phone and start a song in Amazon Music once.\n\n2. Open Music Bridge in Android Auto. If it is missing, enable Android Auto developer settings by tapping its version repeatedly, then allow “Unknown sources”. Reconnect and check the launcher list.\n\n3. Ask Music Bridge to play a song and artist. The Italian “Chiedi a Music Bridge di riprodurre…” phrasing worked in our tests. English phrasing is unverified.\n\nIf Gemini asks for Spotify or YouTube Music, the request may never reach Music Bridge. The app cannot change that routing. To resume an existing queue, use Amazon Music.\n\nNeeds Android 11+ and an Amazon plan with on-demand playback. Tested with a real phone and Google’s Desktop Head Unit; actual-car testing is pending. Configure and test while parked.\n\nLocal command rules run on this phone after Gemini delivers a request. They do not send prompts back to Gemini or change its routing. Quoted title and artist can be separated locally; other incomplete requests need optional catalogue recognition.</string>
+    <string name="help_body">While parked, sign in to Amazon Music with a plan that supports on-demand playback, then grant Music Bridge media access on the phone.\n\nIn Android Auto, try “Ask Music Bridge to play Poker Face by Lady Gaga.” When a request reaches Music Bridge, it tries to connect to Amazon Music automatically. Italian wording was tested in the simulator.\n\nIf Music Bridge is missing from the Android Auto launcher, enable developer settings by tapping the Android Auto version repeatedly, allow unknown sources and reconnect. If Gemini asks you to choose another music app, Music Bridge may never receive the request.\n\nOptional catalogue recognition can help with misheard names. Amazon Music makes the final recording choice.</string>
     <string name="privacy_project">Privacy and project</string>
     <string name="support_title">Need a hand?</string>
     <string name="support_action">Help and support</string>
@@ -63,8 +61,6 @@
     <string name="cancel">Cancel</string>
     <string name="no_activity">No app is available to open this action.</string>
     <string name="error_request">No valid song request received. Specify a title and artist. No default song was started.</string>
-    <string name="error_identification">Title or artist is missing. Enable automatic recognition in settings, or provide both fields separately or in quotes.</string>
-    <string name="error_amazon">Open Amazon Music and play a song once before trying again.</string>
-    <string name="error_lookup">The title and artist could not be identified uniquely. No song was started.</string>
+    <string name="error_amazon">Amazon Music did not respond. When parked, check that you are signed in and have granted Music Bridge access, then try again.</string>
     <string name="request_amazon">Request to Amazon Music</string>
 </resources>

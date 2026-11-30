@@ -28,4 +28,50 @@ public class MetadataMatcherTest {
     @Test public void doesNotSubstituteAnotherArtist() {
         assertNull(MetadataMatcher.select("Bad Romance Lady Gaga", Arrays.asList(song("Bad Romance", "Cover Artist"))));
     }
+    @Test public void correctsMisheardArtistWithAndWithoutASeparator() {
+        for (String phrase : new String[]{"Metti Che Guaio L'Amore di Seltz Men", "Che guaio l amore Seltz Men"}) {
+            SearchRequest result = MetadataMatcher.select(phrase, Arrays.asList(song("Che Guaio L'Amore", "Other Artist"),
+                song("Che Guaio", "Elsa"), song("Che Guaio L'Amore", "Seltsam")));
+            assertNotNull(phrase, result);
+            assertEquals("Seltsam", result.artist);
+        }
+    }
+    @Test public void structuredFieldsMayAlsoBeTranscriptionErrors() {
+        CatalogQuery query = new CatalogQuery(SearchRequest.from("Che Guaio L'Amore", "Che Guaio L'Amore", "Seltz Men"));
+        assertEquals(Arrays.asList("Che Guaio L'Amore Seltz Men", "Che Guaio L'Amore", "Seltz Men"), query.terms);
+        SearchRequest result = MetadataMatcher.rank(query, Arrays.asList(song("Che Guaio L'Amore", "Other Artist"),
+            song("Che Guaio L'Amore", "Seltsam"))).song;
+        assertEquals("Seltsam", result.artist);
+        assertNotEquals(query.cacheKey,
+            new CatalogQuery(SearchRequest.from("Che Guaio L'Amore", "Che Guaio L'Amore", "Other Artist")).cacheKey);
+    }
+    @Test public void canRecoverASlightlyMisheardTitleWithAnAccurateArtist() {
+        assertEquals("Bad Romance", MetadataMatcher.select("Bad Romans Lady Gaga", Arrays.asList(
+            song("Poker Face", "Lady Gaga"), song("Bad Romance", "Lady Gaga"))).title);
+    }
+    @Test public void aBareTranscriptStillGeneratesSearchesWhenTheFullTermReturnsNothing() {
+        CatalogQuery query = new CatalogQuery(SearchRequest.from("Che guaio l amore Seltz Men", "", ""));
+        assertEquals(Arrays.asList("Che guaio l amore Seltz Men", "Che guaio l amore", "Seltz Men"), query.terms);
+        assertEquals("Stand by Me", new CatalogQuery(SearchRequest.from("Play Stand by Me", "", "")).terms.get(0));
+    }
+    @Test public void closestDistinctiveTitleBeatsIrrelevantFirstCatalogResult() {
+        assertEquals("Seltsam", MetadataMatcher.select("Che Guaio L'Amore di Completely Garbled", Arrays.asList(
+            song("Che Guaio", "Elsa"), song("Che Guaio L'Amore", "Seltsam"))).artist);
+    }
+
+    @Test public void resolvesUndelimitedTranscriptDeliveredByGeminiInTheCarSimulator() {
+        SearchRequest match = MetadataMatcher.select("che guaio l'amore salesman",
+            Arrays.asList(song("Salesman", "The Monkees"), song("Che Guaio L'Amore", "Seltsam")));
+        assertNotNull(match);
+        assertEquals("Seltsam", match.artist);
+    }
+    @Test public void noCatalogStillForwardsCurrentRequestAndNoOldMetadata() {
+        SearchRequest search = SearchRequest.from("Metti Che Guaio L'Amore di Seltz Men", "Bad Romance", "Lady Gaga").bestEffort();
+        assertEquals("Che Guaio L'Amore Seltz Men", search.query);
+        assertEquals("Che Guaio L'Amore", search.title);
+        assertEquals("Seltz Men", search.artist);
+        assertEquals("Che Guaio L'Amore Seltz Men", SearchRequest.from("Metti Che Guaio L'Amore Seltz Men", "", "").bestEffort().query);
+        assertNull(SearchRequest.from("Metti", "", ""));
+        assertNull(SearchRequest.from("!? ", "", ""));
+    }
 }

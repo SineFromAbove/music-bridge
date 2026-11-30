@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Vienkāršāks savienojums starp tavu balsi un Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Jāiestata</string>
-    <string name="status_almost">Gandrīz gatavs</string>
-    <string name="status_ready">Savienots ar Amazon Music</string>
+    <string name="status_ready">Balss komandas</string>
     <string name="install_title">Instalēt Amazon Music</string>
     <string name="install_body">Instalē Amazon Music un pieraksties. Lietotne tiks atrasta automātiski.</string>
     <string name="install_action">Instalēt Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Dziesmu atpazīšana</string>
     <string name="metadata_body">Vajadzības gadījumā atpazīst nosaukumu un izpildītāju ar neobligāto Apple publisko katalogu.</string>
     <string name="metadata_action">Dziesmu atpazīšana</string>
+    <string name="metadata_upgrade">Pārbaudīt arī pilnus pieprasījumus</string>
     <string name="metadata_skip">Ne tagad</string>
     <string name="metadata_consent_title">Dziesmu atpazīšana?</string>
-    <string name="metadata_consent">Ja trūkst nosaukuma vai izpildītāja, meklēšanas teksts ar HTTPS tiek sūtīts uz Apple publisko iTunes katalogu (Itālija). Apple saņem arī IP adresi. Mikrofona audio, Amazon pieteikšanās dati un Apple konts netiek sūtīti. Mūzika paliek Amazon Music. Neskaidras atbilstības tiek noraidītas. Neobligāti; var jebkurā laikā izslēgt iestatījumos.</string>
+    <string name="metadata_consent">Lai atrastu līdzīgus rezultātus, Music Bridge var pa HTTPS nosūtīt meklēšanas tekstu, nosaukumu un izpildītāju uz Apple publisko iTunes katalogu (Itālija), pat ja abi dati jau ir zināmi. Apple saņem arī IP adresi. Mikrofona audio, Amazon pieteikšanās dati un Apple konts netiek sūtīti. Mūzika paliek Amazon Music. Neobligāti; var jebkurā laikā izslēgt iestatījumos.</string>
     <string name="metadata_allow">Iespējot un turpināt</string>
     <string name="metadata_setting">Dziesmu atpazīšana</string>
     <string name="metadata_setting_body">Vajadzības gadījumā atpazīst nosaukumu un izpildītāju ar neobligāto Apple publisko katalogu.</string>
-    <string name="amazon_title">Atvērt Amazon Music</string>
-    <string name="amazon_body">Vienu reizi atskaņo dziesmu Amazon Music un atgriezies. Savienojums tiks atrasts automātiski.</string>
-    <string name="amazon_action">Atvērt Amazon Music</string>
     <string name="ready_title">Tālrunī gatavs</string>
-    <string name="ready_body">Atver Music Bridge Android Auto un lūdz Gemini nosaukumu un izpildītāju.</string>
-    <string name="ready_limited">Atpazīšana izslēgta vai neskaidrs pieprasījums: norādi nosaukumu un izpildītāju atsevišķi vai pēdiņās.</string>
+    <string name="ready_body">Android Auto lūdz Gemini atskaņot dziesmu, izmantojot Music Bridge. Pirmajā pieprasījumā Music Bridge mēģina izveidot savienojumu ar Amazon Music.</string>
+    <string name="ready_limited">Atpazīšana tiešsaistē ir izslēgta. Amazon Music meklē pēc vārdiem, ko sadzirdēja Gemini.</string>
     <string name="ready_action">Īsā pamācība</string>
     <string name="voice_label">Īsā pamācība</string>
     <string name="voice_phrase">Atskaņo Poker Face izpilda Lady Gaga ar Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Eksperimentāla beta · Gemini var noraidīt pieprasījumus.</string>
     <string name="settings_caption">Music Bridge %1$s · Bezmaksas un atvērtā pirmkoda</string>
     <string name="quick_help">Īsā pamācība</string>
-    <string name="help_body">Iestati lietotni un palaid mūziku Amazon Music. Atver Music Bridge Android Auto. Ja tā trūkst, vairākkārt pieskaries Android Auto versijai, izstrādātāja iestatījumos atļauj nezināmus avotus un pievieno atkārtoti. Norādi nosaukumu un izpildītāju. Ja Gemini prasa Spotify vai YouTube Music, pieprasījums var nesasniegt lietotni; tā nevar mainīt maršrutēšanu. Vajag Android 11+ un Amazon plānu ar atskaņošanu pēc pieprasījuma. Testēts īstā tālrunī ar Desktop Head Unit, vēl ne auto. Testē stāvot.</string>
+    <string name="help_body">Android Auto lūdz Gemini atskaņot dziesmu, izmantojot Music Bridge. Pirmajā pieprasījumā Music Bridge mēģina izveidot savienojumu ar Amazon Music.\n\nJa tā trūkst, vairākkārt pieskaries Android Auto versijai, izstrādātāja iestatījumos atļauj nezināmus avotus un pievieno atkārtoti. Norādi nosaukumu un izpildītāju. Ja Gemini prasa Spotify vai YouTube Music, pieprasījums var nesasniegt lietotni; tā nevar mainīt maršrutēšanu. Vajag Android 11+ un Amazon plānu ar atskaņošanu pēc pieprasījuma. Testē stāvot.</string>
     <string name="privacy_project">Privātums un projekts</string>
     <string name="support_title">Palīdzība un atbalsts</string>
     <string name="support_action">Palīdzība un atbalsts</string>
@@ -62,9 +59,7 @@
     <string name="close">Gatavs</string>
     <string name="cancel">Atcelt</string>
     <string name="no_activity">Šai darbībai nav pieejamas lietotnes.</string>
-    <string name="error_request">Atpazīšana izslēgta vai neskaidrs pieprasījums: norādi nosaukumu un izpildītāju atsevišķi vai pēdiņās.</string>
-    <string name="error_identification">Atpazīšana izslēgta vai neskaidrs pieprasījums: norādi nosaukumu un izpildītāju atsevišķi vai pēdiņās.</string>
-    <string name="error_amazon">Vienu reizi atskaņo dziesmu Amazon Music un atgriezies. Savienojums tiks atrasts automātiski.</string>
-    <string name="error_lookup">Atpazīšana izslēgta vai neskaidrs pieprasījums: norādi nosaukumu un izpildītāju atsevišķi vai pēdiņās.</string>
+    <string name="error_request">Vēl nav saņemts pieprasījums. Atskaņo Poker Face izpilda Lady Gaga ar Music Bridge.</string>
+    <string name="error_amazon">Amazon Music neatbild. Kad auto ir novietots stāvvietā, pārbaudi pieteikšanos Amazon Music un Music Bridge atļauju un mēģini vēlreiz.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

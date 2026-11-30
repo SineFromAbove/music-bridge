@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Простіший зв’язок між твоїм голосом і Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Потрібне налаштування</string>
-    <string name="status_almost">Майже готово</string>
-    <string name="status_ready">З’єднано з Amazon Music</string>
+    <string name="status_ready">Голосові команди</string>
     <string name="install_title">Установити Amazon Music</string>
     <string name="install_body">Установи Amazon Music і ввійди в обліковий запис. Програму буде знайдено автоматично.</string>
     <string name="install_action">Установити Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Розпізнавання пісень</string>
     <string name="metadata_body">За потреби визначає назву й виконавця через необов’язковий відкритий каталог Apple.</string>
     <string name="metadata_action">Розпізнавання пісень</string>
+    <string name="metadata_upgrade">Перевіряти також повні запити</string>
     <string name="metadata_skip">Не зараз</string>
     <string name="metadata_consent_title">Розпізнавання пісень?</string>
-    <string name="metadata_consent">Якщо бракує назви чи виконавця, текст пошуку надсилається через HTTPS до відкритого каталогу iTunes Apple (Італія). Apple також отримує IP-адресу. Звук мікрофона, дані входу Amazon і обліковий запис Apple не надсилаються. Музика залишається в Amazon Music. Неоднозначні збіги відхиляються. Необов’язково; можна будь-коли вимкнути в налаштуваннях.</string>
+    <string name="metadata_consent">Для пошуку схожих результатів Music Bridge може надсилати текст пошуку, назву та виконавця через HTTPS до відкритого каталогу iTunes компанії Apple (Італія), навіть якщо обидва поля вже відомі. Apple також отримує IP-адресу. Звук мікрофона, дані входу Amazon і обліковий запис Apple не надсилаються. Музика залишається в Amazon Music. Необов’язково; можна будь-коли вимкнути в налаштуваннях.</string>
     <string name="metadata_allow">Увімкнути й продовжити</string>
     <string name="metadata_setting">Розпізнавання пісень</string>
     <string name="metadata_setting_body">За потреби визначає назву й виконавця через необов’язковий відкритий каталог Apple.</string>
-    <string name="amazon_title">Відкрити Amazon Music</string>
-    <string name="amazon_body">Один раз увімкни пісню в Amazon Music й повернися. З’єднання визначимо автоматично.</string>
-    <string name="amazon_action">Відкрити Amazon Music</string>
     <string name="ready_title">На телефоні готово</string>
-    <string name="ready_body">Відкрий Music Bridge в Android Auto та попроси Gemini назву й виконавця.</string>
-    <string name="ready_limited">Розпізнавання вимкнено або запит неоднозначний: вкажи назву й виконавця окремо або в лапках.</string>
+    <string name="ready_body">В Android Auto попроси Gemini увімкнути пісню через Music Bridge. Під час першого запиту Music Bridge спробує під’єднатися до Amazon Music.</string>
+    <string name="ready_limited">Онлайн-розпізнавання вимкнено. Amazon Music шукає за словами, які почув Gemini.</string>
     <string name="ready_action">Короткий посібник</string>
     <string name="voice_label">Короткий посібник</string>
     <string name="voice_phrase">Увімкни Poker Face від Lady Gaga у Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Експериментальна бета · Gemini може відхилити запит.</string>
     <string name="settings_caption">Music Bridge %1$s · Безкоштовно й з відкритим кодом</string>
     <string name="quick_help">Короткий посібник</string>
-    <string name="help_body">Налаштуй програму та запусти музику в Amazon Music. Відкрий Music Bridge в Android Auto. Якщо її немає, кілька разів натисни версію Android Auto, дозволь невідомі джерела в налаштуваннях розробника й під’єднай знову. Назви пісню та виконавця. Якщо Gemini вимагає Spotify чи YouTube Music, запит може не дійти; програма не змінює маршрутизацію. Потрібні Android 11+ і тариф Amazon із відтворенням на вимогу. Перевірено на справжньому телефоні з Desktop Head Unit, ще не в авто. Тестуй на стоянці.</string>
+    <string name="help_body">В Android Auto попроси Gemini увімкнути пісню через Music Bridge. Під час першого запиту Music Bridge спробує під’єднатися до Amazon Music.\n\nЯкщо її немає, кілька разів натисни версію Android Auto, дозволь невідомі джерела в налаштуваннях розробника й під’єднай знову. Назви пісню та виконавця. Якщо Gemini вимагає Spotify чи YouTube Music, запит може не дійти; програма не змінює маршрутизацію. Потрібні Android 11+ і тариф Amazon із відтворенням на вимогу. Тестуй на стоянці.</string>
     <string name="privacy_project">Приватність і проєкт</string>
     <string name="support_title">Допомога й підтримка</string>
     <string name="support_action">Допомога й підтримка</string>
@@ -62,9 +59,7 @@
     <string name="close">Готово</string>
     <string name="cancel">Скасувати</string>
     <string name="no_activity">Немає програми для цієї дії.</string>
-    <string name="error_request">Розпізнавання вимкнено або запит неоднозначний: вкажи назву й виконавця окремо або в лапках.</string>
-    <string name="error_identification">Розпізнавання вимкнено або запит неоднозначний: вкажи назву й виконавця окремо або в лапках.</string>
-    <string name="error_amazon">Один раз увімкни пісню в Amazon Music й повернися. З’єднання визначимо автоматично.</string>
-    <string name="error_lookup">Розпізнавання вимкнено або запит неоднозначний: вкажи назву й виконавця окремо або в лапках.</string>
+    <string name="error_request">Запитів ще не отримано. Увімкни Poker Face від Lady Gaga у Music Bridge.</string>
+    <string name="error_amazon">Amazon Music не відповідає. На стоянці перевір вхід до Amazon Music і дозвіл для Music Bridge та спробуй ще раз.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

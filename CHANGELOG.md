@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-beta.1 — first-request playback
+
+- Attempt to restore the Amazon player when the first song request arrives. The phone setup no longer asks the driver to start playback in either app.
+- Rank plausible title and artist matches, including names split or misspelled by voice transcription. If catalogue recognition is off or unsuccessful, pass the current search to Amazon.
+- Preserve existing catalogue consent. Correcting a pair that already contains both title and artist requires a separate, optional consent upgrade.
+- Add repeatable first-request device checks for Seltsam and Lady Gaga with misheard artist names. See [testing](docs/TESTING.md) for what Amazon reported.
+
 ## 0.5.0-beta.2 — icon preview
 
 - Use the author-supplied SVG paths for the adaptive car, music-note and smile icon.

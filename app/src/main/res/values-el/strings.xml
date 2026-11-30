@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Πιο απλή σύνδεση της φωνής σου με το Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Χρειάζεται ρύθμιση</string>
-    <string name="status_almost">Σχεδόν έτοιμο</string>
-    <string name="status_ready">Σύνδεση με Amazon Music</string>
+    <string name="status_ready">Φωνητικές εντολές</string>
     <string name="install_title">Εγκατάσταση Amazon Music</string>
     <string name="install_body">Εγκατάστησε το Amazon Music και συνδέσου. Η εφαρμογή εντοπίζεται αυτόματα.</string>
     <string name="install_action">Εγκατάσταση Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Αναγνώριση τραγουδιών</string>
     <string name="metadata_body">Αναγνώριση τίτλου και καλλιτέχνη όταν χρειάζεται, προαιρετικά μέσω του δημόσιου καταλόγου Apple.</string>
     <string name="metadata_action">Αναγνώριση τραγουδιών</string>
+    <string name="metadata_upgrade">Έλεγχος και των πλήρων αιτημάτων</string>
     <string name="metadata_skip">Όχι τώρα</string>
     <string name="metadata_consent_title">Αναγνώριση τραγουδιών?</string>
-    <string name="metadata_consent">Αν λείπει τίτλος ή καλλιτέχνης, το κείμενο αναζήτησης στέλνεται μέσω HTTPS στον δημόσιο κατάλογο iTunes της Apple (Ιταλία). Η Apple λαμβάνει και τη διεύθυνση IP. Δεν στέλνονται ήχος μικροφώνου, στοιχεία σύνδεσης Amazon ή λογαριασμός Apple. Η μουσική παραμένει στο Amazon Music. Ασαφή αποτελέσματα απορρίπτονται. Προαιρετικό, απενεργοποιείται οποτεδήποτε στις ρυθμίσεις.</string>
+    <string name="metadata_consent">Για να βρει κοντινά αποτελέσματα, το Music Bridge μπορεί να στείλει το κείμενο αναζήτησης, τον τίτλο και τον καλλιτέχνη μέσω HTTPS στον δημόσιο κατάλογο iTunes της Apple (Ιταλία), ακόμη κι αν είναι γνωστά και τα δύο στοιχεία. Η Apple λαμβάνει και τη διεύθυνση IP. Δεν στέλνονται ήχος μικροφώνου, στοιχεία σύνδεσης Amazon ή λογαριασμός Apple. Η μουσική παραμένει στο Amazon Music. Προαιρετικό, απενεργοποιείται οποτεδήποτε στις ρυθμίσεις.</string>
     <string name="metadata_allow">Ενεργοποίηση και συνέχεια</string>
     <string name="metadata_setting">Αναγνώριση τραγουδιών</string>
     <string name="metadata_setting_body">Αναγνώριση τίτλου και καλλιτέχνη όταν χρειάζεται, προαιρετικά μέσω του δημόσιου καταλόγου Apple.</string>
-    <string name="amazon_title">Άνοιγμα Amazon Music</string>
-    <string name="amazon_body">Παίξε μία φορά ένα τραγούδι στο Amazon Music και επέστρεψε. Η σύνδεση εντοπίζεται αυτόματα.</string>
-    <string name="amazon_action">Άνοιγμα Amazon Music</string>
     <string name="ready_title">Έτοιμο στο τηλέφωνο</string>
-    <string name="ready_body">Άνοιξε το Music Bridge στο Android Auto και ζήτησε από το Gemini τίτλο και καλλιτέχνη.</string>
-    <string name="ready_limited">Αναγνώριση ανενεργή ή ασαφές αίτημα: δώσε τίτλο και καλλιτέχνη χωριστά ή σε εισαγωγικά.</string>
+    <string name="ready_body">Στο Android Auto, ζήτησε από το Gemini ένα τραγούδι μέσω του Music Bridge. Στο πρώτο αίτημα το Music Bridge προσπαθεί να συνδεθεί με το Amazon Music.</string>
+    <string name="ready_limited">Η online αναγνώριση είναι απενεργοποιημένη. Το Amazon Music αναζητά τις λέξεις που κατάλαβε το Gemini.</string>
     <string name="ready_action">Σύντομος οδηγός</string>
     <string name="voice_label">Σύντομος οδηγός</string>
     <string name="voice_phrase">Παίξε Poker Face από Lady Gaga στο Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Πειραματική beta · Το Gemini μπορεί να απορρίψει αιτήματα.</string>
     <string name="settings_caption">Music Bridge %1$s · Δωρεάν και ανοικτού κώδικα</string>
     <string name="quick_help">Σύντομος οδηγός</string>
-    <string name="help_body">Ρύθμισε την εφαρμογή και ξεκίνησε μουσική στο Amazon Music. Άνοιξε Music Bridge στο Android Auto. Αν λείπει, πάτησε επανειλημμένα την έκδοση Android Auto, επίτρεψε άγνωστες πηγές στις ρυθμίσεις προγραμματιστή και σύνδεσε ξανά. Ζήτησε τίτλο και καλλιτέχνη. Αν το Gemini ζητά Spotify ή YouTube Music, το αίτημα μπορεί να μη φτάσει στην εφαρμογή· αυτή δεν αλλάζει τη δρομολόγηση. Απαιτούνται Android 11+ και συνδρομή Amazon με αναπαραγωγή κατ’ απαίτηση. Δοκιμές σε πραγματικό τηλέφωνο με Desktop Head Unit, όχι ακόμα σε αυτοκίνητο. Δοκιμές μόνο σε στάση.</string>
+    <string name="help_body">Στο Android Auto, ζήτησε από το Gemini ένα τραγούδι μέσω του Music Bridge. Στο πρώτο αίτημα το Music Bridge προσπαθεί να συνδεθεί με το Amazon Music.\n\nΑν λείπει, πάτησε επανειλημμένα την έκδοση Android Auto, επίτρεψε άγνωστες πηγές στις ρυθμίσεις προγραμματιστή και σύνδεσε ξανά. Ζήτησε τίτλο και καλλιτέχνη. Αν το Gemini ζητά Spotify ή YouTube Music, το αίτημα μπορεί να μη φτάσει στην εφαρμογή· αυτή δεν αλλάζει τη δρομολόγηση. Απαιτούνται Android 11+ και συνδρομή Amazon με αναπαραγωγή κατ’ απαίτηση. Δοκιμές μόνο σε στάση.</string>
     <string name="privacy_project">Απόρρητο και έργο</string>
     <string name="support_title">Βοήθεια και υποστήριξη</string>
     <string name="support_action">Βοήθεια και υποστήριξη</string>
@@ -62,9 +59,7 @@
     <string name="close">Τέλος</string>
     <string name="cancel">Ακύρωση</string>
     <string name="no_activity">Δεν υπάρχει εφαρμογή για αυτή την ενέργεια.</string>
-    <string name="error_request">Αναγνώριση ανενεργή ή ασαφές αίτημα: δώσε τίτλο και καλλιτέχνη χωριστά ή σε εισαγωγικά.</string>
-    <string name="error_identification">Αναγνώριση ανενεργή ή ασαφές αίτημα: δώσε τίτλο και καλλιτέχνη χωριστά ή σε εισαγωγικά.</string>
-    <string name="error_amazon">Παίξε μία φορά ένα τραγούδι στο Amazon Music και επέστρεψε. Η σύνδεση εντοπίζεται αυτόματα.</string>
-    <string name="error_lookup">Αναγνώριση ανενεργή ή ασαφές αίτημα: δώσε τίτλο και καλλιτέχνη χωριστά ή σε εισαγωγικά.</string>
+    <string name="error_request">Δεν έχει ληφθεί αίτημα. Παίξε Poker Face από Lady Gaga στο Music Bridge.</string>
+    <string name="error_amazon">Το Amazon Music δεν απαντά. Όταν σταματήσεις, έλεγξε τη σύνδεση του λογαριασμού στο Amazon Music και την άδεια του Music Bridge και δοκίμασε ξανά.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

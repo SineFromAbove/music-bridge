@@ -69,11 +69,10 @@ public class CommandInterpreterTest {
         assertNull(SearchRequest.from("Play «" + "x".repeat(1025) + "» by «Artist»", "", ""));
     }
     @Test public void staleArtistOrPartialTitleCannotOverrideTheWholeRequest() {
-        for (String raw : new String[]{"Play Bad Romance by Cover Artist", "Play Bad Romance by Lady Gaga and Poker Face by Lady Gaga"}) {
-            SearchRequest request = SearchRequest.from(raw, "Bad Romance", "Lady Gaga");
-            assertEquals("", request.title);
-            assertEquals("", request.artist);
-        }
+        SearchRequest request = SearchRequest.from("Play Bad Romance by Cover Artist", "Bad Romance", "Lady Gaga");
+        assertEquals("", request.title);
+        assertEquals("", request.artist);
+        assertNull(SearchRequest.from("Play Bad Romance by Lady Gaga and Poker Face by Lady Gaga", "Bad Romance", "Lady Gaga"));
         assertEquals("Lady Gaga", SearchRequest.from("Bad Romance", "Bad Romance", "Lady Gaga").artist);
     }
 }

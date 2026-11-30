@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Een eenvoudigere verbinding tussen je stem en Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Instellen nodig</string>
-    <string name="status_almost">Bijna klaar</string>
-    <string name="status_ready">Verbonden met Amazon Music</string>
+    <string name="status_ready">Spraakopdrachten</string>
     <string name="install_title">Amazon Music installeren</string>
     <string name="install_body">Installeer Amazon Music en meld je aan. De app wordt automatisch gevonden.</string>
     <string name="install_action">Amazon Music installeren</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Nummerherkenning</string>
     <string name="metadata_body">Herkent zo nodig titel en artiest via de optionele openbare Apple-catalogus.</string>
     <string name="metadata_action">Nummerherkenning</string>
+    <string name="metadata_upgrade">Ook volledige verzoeken controleren</string>
     <string name="metadata_skip">Niet nu</string>
     <string name="metadata_consent_title">Nummerherkenning?</string>
-    <string name="metadata_consent">Ontbreekt titel of artiest, dan gaat de zoektekst via HTTPS naar Apples openbare iTunes-catalogus (Italië). Apple ontvangt ook je IP-adres. Geen microfoonaudio, Amazon-inloggegevens of Apple-account worden verstuurd. Muziek blijft in Amazon Music. Onduidelijke resultaten worden geweigerd. Optioneel; altijd uit te schakelen in de instellingen.</string>
+    <string name="metadata_consent">Om vergelijkbare nummers te zoeken kan Music Bridge de zoektekst, titel en artiest via HTTPS naar de openbare iTunes-catalogus van Apple (Italië) sturen, ook als beide al bekend zijn. Apple ontvangt ook je IP-adres. Geen microfoonaudio, Amazon-inloggegevens of Apple-account worden verstuurd. Muziek blijft in Amazon Music. Optioneel; altijd uit te schakelen in de instellingen.</string>
     <string name="metadata_allow">Inschakelen en doorgaan</string>
     <string name="metadata_setting">Nummerherkenning</string>
     <string name="metadata_setting_body">Herkent zo nodig titel en artiest via de optionele openbare Apple-catalogus.</string>
-    <string name="amazon_title">Amazon Music openen</string>
-    <string name="amazon_body">Speel eenmaal een nummer af in Amazon Music en kom terug. De verbinding wordt automatisch gevonden.</string>
-    <string name="amazon_action">Amazon Music openen</string>
     <string name="ready_title">Klaar op je telefoon</string>
-    <string name="ready_body">Open Music Bridge in Android Auto en vraag Gemini om een titel en artiest.</string>
-    <string name="ready_limited">Herkenning uit of opdracht onduidelijk: geef titel en artiest afzonderlijk of tussen aanhalingstekens op.</string>
+    <string name="ready_body">Vraag Gemini in Android Auto een nummer af te spelen via Music Bridge. Bij de eerste vraag probeert Music Bridge verbinding te maken met Amazon Music.</string>
+    <string name="ready_limited">Online herkenning staat uit. Amazon Music zoekt met de woorden die Gemini heeft verstaan.</string>
     <string name="ready_action">Snelgids</string>
     <string name="voice_label">Snelgids</string>
     <string name="voice_phrase">Speel Poker Face van Lady Gaga op Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Experimentele bèta · Gemini kan opdrachten weigeren.</string>
     <string name="settings_caption">Music Bridge %1$s · Gratis en open source</string>
     <string name="quick_help">Snelgids</string>
-    <string name="help_body">Stel de app in en start eenmaal muziek in Amazon Music. Open Music Bridge in Android Auto. Ontbreekt de app, tik herhaaldelijk op de Android Auto-versie, schakel onbekende bronnen in en verbind opnieuw. Noem titel en artiest. Als Gemini Spotify of YouTube Music vraagt, bereikt de opdracht de app mogelijk niet; de app kan die routering niet veranderen. Android 11+ en Amazon met afspelen op aanvraag vereist. Getest op een echte telefoon met Desktop Head Unit, nog niet in een auto. Test stilstaand.</string>
+    <string name="help_body">Vraag Gemini in Android Auto een nummer af te spelen via Music Bridge. Bij de eerste vraag probeert Music Bridge verbinding te maken met Amazon Music.\n\nOntbreekt de app, tik herhaaldelijk op de Android Auto-versie, schakel onbekende bronnen in en verbind opnieuw. Noem titel en artiest. Als Gemini Spotify of YouTube Music vraagt, bereikt de opdracht de app mogelijk niet; de app kan die routering niet veranderen. Android 11+ en Amazon met afspelen op aanvraag vereist. Test stilstaand.</string>
     <string name="privacy_project">Privacy en project</string>
     <string name="support_title">Hulp en ondersteuning</string>
     <string name="support_action">Hulp en ondersteuning</string>
@@ -62,9 +59,7 @@
     <string name="close">Gereed</string>
     <string name="cancel">Annuleren</string>
     <string name="no_activity">Geen app beschikbaar voor deze actie.</string>
-    <string name="error_request">Herkenning uit of opdracht onduidelijk: geef titel en artiest afzonderlijk of tussen aanhalingstekens op.</string>
-    <string name="error_identification">Herkenning uit of opdracht onduidelijk: geef titel en artiest afzonderlijk of tussen aanhalingstekens op.</string>
-    <string name="error_amazon">Speel eenmaal een nummer af in Amazon Music en kom terug. De verbinding wordt automatisch gevonden.</string>
-    <string name="error_lookup">Herkenning uit of opdracht onduidelijk: geef titel en artiest afzonderlijk of tussen aanhalingstekens op.</string>
+    <string name="error_request">Nog geen opdracht ontvangen. Speel Poker Face van Lady Gaga op Music Bridge.</string>
+    <string name="error_amazon">Amazon Music reageert niet. Controleer bij stilstand of je bent aangemeld bij Amazon Music en Music Bridge toestemming heeft. Probeer het opnieuw.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

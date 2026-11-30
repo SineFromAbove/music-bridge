@@ -1,5 +1,6 @@
 package io.github.sinefromabove.musicbridge;
 
+import android.app.NotificationManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
@@ -73,7 +74,9 @@ public final class MainActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
         });
         skip.setOnClickListener(view -> {
-            prefs.edit().putBoolean("metadataChoiceMade", true).apply(); update();
+            prefs.edit().putBoolean("metadataChoiceMade", true)
+                .putBoolean("correctStructuredMetadata", false).apply();
+            update();
         });
         browser = new MediaBrowserCompat(this, new ComponentName(this, BridgeService.class),
             new MediaBrowserCompat.ConnectionCallback() {
@@ -88,7 +91,7 @@ public final class MainActivity extends AppCompatActivity {
         boolean metadata = prefs.getBoolean("onlineMetadata", false);
         MediaController amazon = amazonSession();
         SetupState.Step step = SetupState.next(amazonInstalled(), accessEnabled(), metadata,
-            prefs.getBoolean("metadataChoiceMade", false), amazon != null);
+            prefs.getBoolean("metadataChoiceMade", false), prefs.contains("correctStructuredMetadata"));
         if (step != displayedStep || metadata != displayedMetadata) {
             boolean changed = displayedStep != null;
             displayedStep = step; displayedMetadata = metadata;
@@ -102,11 +105,8 @@ public final class MainActivity extends AppCompatActivity {
                     configure(R.string.status_setup, R.string.access_title, R.string.access_body,
                         R.string.access_action, this::explainAccess); break;
                 case METADATA:
-                    configure(R.string.status_almost, R.string.metadata_title, R.string.metadata_body,
-                        R.string.metadata_action, () -> explainMetadata(null)); break;
-                case AMAZON:
-                    configure(R.string.status_almost, R.string.amazon_title, R.string.amazon_body,
-                        R.string.amazon_action, this::openAmazon); break;
+                    configure(R.string.status_ready, R.string.metadata_title, R.string.metadata_body,
+                        metadata ? R.string.metadata_upgrade : R.string.metadata_action, () -> explainMetadata(null)); break;
                 case READY:
                     configure(R.string.status_ready, R.string.ready_title,
                         metadata ? R.string.ready_body : R.string.ready_limited,
@@ -141,12 +141,8 @@ public final class MainActivity extends AppCompatActivity {
         catch (PackageManager.NameNotFoundException error) { return false; }
     }
     private boolean accessEnabled() {
-        String enabled = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
-        if (enabled == null) return false;
-        ComponentName expected = new ComponentName(this, SessionAccess.class);
-        for (String item : enabled.split(":"))
-            if (expected.equals(ComponentName.unflattenFromString(item))) return true;
-        return false;
+        return getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(
+            new ComponentName(this, SessionAccess.class));
     }
     private MediaController amazonSession() {
         try {
@@ -160,10 +156,6 @@ public final class MainActivity extends AppCompatActivity {
             }
             return candidate;
         } catch (SecurityException error) { return null; }
-    }
-    private void openAmazon() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(AMAZON);
-        if (launch != null) open(launch); else update();
     }
     private void open(Intent intent) {
         try { startActivity(intent); }
@@ -189,7 +181,8 @@ public final class MainActivity extends AppCompatActivity {
         Sheet sheet = sheet(R.string.metadata_consent_title);
         paragraph(sheet.root, getString(R.string.metadata_consent));
         action(sheet.root, R.string.metadata_allow, true, () -> {
-            prefs.edit().putBoolean("onlineMetadata", true).putBoolean("metadataChoiceMade", true).apply();
+            prefs.edit().putBoolean("onlineMetadata", true).putBoolean("metadataChoiceMade", true)
+                .putBoolean("correctStructuredMetadata", true).apply();
             sheet.dialog.dismiss(); update();
         });
         action(sheet.root, R.string.cancel, false, sheet.dialog::dismiss);
@@ -208,10 +201,19 @@ public final class MainActivity extends AppCompatActivity {
         recognition.setChecked(prefs.getBoolean("onlineMetadata", false));
         sheet.root.addView(recognition, matchWrap());
         paragraph(sheet.root, getString(R.string.metadata_setting_body));
+        MaterialButton upgrade = action(sheet.root, R.string.metadata_upgrade, false, () -> {
+            sheet.dialog.dismiss();
+            explainMetadata(null);
+        });
+        upgrade.setVisibility(recognition.isChecked() && !prefs.getBoolean("correctStructuredMetadata", false)
+            ? View.VISIBLE : View.GONE);
         recognition.setOnCheckedChangeListener((view, checked) -> {
             if (checked && !prefs.getBoolean("onlineMetadata", false)) explainMetadata(recognition);
             else if (!checked && prefs.getBoolean("onlineMetadata", false)) {
-                prefs.edit().putBoolean("onlineMetadata", false).putBoolean("metadataChoiceMade", true).apply(); update();
+                prefs.edit().putBoolean("onlineMetadata", false).putBoolean("metadataChoiceMade", true)
+                    .putBoolean("correctStructuredMetadata", false).apply();
+                upgrade.setVisibility(View.GONE);
+                update();
             }
         });
         action(sheet.root, R.string.quick_help, false, () -> { sheet.dialog.dismiss(); help(); });
@@ -242,9 +244,11 @@ public final class MainActivity extends AppCompatActivity {
             action(confirm.root, R.string.cancel, false, confirm.dialog::dismiss); show(confirm);
         });
         action(sheet.root, R.string.clear_report, false, () -> {
-            boolean consent = prefs.getBoolean("onlineMetadata", false);
-            boolean chosen = prefs.getBoolean("metadataChoiceMade", false);
-            prefs.edit().clear().putBoolean("onlineMetadata", consent).putBoolean("metadataChoiceMade", chosen).apply();
+            SharedPreferences.Editor cleanup = prefs.edit().clear();
+            for (String key : new String[]{"onlineMetadata", "metadataChoiceMade", "correctStructuredMetadata"}) {
+                if (prefs.contains(key)) cleanup.putBoolean(key, prefs.getBoolean(key, false));
+            }
+            cleanup.apply();
             Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show(); sheet.dialog.dismiss(); update();
         });
         action(sheet.root, R.string.close, false, sheet.dialog::dismiss); show(sheet);
@@ -276,13 +280,14 @@ public final class MainActivity extends AppCompatActivity {
         view.setText(text); view.setPadding(0, dp(16), 0, dp(8));
         root.addView(view, matchWrap());
     }
-    private void action(LinearLayout root, int text, boolean filled, Runnable run) {
+    private MaterialButton action(LinearLayout root, int text, boolean filled, Runnable run) {
         MaterialButton button = new MaterialButton(this, null, filled ?
             com.google.android.material.R.attr.materialButtonStyle : androidx.appcompat.R.attr.borderlessButtonStyle);
         button.setText(text); button.setAllCaps(false); button.setMinHeight(dp(filled ? 60 : 48));
         button.setGravity(Gravity.CENTER); button.setOnClickListener(view -> run.run());
         LinearLayout.LayoutParams params = matchWrap(); params.topMargin = dp(8);
         root.addView(button, params);
+        return button;
     }
     private LinearLayout.LayoutParams matchWrap() {
         return new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);

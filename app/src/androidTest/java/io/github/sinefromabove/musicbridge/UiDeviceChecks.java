@@ -3,6 +3,7 @@ package io.github.sinefromabove.musicbridge;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
@@ -21,12 +22,17 @@ import java.io.FileOutputStream;
 /** Real Android inflation, consent-cancellation and layout captures. Never grants system access or plays music. */
 public final class UiDeviceChecks extends Instrumentation {
     private Activity activity;
+    private boolean originalOnline, originalStructured, originalStructuredChoice;
     private final StringBuilder report = new StringBuilder();
     @Override public void onCreate(Bundle args) { super.onCreate(args); start(); }
     @Override public void onStart() {
         int result = Activity.RESULT_OK;
         try {
             activity = startActivitySync(new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            SharedPreferences prefs = activity.getSharedPreferences("probe", 0);
+            originalOnline = prefs.getBoolean("onlineMetadata", false);
+            originalStructured = prefs.getBoolean("correctStructuredMetadata", false);
+            originalStructuredChoice = prefs.contains("correctStructuredMetadata");
             waitForIdleSync();
             runOnMainSync(() -> {
                 checkLocales();
@@ -57,14 +63,18 @@ public final class UiDeviceChecks extends Instrumentation {
                 check(window != null, "Settings sheet failed to open");
                 check(count(window, MaterialSwitch.class) == 1, "Settings must contain exactly one switch");
                 capture(sheetView(window), "settings.png");
-                if (!activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false)) {
+                if (!originalOnline) {
                     MaterialSwitch toggle = (MaterialSwitch) first(window, MaterialSwitch.class);
                     toggle.performClick();
+                } else if (!originalStructured) {
+                    View upgrade = text(window, activity.getString(R.string.metadata_upgrade));
+                    check(upgrade != null && upgrade.isShown(), "Cannot opt in to expanded recognition");
+                    upgrade.performClick();
                 }
             });
             waitForIdleSync();
             runOnMainSync(() -> {
-                if (!activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false)) {
+                if (!originalOnline || !originalStructured) {
                     View consent = windowWith(activity.getString(R.string.metadata_consent_title));
                     check(consent != null, "Enabling recognition bypassed the disclosure");
                     capture(sheetView(consent), "consent.png");
@@ -73,13 +83,21 @@ public final class UiDeviceChecks extends Instrumentation {
                 }
             });
             waitForIdleSync();
+            if (originalOnline && !originalStructured) {
+                runOnMainSync(() -> activity.findViewById(R.id.settings_button).performClick());
+                waitForIdleSync();
+            }
             runOnMainSync(() -> {
                 View settings = windowWith(activity.getString(R.string.settings_title));
                 MaterialSwitch toggle = (MaterialSwitch) first(settings, MaterialSwitch.class);
-                boolean stored = activity.getSharedPreferences("probe", 0).getBoolean("onlineMetadata", false);
-                check(toggle.isChecked() == stored, "Cancelling consent left switch and stored choice inconsistent");
+                check(toggle.isChecked() == originalOnline && prefs.getBoolean("onlineMetadata", false) == originalOnline,
+                    "Cancelling consent changed existing lookup permission");
+                check(prefs.getBoolean("correctStructuredMetadata", false) == originalStructured
+                    && prefs.contains("correctStructuredMetadata") == originalStructuredChoice,
+                    "Cancelling consent changed the scope of lookup");
                 report.append("PASS: Material UI inflated; no manual search fields; one setting; switch matches stored choice.\n");
-                report.append(stored ? "Existing opt-in preserved; cancellation path skipped.\n" : "Disclosure and consent cancellation verified.\n");
+                report.append(originalOnline && originalStructured ? "Existing expanded opt-in preserved.\n"
+                    : "Disclosure and consent cancellation verified.\n");
                 activity.finish();
             });
         } catch (Exception | AssertionError error) { result = Activity.RESULT_CANCELED; report.append("FAIL: ").append(error); }
@@ -95,7 +113,7 @@ public final class UiDeviceChecks extends Instrumentation {
             View layout = android.view.LayoutInflater.from(themed).inflate(R.layout.activity_main, null, false);
             check(layout.findViewById(R.id.primary_action) instanceof MaterialButton, language + ": Material layout inflation failed");
             for (int key : new int[]{R.string.metadata_consent, R.string.access_explanation, R.string.report_warning,
-                R.string.help_body, R.string.error_request, R.string.error_lookup}) {
+                R.string.help_body, R.string.error_request, R.string.error_amazon, R.string.metadata_upgrade}) {
                 String translated = localized.getString(key);
                 check(!translated.trim().isEmpty(), language + ": empty translation");
                 if (!language.equals("en")) {

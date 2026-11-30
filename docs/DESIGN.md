@@ -15,8 +15,7 @@ The home shows exactly one next action, derived from current prerequisites:
 1. Install Amazon Music if absent.
 2. Explain Android's broad notification permission and open its settings.
 3. Offer optional automatic song recognition with an explicit Apple-query disclosure. Users can decline; an existing opt-in is preserved.
-4. Open Amazon Music so the user can start a song once. Detect the active session automatically on returning.
-5. Show connected status, the voice example and Amazon's current track if available.
+4. Show the voice example when setup is complete, including when Amazon is idle. Show current playback separately when Amazon supplies track metadata.
 
 There are no manual title/artist fields, saved test song, raw playback state codes or diagnostic reports on the home. Settings has one switch: online recognition. Help, privacy and manual report sharing sit behind secondary sheets. Reports remain local, and clearing them preserves the user's recognition choice.
 

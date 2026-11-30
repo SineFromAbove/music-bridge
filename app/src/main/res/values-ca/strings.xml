@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Una connexió més senzilla entre la teva veu i Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Cal configurar</string>
-    <string name="status_almost">Gairebé a punt</string>
-    <string name="status_ready">Connectat a Amazon Music</string>
+    <string name="status_ready">Ordres de veu</string>
     <string name="install_title">Instal·la Amazon Music</string>
     <string name="install_body">Instal·la Amazon Music i inicia la sessió. Es detectarà automàticament.</string>
     <string name="install_action">Instal·la Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Identificació de cançons</string>
     <string name="metadata_body">Identifica el títol i l’artista quan cal, amb el catàleg públic opcional d’Apple.</string>
     <string name="metadata_action">Identificació de cançons</string>
+    <string name="metadata_upgrade">Comprova també les peticions completes</string>
     <string name="metadata_skip">Ara no</string>
     <string name="metadata_consent_title">Identificació de cançons?</string>
-    <string name="metadata_consent">Si falta el títol o l’artista, el text de cerca s’envia per HTTPS al catàleg públic iTunes d’Apple (Itàlia). Apple també rep l’adreça IP. No s’envien àudio del micròfon, credencials d’Amazon ni compte Apple. La música es queda a Amazon Music. Es rebutgen coincidències ambigües. És opcional i es pot desactivar a la configuració quan vulguis.</string>
+    <string name="metadata_consent">Per trobar resultats semblants, Music Bridge pot enviar el text de la cerca, el títol i l’artista per HTTPS al catàleg públic iTunes d’Apple (Itàlia), encara que ja tingui totes dues dades. Apple també rep l’adreça IP. No s’envien àudio del micròfon, credencials d’Amazon ni compte Apple. La música es queda a Amazon Music. És opcional i es pot desactivar a la configuració quan vulguis.</string>
     <string name="metadata_allow">Activa i continua</string>
     <string name="metadata_setting">Identificació de cançons</string>
     <string name="metadata_setting_body">Identifica el títol i l’artista quan cal, amb el catàleg públic opcional d’Apple.</string>
-    <string name="amazon_title">Obre Amazon Music</string>
-    <string name="amazon_body">Reprodueix una cançó un cop a Amazon Music i torna aquí. Detectarem la connexió automàticament.</string>
-    <string name="amazon_action">Obre Amazon Music</string>
     <string name="ready_title">A punt al telèfon</string>
-    <string name="ready_body">Obre Music Bridge a Android Auto i demana a Gemini un títol i un artista.</string>
-    <string name="ready_limited">Identificació desactivada o petició ambigua: indica títol i artista per separat o entre cometes.</string>
+    <string name="ready_body">A Android Auto, demana a Gemini una cançó a través de Music Bridge. Amb la primera petició, Music Bridge intenta connectar-se a Amazon Music.</string>
+    <string name="ready_limited">El reconeixement en línia està desactivat. Amazon Music cerca amb les paraules que ha entès Gemini.</string>
     <string name="ready_action">Guia ràpida</string>
     <string name="voice_label">Guia ràpida</string>
     <string name="voice_phrase">Reprodueix Poker Face de Lady Gaga amb Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Beta experimental · Gemini pot rebutjar peticions.</string>
     <string name="settings_caption">Music Bridge %1$s · Gratuït i de codi obert</string>
     <string name="quick_help">Guia ràpida</string>
-    <string name="help_body">Configura l’aplicació i engega música a Amazon Music. Obre Music Bridge a Android Auto. Si no hi surt, toca repetidament la versió d’Android Auto, permet fonts desconegudes a les opcions de desenvolupador i torna a connectar. Indica títol i artista. Si Gemini exigeix Spotify o YouTube Music, la petició pot no arribar; l’aplicació no pot canviar aquest encaminament. Cal Android 11+ i un pla Amazon amb reproducció a la carta. Provat en telèfon real amb Desktop Head Unit, encara no al cotxe. Fes les proves amb el vehicle aturat.</string>
+    <string name="help_body">A Android Auto, demana a Gemini una cançó a través de Music Bridge. Amb la primera petició, Music Bridge intenta connectar-se a Amazon Music.\n\nSi no hi surt, toca repetidament la versió d’Android Auto, permet fonts desconegudes a les opcions de desenvolupador i torna a connectar. Indica títol i artista. Si Gemini exigeix Spotify o YouTube Music, la petició pot no arribar; l’aplicació no pot canviar aquest encaminament. Cal Android 11+ i un pla Amazon amb reproducció a la carta. Fes les proves amb el vehicle aturat.</string>
     <string name="privacy_project">Privadesa i projecte</string>
     <string name="support_title">Ajuda i suport</string>
     <string name="support_action">Ajuda i suport</string>
@@ -62,9 +59,7 @@
     <string name="close">Fet</string>
     <string name="cancel">Cancel·la</string>
     <string name="no_activity">No hi ha cap aplicació per a aquesta acció.</string>
-    <string name="error_request">Identificació desactivada o petició ambigua: indica títol i artista per separat o entre cometes.</string>
-    <string name="error_identification">Identificació desactivada o petició ambigua: indica títol i artista per separat o entre cometes.</string>
-    <string name="error_amazon">Reprodueix una cançó un cop a Amazon Music i torna aquí. Detectarem la connexió automàticament.</string>
-    <string name="error_lookup">Identificació desactivada o petició ambigua: indica títol i artista per separat o entre cometes.</string>
+    <string name="error_request">Encara no s’ha rebut cap petició. Reprodueix Poker Face de Lady Gaga amb Music Bridge.</string>
+    <string name="error_amazon">Amazon Music no respon. Amb el vehicle aturat, comprova la sessió d’Amazon Music i el permís de Music Bridge i torna-ho a provar.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

@@ -1,6 +1,7 @@
 package io.github.sinefromabove.musicbridge;
 
 import android.app.PendingIntent;
+import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -34,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 
 /** Exposes an independent car media provider and delegates to Amazon's active session. */
 public final class BridgeService extends MediaBrowserServiceCompat {
-    private static final String AMAZON = "com.amazon.mp3";
+    private static final String AMAZON = AmazonBrowserConnection.PACKAGE;
     private static final String ROOT = "music_bridge_root";
     private static final String HELP = "voice_search_help";
     private static final long SEARCH_ACTIONS = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PLAY_FROM_SEARCH
@@ -52,11 +53,13 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private final ThreadPoolExecutor lookupExecutor = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
         new LinkedBlockingQueue<>(1), new ThreadPoolExecutor.DiscardOldestPolicy());
     private Future<?> lookupTask;
+    private AmazonBrowserConnection coldConnection;
     private int requestSequence;
     private boolean destroyed;
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener = (preferences, key) -> {
         if ("onlineMetadata".equals(key) && !preferences.getBoolean(key, false)) {
-            handler.post(() -> { if (!destroyed) cancelLookup(); });
+            if (Looper.myLooper() == handler.getLooper()) cancelPending();
+            else handler.post(() -> { if (!destroyed) cancelPending(); });
         }
     };
     private final MediaController.Callback amazonCallback = new MediaController.Callback() {
@@ -65,7 +68,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         @Override public void onSessionDestroyed() { detach(); attach(); }
     };
     private final Runnable poll = new Runnable() {
-        @Override public void run() { attach(); handler.postDelayed(this, 1500); }
+        @Override public void run() {
+            attach();
+            if (coldConnection != null) coldConnection.poll(amazon);
+            handler.postDelayed(this, 1500);
+        }
     };
 
     @Override public void onCreate() {
@@ -92,6 +99,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 if (!trustedCaller()) return;
                 record("Ricevuto PREPARE_FROM_MEDIA_ID: " + mediaId);
                 SearchRequest selected = requests.consume(mediaId, SystemClock.elapsedRealtime());
+                cancelPending();
                 requests.prepare(selected, SystemClock.elapsedRealtime());
                 if (selected == null) failure(R.string.error_request);
             }
@@ -101,6 +109,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
             @Override public void onPrepareFromSearch(String query, Bundle extras) {
                 if (!trustedCaller()) return;
                 // Preparation must not start playback. Preserve the request for a subsequent onPlay.
+                cancelPending();
                 requests.prepare(request(query, extras), SystemClock.elapsedRealtime());
                 record("Ricevuto PREPARE_FROM_SEARCH: " + query + " (nessuna riproduzione avviata)");
             }
@@ -109,6 +118,8 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PLAY_FROM_MEDIA_ID: " + mediaId);
                 SearchRequest selected = requests.consume(mediaId, SystemClock.elapsedRealtime());
                 if (selected == null) {
+                    cancelPending();
+                    requests.clearPrepared();
                     failure(R.string.error_request);
                 } else forward(selected.query, bundle(selected));
             }
@@ -117,10 +128,10 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PLAY senza ricerca");
                 SearchRequest prepared = requests.takePrepared(SystemClock.elapsedRealtime());
                 if (prepared != null) forward(prepared.query, bundle(prepared));
-                else failure(R.string.error_request);
+                else { cancelPending(); failure(R.string.error_request); }
             }
-            @Override public void onPause() { if (trustedCaller()) { cancelLookup(); if (target()) amazon.getTransportControls().pause(); } }
-            @Override public void onStop() { if (trustedCaller()) { cancelLookup(); if (target()) amazon.getTransportControls().stop(); } }
+            @Override public void onPause() { if (trustedCaller()) { requests.clearPrepared(); cancelPending(); if (target()) amazon.getTransportControls().pause(); } }
+            @Override public void onStop() { if (trustedCaller()) { requests.clearPrepared(); cancelPending(); if (target()) amazon.getTransportControls().stop(); } }
             @Override public void onSkipToNext() { if (trustedCaller() && target()) amazon.getTransportControls().skipToNext(); }
             @Override public void onSkipToPrevious() { if (trustedCaller() && target()) amazon.getTransportControls().skipToPrevious(); }
             @Override public void onSeekTo(long position) { if (trustedCaller() && target()) amazon.getTransportControls().seekTo(position); }
@@ -207,8 +218,10 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         String query = string(extras, android.app.SearchManager.QUERY);
         SearchRequest search = request(query, extras);
         if (search == null) {
+            cancelPending();
+            requests.clearPrepared();
             failure(R.string.error_request);
-        } else if (prepare) requests.prepare(search, SystemClock.elapsedRealtime());
+        } else if (prepare) { cancelPending(); requests.prepare(search, SystemClock.elapsedRealtime()); }
         else forward(search.query, bundle(search));
     }
 
@@ -222,75 +235,119 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         requests.clearPrepared();
         record("Ricevuto PLAY_FROM_SEARCH: query=" + rawQuery + "; titolo=" + string(incoming, MediaStore.EXTRA_MEDIA_TITLE)
             + "; artista=" + string(incoming, MediaStore.EXTRA_MEDIA_ARTIST));
-        cancelLookup();
+        cancelPending();
         SearchRequest search = request(rawQuery, incoming);
         if (search == null) { failure(R.string.error_request); return; }
         final int sequence = requestSequence;
-        final String album = string(incoming, MediaStore.EXTRA_MEDIA_ALBUM);
-        if (search.title.isEmpty() || search.artist.isEmpty()) {
-            if (!prefs.getBoolean("onlineMetadata", false)) {
-                failure(R.string.error_identification); return;
-            }
+        final String album = search.title.isEmpty() || search.artist.isEmpty() ? "" : string(incoming, MediaStore.EXTRA_MEDIA_ALBUM);
+        if (prefs.getBoolean("onlineMetadata", false) && (search.title.isEmpty() || search.artist.isEmpty()
+            || prefs.getBoolean("correctStructuredMetadata", false))) {
             record("Identificazione metadati Apple: " + search.query);
-            publishState(new PlaybackState.Builder().setActions(SEARCH_ACTIONS | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP)
-                .setState(PlaybackState.STATE_CONNECTING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 0).build());
+            connecting();
             lookupTask = lookupExecutor.submit(() -> {
                 try {
-                    SearchRequest identified = resolver.resolve(search.query);
+                    SearchRequest identified = resolver.resolve(search);
                     handler.post(() -> {
-                        if (destroyed || sequence != requestSequence) return;
+                        if (destroyed || sequence != requestSequence || !prefs.getBoolean("onlineMetadata", false)) return;
                         record("Identificato titolo=" + identified.title + "; artista=" + identified.artist);
-                        deliver(identified, album);
+                        boolean sameFields = SearchRequest.sameTitle(search.title, identified.title)
+                            && SearchRequest.sameTitle(search.artist, identified.artist);
+                        deliver(identified, sameFields ? album : "");
                     });
                 } catch (Exception error) {
                     handler.post(() -> {
                         if (!destroyed && sequence == requestSequence) {
-                            record("Identificazione: " + error.getClass().getSimpleName());
-                            failure(R.string.error_lookup);
+                            record("Ricerca diretta in Amazon dopo identificazione non disponibile: " + error.getClass().getSimpleName());
+                            deliver(search.bestEffort(), album);
                         }
                     });
                 }
             });
-        } else deliver(search, album);
+        } else deliver(search.bestEffort(), album);
     }
 
-    private void cancelLookup() {
+    private void cancelPending() {
         requestSequence++;
         if (lookupTask != null) lookupTask.cancel(true);
         lookupTask = null;
         lookupExecutor.purge();
+        if (coldConnection != null) coldConnection.close();
+        coldConnection = null;
     }
 
     private void deliver(SearchRequest search, String album) {
-        String title = search.title, artist = search.artist;
-        // Amazon gets canonical fields, never conversational wrappers or a saved example.
-        String query = (title + " " + artist).trim();
-        if (!target()) return;
-        PlaybackState state = amazon.getPlaybackState();
-        if (state != null && state.getState() == PlaybackState.STATE_NONE) {
-            failure(R.string.error_amazon); return;
+        if (search == null || search.query.isEmpty()) { failure(R.string.error_request); return; }
+        if (!sessionAccessGranted()) { failure(R.string.error_amazon); return; }
+        attach();
+        if (AmazonBrowserConnection.readyForSearch(amazon)) {
+            submit(amazon, search, album, null);
+            return;
         }
-        if (state == null || (state.getActions() & PlaybackState.ACTION_PLAY_FROM_SEARCH) == 0) {
-            failure(R.string.error_amazon); return;
-        }
+        record("Connessione al servizio multimediale Amazon per la prima richiesta");
+        connecting();
+        final int sequence = requestSequence;
+        coldConnection = new AmazonBrowserConnection(this, handler, new AmazonBrowserConnection.Listener() {
+            @Override public void onReady(MediaController controller, String mediaId) {
+                if (destroyed || sequence != requestSequence) return;
+                if (sessionAccessGranted()) submit(controller, search, album, mediaId);
+                else { cancelPending(); failure(R.string.error_amazon); }
+            }
+            @Override public void onUnavailable() {
+                if (destroyed || sequence != requestSequence) return;
+                attach();
+                if (sessionAccessGranted() && AmazonBrowserConnection.readyForSearch(amazon)) submit(amazon, search, album, null);
+                else failure(R.string.error_amazon);
+            }
+            @Override public void onDiagnostic(String message) { record(message); }
+            @Override public boolean canOpenSearchPage() {
+                if (destroyed || sequence != requestSequence || !sessionAccessGranted()) return false;
+                AmazonBrowserConnection pending = coldConnection;
+                attach();
+                pending.poll(amazon);
+                return pending.waiting();
+            }
+        });
+        coldConnection.start(search, searchExtras(search, album));
+    }
+
+    private boolean sessionAccessGranted() {
+        return getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(
+            new ComponentName(this, SessionAccess.class));
+    }
+
+    private void connecting() {
+        publishState(new PlaybackState.Builder().setActions(SEARCH_ACTIONS | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP)
+            .setState(PlaybackState.STATE_CONNECTING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 0).build());
+    }
+
+    private Bundle searchExtras(SearchRequest search, String album) {
+        String title = search.title, artist = search.artist, query = search.query;
         Bundle extras = new Bundle();
         extras.putString(android.app.SearchManager.QUERY, query);
         extras.putString(MediaStore.EXTRA_MEDIA_FOCUS, title.isEmpty() ? "vnd.android.cursor.item/*" : "vnd.android.cursor.item/audio");
         if (!title.isEmpty()) extras.putString(MediaStore.EXTRA_MEDIA_TITLE, title);
         if (!artist.isEmpty()) extras.putString(MediaStore.EXTRA_MEDIA_ARTIST, artist);
         if (!album.isEmpty()) extras.putString(MediaStore.EXTRA_MEDIA_ALBUM, album);
+        return extras;
+    }
+
+    private void submit(MediaController controller, SearchRequest search, String album, String mediaId) {
         try {
-            MediaMetadata before = amazon.getMetadata();
-            String baseline = before == null ? "nessuno" : String.valueOf(before.getString(MediaMetadata.METADATA_KEY_MEDIA_ID))
-                + "|" + before.getString(MediaMetadata.METADATA_KEY_TITLE) + "|" + before.getString(MediaMetadata.METADATA_KEY_ARTIST);
-            prefs.edit().putString("requestedTitle", title.isEmpty() ? query : title)
-                .putString("requestedArtist", artist).putString("baseline", baseline)
-                .putString("lastObservation", "").putLong("requestedAt", System.currentTimeMillis())
-                .putBoolean("submitted", true).apply();
-            amazon.getTransportControls().playFromSearch(query, extras);
-            prefs.edit().putLong("bridgeForwardCount", prefs.getLong("bridgeForwardCount", 0) + 1).apply();
-            record("Inoltrata alla sessione Amazon: " + query + ". Esito non ancora verificato.");
+            MediaMetadata before = controller.getMetadata();
+            if (mediaId == null) controller.getTransportControls().playFromSearch(search.query, searchExtras(search, album));
+            else controller.getTransportControls().playFromMediaId(mediaId, searchExtras(search, album));
+            recordSubmission(search, before, mediaId == null ? "sessione Amazon" : "brano del catalogo Amazon");
         } catch (RuntimeException error) { record("Inoltro: " + error.getClass().getSimpleName()); failure(R.string.error_amazon); }
+    }
+
+    private void recordSubmission(SearchRequest search, MediaMetadata before, String route) {
+        String baseline = before == null ? "nessuno" : String.valueOf(before.getString(MediaMetadata.METADATA_KEY_MEDIA_ID))
+            + "|" + before.getString(MediaMetadata.METADATA_KEY_TITLE) + "|" + before.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        prefs.edit().putString("requestedTitle", search.title.isEmpty() ? search.query : search.title)
+            .putString("requestedArtist", search.artist).putString("baseline", baseline)
+            .putString("lastObservation", "").putLong("requestedAt", System.currentTimeMillis())
+            .putBoolean("submitted", true).putLong("bridgeForwardCount", prefs.getLong("bridgeForwardCount", 0) + 1).apply();
+        record("Inoltro (" + route + "): " + search.query + ". Esito non ancora verificato.");
     }
 
     private boolean target() {
@@ -302,13 +359,19 @@ public final class BridgeService extends MediaBrowserServiceCompat {
 
     private void attach() {
         MediaController candidate = null;
+        int bestPriority = -1;
         try {
             MediaSessionManager manager = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
             for (MediaController item : manager.getActiveSessions(new ComponentName(this, SessionAccess.class))) {
                 if (!AMAZON.equals(item.getPackageName())) continue;
-                if (candidate == null) candidate = item;
                 PlaybackState state = item.getPlaybackState();
-                if (state != null && state.getState() == PlaybackState.STATE_PLAYING) { candidate = item; break; }
+                int priority = 0;
+                if (state != null) {
+                    if ((state.getActions() & PlaybackState.ACTION_PLAY_FROM_SEARCH) != 0) priority += 4;
+                    if (state.getState() == PlaybackState.STATE_PLAYING) priority += 2;
+                    else if (state.getState() != PlaybackState.STATE_NONE) priority++;
+                }
+                if (priority > bestPriority) { candidate = item; bestPriority = priority; }
             }
         } catch (SecurityException ignored) {}
         if (candidate == null) {
@@ -336,6 +399,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         String snapshot = (metadata == null ? "metadati assenti" : metadata.getString(MediaMetadata.METADATA_KEY_TITLE)
             + " / " + metadata.getString(MediaMetadata.METADATA_KEY_ARTIST)) + "; stato=" + (state == null ? "?" : state.getState());
         if (!snapshot.equals(lastSnapshot)) { lastSnapshot = snapshot; record("Amazon dichiara: " + snapshot); }
+        if (coldConnection != null) coldConnection.poll(amazon);
     }
 
     private void failure(int resource) {
@@ -359,7 +423,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
 
     @Override public void onDestroy() {
         prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener);
-        destroyed = true; cancelLookup(); lookupExecutor.shutdownNow();
+        destroyed = true; cancelPending(); lookupExecutor.shutdownNow();
         handler.removeCallbacksAndMessages(null); detach(); session.setActive(false); session.release(); super.onDestroy();
     }
 }

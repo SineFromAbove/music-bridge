@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Jednodušší spojení hlasu s Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Nutné nastavení</string>
-    <string name="status_almost">Téměř hotovo</string>
-    <string name="status_ready">Připojeno k Amazon Music</string>
+    <string name="status_ready">Hlasové příkazy</string>
     <string name="install_title">Nainstalovat Amazon Music</string>
     <string name="install_body">Nainstaluj Amazon Music a přihlas se. Aplikaci najdeme automaticky.</string>
     <string name="install_action">Nainstalovat Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Rozpoznávání skladeb</string>
     <string name="metadata_body">Podle potřeby rozpozná název a interpreta pomocí volitelného veřejného katalogu Apple.</string>
     <string name="metadata_action">Rozpoznávání skladeb</string>
+    <string name="metadata_upgrade">Kontrolovat také úplné požadavky</string>
     <string name="metadata_skip">Teď ne</string>
     <string name="metadata_consent_title">Rozpoznávání skladeb?</string>
-    <string name="metadata_consent">Chybí-li název nebo interpret, text hledání se odešle přes HTTPS do veřejného katalogu iTunes společnosti Apple (Itálie). Apple získá také IP adresu. Zvuk mikrofonu, přihlašovací údaje Amazon ani účet Apple se neposílají. Hudba zůstává v Amazon Music. Nejednoznačné shody se odmítají. Volitelné, kdykoli lze vypnout v nastavení.</string>
+    <string name="metadata_consent">Při hledání podobných skladeb může Music Bridge přes HTTPS odeslat hledaný text, název a interpreta do veřejného katalogu iTunes společnosti Apple (Itálie), i když již zná oba údaje. Apple získá také IP adresu. Zvuk mikrofonu, přihlašovací údaje Amazon ani účet Apple se neposílají. Hudba zůstává v Amazon Music. Volitelné, kdykoli lze vypnout v nastavení.</string>
     <string name="metadata_allow">Zapnout a pokračovat</string>
     <string name="metadata_setting">Rozpoznávání skladeb</string>
     <string name="metadata_setting_body">Podle potřeby rozpozná název a interpreta pomocí volitelného veřejného katalogu Apple.</string>
-    <string name="amazon_title">Otevřít Amazon Music</string>
-    <string name="amazon_body">Spusť jednou skladbu v Amazon Music a vrať se. Spojení se zjistí automaticky.</string>
-    <string name="amazon_action">Otevřít Amazon Music</string>
     <string name="ready_title">V telefonu připraveno</string>
-    <string name="ready_body">Otevři Music Bridge v Android Auto a požádej Gemini o název a interpreta.</string>
-    <string name="ready_limited">Rozpoznávání vypnuto nebo nejasný požadavek: zadej název a interpreta samostatně nebo v uvozovkách.</string>
+    <string name="ready_body">V Android Auto požádej Gemini o skladbu přes Music Bridge. Při prvním požadavku se Music Bridge pokusí připojit k Amazon Music.</string>
+    <string name="ready_limited">Online rozpoznávání je vypnuté. Amazon Music hledá podle slov, která Gemini zachytilo.</string>
     <string name="ready_action">Stručný návod</string>
     <string name="voice_label">Stručný návod</string>
     <string name="voice_phrase">Přehraj Poker Face od Lady Gaga přes Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Experimentální beta · Gemini může požadavek odmítnout.</string>
     <string name="settings_caption">Music Bridge %1$s · Zdarma a s otevřeným zdrojovým kódem</string>
     <string name="quick_help">Stručný návod</string>
-    <string name="help_body">Nastav aplikaci a jednou spusť hudbu v Amazon Music. Otevři Music Bridge v Android Auto. Pokud chybí, opakovaně klepni na verzi Android Auto, ve vývojářských nastaveních povol neznámé zdroje a znovu připoj telefon. Řekni název a interpreta. Vyžaduje-li Gemini Spotify či YouTube Music, požadavek nemusí dorazit do aplikace; ta nemůže směrování změnit. Vyžaduje Android 11+ a tarif Amazon s přehráváním na vyžádání. Testováno na skutečném telefonu s Desktop Head Unit, zatím ne v autě. Testuj při stání.</string>
+    <string name="help_body">V Android Auto požádej Gemini o skladbu přes Music Bridge. Při prvním požadavku se Music Bridge pokusí připojit k Amazon Music.\n\nPokud chybí, opakovaně klepni na verzi Android Auto, ve vývojářských nastaveních povol neznámé zdroje a znovu připoj telefon. Řekni název a interpreta. Vyžaduje-li Gemini Spotify či YouTube Music, požadavek nemusí dorazit do aplikace; ta nemůže směrování změnit. Vyžaduje Android 11+ a tarif Amazon s přehráváním na vyžádání. Testuj při stání.</string>
     <string name="privacy_project">Soukromí a projekt</string>
     <string name="support_title">Pomoc a podpora</string>
     <string name="support_action">Pomoc a podpora</string>
@@ -62,9 +59,7 @@
     <string name="close">Hotovo</string>
     <string name="cancel">Zrušit</string>
     <string name="no_activity">Pro tuto akci není dostupná aplikace.</string>
-    <string name="error_request">Rozpoznávání vypnuto nebo nejasný požadavek: zadej název a interpreta samostatně nebo v uvozovkách.</string>
-    <string name="error_identification">Rozpoznávání vypnuto nebo nejasný požadavek: zadej název a interpreta samostatně nebo v uvozovkách.</string>
-    <string name="error_amazon">Spusť jednou skladbu v Amazon Music a vrať se. Spojení se zjistí automaticky.</string>
-    <string name="error_lookup">Rozpoznávání vypnuto nebo nejasný požadavek: zadej název a interpreta samostatně nebo v uvozovkách.</string>
+    <string name="error_request">Zatím nebyl přijat žádný požadavek. Přehraj Poker Face od Lady Gaga přes Music Bridge.</string>
+    <string name="error_amazon">Amazon Music neodpovídá. Až zastavíš, ověř přihlášení k Amazon Music a oprávnění Music Bridge a zkus to znovu.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

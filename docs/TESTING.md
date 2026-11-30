@@ -1,5 +1,39 @@
 # Testing and evidence
 
+## First request after stopping Amazon Music (0.6.0-beta.1)
+
+The driver reported that the previous beta required manual playback before voice requests would work in the car. A request for *Che Guaio L'Amore* by Seltsam was heard as “Seltz Men”. On the attached OPPO Find X8 Pro, the previous beta also rejected that delivered text; it independently rejected the correct title and artist when Amazon exposed an empty session.
+
+The tests below used the new debug build, the user's existing Italian catalogue opt-in and an Amazon Music Unlimited Family account. Amazon Music was stopped before each run. The runner connected to Music Bridge through its real media browser and required an absent, uninitialized or non-searchable Amazon session before sending the request. Nobody started a song in either app.
+
+| Delivered text on the first request | Result reported by Amazon |
+| --- | --- |
+| Che guaio l'amore di Seltz Men | Che Guaio L'Amore / Seltsam / PLAYING |
+| Metti Bad Romance di Leidi Gaga | Bad Romance [Explicit] / Lady Gaga / PLAYING, replacing the previous Seltsam track |
+| Che guaio l'amore di Seltz Men, phone locked with Android Auto projected to the DHU | Che Guaio L'Amore / Seltsam / PLAYING |
+
+Amazon's browser declined the third-party connection on this phone. Its placeholder session advertised search but initially ignored it. Opening Amazon's normal search for the current song and allowing its player to initialize before sending a single structured request made playback possible. Android or Amazon may handle this differently on another phone. Directly opening a known Amazon track link also played it in a diagnostic experiment. The implementation uses no hardcoded track, artist alias or Amazon track URL.
+
+To repeat either **playback-changing** first-request test while parked, install the debug and instrumentation APKs, then run:
+
+```sh
+adb shell am force-stop com.amazon.mp3
+adb shell am instrument -w -e firstRequest true io.github.sinefromabove.musicbridge.dev.test/io.github.sinefromabove.musicbridge.BridgeDeviceChecks
+```
+
+Use `-e firstRequest alternate` for the Lady Gaga example after stopping Amazon again. These tests cover delivered text and the real Amazon player. They do not measure Gemini's speech-recognition rate or verify audio content by ear.
+
+### Actual Gemini voice in Android Auto, 30 November 2026
+
+Synthetic Italian speech was then played through the official DHU microphone with the real phone connected. The preview used the spoken provider name **Music Bridge**. In each successful run the Google app was the media-session caller. Amazon reported these results:
+
+| Speech sent to Gemini | Text Gemini delivered | Amazon title / artist / state |
+| --- | --- | --- |
+| Riproduci Che guaio l’amore di Seltz Men su Music Bridge | che guaio l'amore salesman | Che Guaio L'Amore / Seltsam / PLAYING |
+| Riproduci Bad Romance di Leidi Gaga su Music Bridge | Bad Romance Lady Gaga | Bad Romance [Explicit] / Lady Gaga / PLAYING |
+
+Amazon's player was empty or absent before each request. The app opened the song search and sent the identified song to Amazon's session. From receipt of Google's callback to the first PLAYING report took approximately nine and eight seconds respectively. There was no manual Play in either app. The alternative introductory wording “Chiedi a Music Bridge di riprodurre…” produced a transcription but no delivered search in this session. These are simulator observations on one phone. They establish neither an accuracy rate nor behavior in a moving vehicle.
+
 ## Development voice test, 29 November 2026
 
 The forwarding implementation was tested in private prototype 0.3.4 on an OPPO Find X8 Pro running Android 17, with Amazon Music Unlimited Family. A real phone was projected into Google's official Desktop Head Unit 2.0 on Windows. Synthetic Italian speech was supplied through the DHU microphone test path; this exercised Gemini's actual voice routing. It was not a manual call substituted for Gemini.
