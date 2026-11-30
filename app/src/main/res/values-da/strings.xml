@@ -9,8 +9,7 @@
     <string name="hero_subtitle">En enklere forbindelse mellem din stemme og Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Skal sættes op</string>
-    <string name="status_almost">Næsten klar</string>
-    <string name="status_ready">Forbundet til Amazon Music</string>
+    <string name="status_ready">Stemmekommandoer</string>
     <string name="install_title">Installer Amazon Music</string>
     <string name="install_body">Installer Amazon Music og log ind. Appen findes automatisk.</string>
     <string name="install_action">Installer Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Sanggenkendelse</string>
     <string name="metadata_body">Genkend titel og kunstner efter behov med Apples valgfrie offentlige katalog.</string>
     <string name="metadata_action">Sanggenkendelse</string>
+    <string name="metadata_upgrade">Tjek også fuldstændige ønsker</string>
     <string name="metadata_skip">Ikke nu</string>
     <string name="metadata_consent_title">Sanggenkendelse?</string>
-    <string name="metadata_consent">Mangler titel eller kunstner, sendes søgeteksten via HTTPS til Apples offentlige iTunes-katalog (Italien). Apple modtager også din IP-adresse. Ingen mikrofonlyd, Amazon-loginoplysninger eller Apple-konto sendes. Musikken bliver i Amazon Music. Tvetydige resultater afvises. Valgfrit og kan slås fra i indstillingerne når som helst.</string>
+    <string name="metadata_consent">For at finde lignende resultater kan Music Bridge sende søgetekst, titel og kunstner via HTTPS til Apples offentlige iTunes-katalog (Italien), selv når begge oplysninger er kendt. Apple modtager også din IP-adresse. Ingen mikrofonlyd, Amazon-loginoplysninger eller Apple-konto sendes. Musikken bliver i Amazon Music. Valgfrit og kan slås fra i indstillingerne når som helst.</string>
     <string name="metadata_allow">Aktivér og fortsæt</string>
     <string name="metadata_setting">Sanggenkendelse</string>
     <string name="metadata_setting_body">Genkend titel og kunstner efter behov med Apples valgfrie offentlige katalog.</string>
-    <string name="amazon_title">Åbn Amazon Music</string>
-    <string name="amazon_body">Afspil en sang én gang i Amazon Music og kom tilbage. Forbindelsen findes automatisk.</string>
-    <string name="amazon_action">Åbn Amazon Music</string>
     <string name="ready_title">Klar på telefonen</string>
-    <string name="ready_body">Åbn Music Bridge i Android Auto og bed Gemini om en titel og kunstner.</string>
-    <string name="ready_limited">Genkendelse slået fra eller uklar anmodning: angiv titel og kunstner separat eller i anførselstegn.</string>
+    <string name="ready_body">Bed Gemini i Android Auto om at spille en sang via Music Bridge. Ved første ønske forsøger Music Bridge at oprette forbindelse til Amazon Music.</string>
+    <string name="ready_limited">Onlinegenkendelse er slået fra. Amazon Music søger med de ord, Gemini opfattede.</string>
     <string name="ready_action">Hurtig vejledning</string>
     <string name="voice_label">Hurtig vejledning</string>
     <string name="voice_phrase">Afspil Poker Face af Lady Gaga på Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Eksperimentel beta · Gemini kan afvise anmodninger.</string>
     <string name="settings_caption">Music Bridge %1$s · Gratis og åben kildekode</string>
     <string name="quick_help">Hurtig vejledning</string>
-    <string name="help_body">Sæt appen op og start musik i Amazon Music. Åbn Music Bridge i Android Auto. Mangler appen, tryk gentagne gange på Android Auto-versionen, tillad ukendte kilder i udviklerindstillingerne og forbind igen. Angiv titel og kunstner. Kræver Gemini Spotify eller YouTube Music, når anmodningen måske ikke frem; appen kan ikke ændre dirigeringen. Kræver Android 11+ og Amazon med afspilning efter ønske. Testet på rigtig telefon med Desktop Head Unit, endnu ikke i bil. Test mens bilen holder stille.</string>
+    <string name="help_body">Bed Gemini i Android Auto om at spille en sang via Music Bridge. Ved første ønske forsøger Music Bridge at oprette forbindelse til Amazon Music.\n\nMangler appen, tryk gentagne gange på Android Auto-versionen, tillad ukendte kilder i udviklerindstillingerne og forbind igen. Angiv titel og kunstner. Kræver Gemini Spotify eller YouTube Music, når anmodningen måske ikke frem; appen kan ikke ændre dirigeringen. Kræver Android 11+ og Amazon med afspilning efter ønske. Test mens bilen holder stille.</string>
     <string name="privacy_project">Privatliv og projekt</string>
     <string name="support_title">Hjælp og support</string>
     <string name="support_action">Hjælp og support</string>
@@ -62,9 +59,7 @@
     <string name="close">Færdig</string>
     <string name="cancel">Annuller</string>
     <string name="no_activity">Ingen app tilgængelig til denne handling.</string>
-    <string name="error_request">Genkendelse slået fra eller uklar anmodning: angiv titel og kunstner separat eller i anførselstegn.</string>
-    <string name="error_identification">Genkendelse slået fra eller uklar anmodning: angiv titel og kunstner separat eller i anførselstegn.</string>
-    <string name="error_amazon">Afspil en sang én gang i Amazon Music og kom tilbage. Forbindelsen findes automatisk.</string>
-    <string name="error_lookup">Genkendelse slået fra eller uklar anmodning: angiv titel og kunstner separat eller i anførselstegn.</string>
+    <string name="error_request">Ingen anmodning modtaget endnu. Afspil Poker Face af Lady Gaga på Music Bridge.</string>
+    <string name="error_amazon">Amazon Music svarer ikke. Tjek, når bilen holder parkeret, at du er logget ind på Amazon Music, og at Music Bridge har tilladelse. Prøv igen.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

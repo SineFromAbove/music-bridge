@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Lihtsam ühendus sinu hääle ja Amazon Musicu vahel.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Vajab seadistamist</string>
-    <string name="status_almost">Peaaegu valmis</string>
-    <string name="status_ready">Ühendatud Amazon Musicuga</string>
+    <string name="status_ready">Häälkäsklused</string>
     <string name="install_title">Paigalda Amazon Music</string>
     <string name="install_body">Paigalda Amazon Music ja logi sisse. Rakendus leitakse automaatselt.</string>
     <string name="install_action">Paigalda Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Lugude tuvastamine</string>
     <string name="metadata_body">Tuvastab vajadusel pealkirja ja esitaja Apple’i valikulise avaliku kataloogi abil.</string>
     <string name="metadata_action">Lugude tuvastamine</string>
+    <string name="metadata_upgrade">Kontrolli ka täielikke päringuid</string>
     <string name="metadata_skip">Mitte praegu</string>
     <string name="metadata_consent_title">Lugude tuvastamine?</string>
-    <string name="metadata_consent">Kui pealkiri või esitaja puudub, saadetakse otsingutekst HTTPS-i kaudu Apple’i avalikku iTunesi kataloogi (Itaalia). Apple saab ka sinu IP-aadressi. Mikrofoni heli, Amazoni sisselogimisandmeid ega Apple’i kontot ei saadeta. Muusika jääb Amazon Musicusse. Mitmetähenduslikud vasted lükatakse tagasi. Valikuline ja alati seadetes väljalülitatav.</string>
+    <string name="metadata_consent">Sarnaste vastete leidmiseks võib Music Bridge saata otsinguteksti, pealkirja ja esitaja HTTPS-i kaudu Apple’i avalikku iTunesi kataloogi (Itaalia), isegi kui mõlemad andmed on juba olemas. Apple saab ka sinu IP-aadressi. Mikrofoni heli, Amazoni sisselogimisandmeid ega Apple’i kontot ei saadeta. Muusika jääb Amazon Musicusse. Valikuline ja alati seadetes väljalülitatav.</string>
     <string name="metadata_allow">Luba ja jätka</string>
     <string name="metadata_setting">Lugude tuvastamine</string>
     <string name="metadata_setting_body">Tuvastab vajadusel pealkirja ja esitaja Apple’i valikulise avaliku kataloogi abil.</string>
-    <string name="amazon_title">Ava Amazon Music</string>
-    <string name="amazon_body">Esita Amazon Musicus üks kord lugu ja tule tagasi. Ühendus leitakse automaatselt.</string>
-    <string name="amazon_action">Ava Amazon Music</string>
     <string name="ready_title">Telefonis valmis</string>
-    <string name="ready_body">Ava Music Bridge Android Autos ning küsi Geminilt pealkirja ja esitajat.</string>
-    <string name="ready_limited">Tuvastamine väljas või ebaselge päring: anna pealkiri ja esitaja eraldi või jutumärkides.</string>
+    <string name="ready_body">Palu Geminil Android Autos Music Bridge’i kaudu lugu esitada. Esimese päringu ajal püüab Music Bridge ühendust võtta Amazon Musicuga.</string>
+    <string name="ready_limited">Veebituvastus on välja lülitatud. Amazon Music otsib sõnade järgi, mida Gemini kuulis.</string>
     <string name="ready_action">Kiirjuhend</string>
     <string name="voice_label">Kiirjuhend</string>
     <string name="voice_phrase">Mängi Poker Face esitajalt Lady Gaga Music Bridge’is.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Eksperimentaalne beeta · Gemini võib päringu tagasi lükata.</string>
     <string name="settings_caption">Music Bridge %1$s · Tasuta ja avatud lähtekoodiga</string>
     <string name="quick_help">Kiirjuhend</string>
-    <string name="help_body">Seadista rakendus ja käivita muusika Amazon Musicus. Ava Music Bridge Android Autos. Kui see puudub, puuduta korduvalt Android Auto versiooni, luba arendajaseadetes tundmatud allikad ja ühenda uuesti. Nimeta pealkiri ja esitaja. Kui Gemini nõuab Spotifyd või YouTube Musicut, ei pruugi päring rakenduseni jõuda; rakendus ei saa suunamist muuta. Vajab Android 11+ ja Amazoni tellimust nõudmisel esitamisega. Testitud päris telefonis Desktop Head Unitiga, mitte veel autos. Testi seistes.</string>
+    <string name="help_body">Palu Geminil Android Autos Music Bridge’i kaudu lugu esitada. Esimese päringu ajal püüab Music Bridge ühendust võtta Amazon Musicuga.\n\nKui see puudub, puuduta korduvalt Android Auto versiooni, luba arendajaseadetes tundmatud allikad ja ühenda uuesti. Nimeta pealkiri ja esitaja. Kui Gemini nõuab Spotifyd või YouTube Musicut, ei pruugi päring rakenduseni jõuda; rakendus ei saa suunamist muuta. Vajab Android 11+ ja Amazoni tellimust nõudmisel esitamisega. Testi seistes.</string>
     <string name="privacy_project">Privaatsus ja projekt</string>
     <string name="support_title">Abi ja tugi</string>
     <string name="support_action">Abi ja tugi</string>
@@ -62,9 +59,7 @@
     <string name="close">Valmis</string>
     <string name="cancel">Tühista</string>
     <string name="no_activity">Selle toimingu jaoks pole rakendust.</string>
-    <string name="error_request">Tuvastamine väljas või ebaselge päring: anna pealkiri ja esitaja eraldi või jutumärkides.</string>
-    <string name="error_identification">Tuvastamine väljas või ebaselge päring: anna pealkiri ja esitaja eraldi või jutumärkides.</string>
-    <string name="error_amazon">Esita Amazon Musicus üks kord lugu ja tule tagasi. Ühendus leitakse automaatselt.</string>
-    <string name="error_lookup">Tuvastamine väljas või ebaselge päring: anna pealkiri ja esitaja eraldi või jutumärkides.</string>
+    <string name="error_request">Ühtegi päringut pole veel saabunud. Mängi Poker Face esitajalt Lady Gaga Music Bridge’is.</string>
+    <string name="error_amazon">Amazon Music ei vasta. Kui auto on pargitud, kontrolli Amazon Musicusse sisselogimist ja Music Bridge’i luba ning proovi uuesti.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

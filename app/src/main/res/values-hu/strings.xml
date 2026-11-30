@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Egyszerűbb kapcsolat a hangod és az Amazon Music között.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Beállítás szükséges</string>
-    <string name="status_almost">Majdnem kész</string>
-    <string name="status_ready">Kapcsolódva az Amazon Musichoz</string>
+    <string name="status_ready">Hangparancsok</string>
     <string name="install_title">Amazon Music telepítése</string>
     <string name="install_body">Telepítsd az Amazon Musicot, és jelentkezz be. Az alkalmazást automatikusan felismerjük.</string>
     <string name="install_action">Amazon Music telepítése</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Dalfelismerés</string>
     <string name="metadata_body">Szükség esetén felismeri a címet és az előadót az Apple nyilvános katalógusával. Nem kötelező.</string>
     <string name="metadata_action">Dalfelismerés</string>
+    <string name="metadata_upgrade">Teljes kérések ellenőrzése is</string>
     <string name="metadata_skip">Most nem</string>
     <string name="metadata_consent_title">Dalfelismerés?</string>
-    <string name="metadata_consent">Hiányzó cím vagy előadó esetén a keresési szöveg HTTPS-en az Apple nyilvános iTunes-katalógusába (Olaszország) kerül. Az Apple az IP-címedet is megkapja. Mikrofonhangot, Amazon-belépési adatokat és Apple-fiókot nem küldünk. A zene az Amazon Musicban marad. A bizonytalan találatokat elutasítjuk. Nem kötelező, a beállításokban bármikor kikapcsolható.</string>
+    <string name="metadata_consent">A hasonló találatok kereséséhez a Music Bridge HTTPS-en elküldheti a keresési szöveget, a címet és az előadót az Apple nyilvános olasz iTunes-katalógusának, akkor is, ha mindkét adat ismert. Az Apple az IP-címedet is megkapja. Mikrofonhangot, Amazon-belépési adatokat és Apple-fiókot nem küldünk. A zene az Amazon Musicban marad. Nem kötelező, a beállításokban bármikor kikapcsolható.</string>
     <string name="metadata_allow">Bekapcsolás és folytatás</string>
     <string name="metadata_setting">Dalfelismerés</string>
     <string name="metadata_setting_body">Szükség esetén felismeri a címet és az előadót az Apple nyilvános katalógusával. Nem kötelező.</string>
-    <string name="amazon_title">Amazon Music megnyitása</string>
-    <string name="amazon_body">Indíts el egyszer egy dalt az Amazon Musicban, majd térj vissza. A kapcsolat felismerése automatikus.</string>
-    <string name="amazon_action">Amazon Music megnyitása</string>
     <string name="ready_title">A telefonon kész</string>
-    <string name="ready_body">Nyisd meg a Music Bridge-et az Android Autóban, és kérj a Geminitől címet és előadót.</string>
-    <string name="ready_limited">A felismerés ki van kapcsolva vagy a kérés bizonytalan: add meg külön vagy idézőjelek között a címet és az előadót.</string>
+    <string name="ready_body">Az Android Autóban kérj egy dalt a Geminitől a Music Bridge-en keresztül. Az első kéréskor a Music Bridge megpróbál kapcsolódni az Amazon Musichoz.</string>
+    <string name="ready_limited">Az online felismerés ki van kapcsolva. Az Amazon Music a Gemini által értett szavakkal keres.</string>
     <string name="ready_action">Rövid útmutató</string>
     <string name="voice_label">Rövid útmutató</string>
     <string name="voice_phrase">Játszd le a Poker Face című számot Lady Gaga előadásában a Music Bridge alkalmazásban.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Kísérleti béta · A Gemini elutasíthatja a kérést.</string>
     <string name="settings_caption">Music Bridge %1$s · Ingyenes és nyílt forráskódú</string>
     <string name="quick_help">Rövid útmutató</string>
-    <string name="help_body">Állítsd be az alkalmazást, és indíts zenét az Amazon Musicban. Nyisd meg a Music Bridge-et az Android Autóban. Ha hiányzik, koppints többször az Android Auto verziójára, engedélyezd az ismeretlen forrásokat a fejlesztői beállításokban, és csatlakozz újra. Adj meg címet és előadót. Ha a Gemini Spotifyt vagy YouTube Musicot kér, a kérés nem feltétlenül jut el az alkalmazáshoz; ezt az útvonalat nem tudjuk megváltoztatni. Android 11+ és tetszőleges dalválasztást biztosító Amazon-előfizetés szükséges. Valós telefonon, Desktop Head Unittal tesztelve, autóban még nem. Álló helyzetben tesztelj.</string>
+    <string name="help_body">Az Android Autóban kérj egy dalt a Geminitől a Music Bridge-en keresztül. Az első kéréskor a Music Bridge megpróbál kapcsolódni az Amazon Musichoz.\n\nHa hiányzik, koppints többször az Android Auto verziójára, engedélyezd az ismeretlen forrásokat a fejlesztői beállításokban, és csatlakozz újra. Adj meg címet és előadót. Ha a Gemini Spotifyt vagy YouTube Musicot kér, a kérés nem feltétlenül jut el az alkalmazáshoz; ezt az útvonalat nem tudjuk megváltoztatni. Android 11+ és tetszőleges dalválasztást biztosító Amazon-előfizetés szükséges. Álló helyzetben tesztelj.</string>
     <string name="privacy_project">Adatvédelem és projekt</string>
     <string name="support_title">Súgó és támogatás</string>
     <string name="support_action">Súgó és támogatás</string>
@@ -62,9 +59,7 @@
     <string name="close">Kész</string>
     <string name="cancel">Mégse</string>
     <string name="no_activity">Nincs alkalmazás ehhez a művelethez.</string>
-    <string name="error_request">A felismerés ki van kapcsolva vagy a kérés bizonytalan: add meg külön vagy idézőjelek között a címet és az előadót.</string>
-    <string name="error_identification">A felismerés ki van kapcsolva vagy a kérés bizonytalan: add meg külön vagy idézőjelek között a címet és az előadót.</string>
-    <string name="error_amazon">Indíts el egyszer egy dalt az Amazon Musicban, majd térj vissza. A kapcsolat felismerése automatikus.</string>
-    <string name="error_lookup">A felismerés ki van kapcsolva vagy a kérés bizonytalan: add meg külön vagy idézőjelek között a címet és az előadót.</string>
+    <string name="error_request">Még nem érkezett kérés. Játszd le a Poker Face című számot Lady Gaga előadásában a Music Bridge alkalmazásban.</string>
+    <string name="error_amazon">Az Amazon Music nem válaszol. Parkolás után ellenőrizd az Amazon Music-bejelentkezést és a Music Bridge engedélyét, majd próbáld újra.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

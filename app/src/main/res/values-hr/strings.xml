@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Jednostavnija veza između tvog glasa i Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Potrebno postavljanje</string>
-    <string name="status_almost">Gotovo spremno</string>
-    <string name="status_ready">Povezano s Amazon Music</string>
+    <string name="status_ready">Glasovne naredbe</string>
     <string name="install_title">Instaliraj Amazon Music</string>
     <string name="install_body">Instaliraj Amazon Music i prijavi se. Aplikaciju otkrivamo automatski.</string>
     <string name="install_action">Instaliraj Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Prepoznavanje pjesama</string>
     <string name="metadata_body">Po potrebi prepoznaje naslov i izvođača putem neobaveznog javnog kataloga Apple.</string>
     <string name="metadata_action">Prepoznavanje pjesama</string>
+    <string name="metadata_upgrade">Provjeri i potpune zahtjeve</string>
     <string name="metadata_skip">Ne sada</string>
     <string name="metadata_consent_title">Prepoznavanje pjesama?</string>
-    <string name="metadata_consent">Ako nedostaje naslov ili izvođač, tekst pretrage šalje se HTTPS-om javnom katalogu iTunes tvrtke Apple (Italija). Apple prima i IP adresu. Ne šalju se zvuk mikrofona, podaci za prijavu na Amazon ni Apple račun. Glazba ostaje u Amazon Music. Nejasna podudaranja se odbijaju. Neobavezno; može se isključiti u postavkama u bilo kojem trenutku.</string>
+    <string name="metadata_consent">Za traženje sličnih rezultata Music Bridge može putem HTTPS-a slati tekst pretrage, naslov i izvođača javnom Appleovu katalogu iTunes (Italija), čak i kad su oba podatka poznata. Apple prima i IP adresu. Ne šalju se zvuk mikrofona, podaci za prijavu na Amazon ni Apple račun. Glazba ostaje u Amazon Music. Neobavezno; može se isključiti u postavkama u bilo kojem trenutku.</string>
     <string name="metadata_allow">Uključi i nastavi</string>
     <string name="metadata_setting">Prepoznavanje pjesama</string>
     <string name="metadata_setting_body">Po potrebi prepoznaje naslov i izvođača putem neobaveznog javnog kataloga Apple.</string>
-    <string name="amazon_title">Otvori Amazon Music</string>
-    <string name="amazon_body">Pokreni jednom pjesmu u Amazon Music i vrati se. Vezu otkrivamo automatski.</string>
-    <string name="amazon_action">Otvori Amazon Music</string>
     <string name="ready_title">Spremno na telefonu</string>
-    <string name="ready_body">Otvori Music Bridge u Android Auto i zatraži od Geminija naslov i izvođača.</string>
-    <string name="ready_limited">Prepoznavanje isključeno ili nejasan zahtjev: navedi naslov i izvođača odvojeno ili u navodnicima.</string>
+    <string name="ready_body">U Android Autu zatraži od Geminija pjesmu putem aplikacije Music Bridge. Pri prvom zahtjevu Music Bridge pokušava uspostaviti vezu s Amazon Musicom.</string>
+    <string name="ready_limited">Mrežno prepoznavanje je isključeno. Amazon Music pretražuje prema riječima koje je Gemini razumio.</string>
     <string name="ready_action">Kratke upute</string>
     <string name="voice_label">Kratke upute</string>
     <string name="voice_phrase">Pusti Poker Face od Lady Gaga putem Music Bridge.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Eksperimentalna beta · Gemini može odbiti zahtjev.</string>
     <string name="settings_caption">Music Bridge %1$s · Besplatno i otvorenog koda</string>
     <string name="quick_help">Kratke upute</string>
-    <string name="help_body">Postavi aplikaciju i pokreni pjesmu u Amazon Music. Otvori Music Bridge u Android Auto. Ako nedostaje, više puta dodirni verziju Android Auto, u postavkama za razvojne programere dopusti nepoznate izvore i ponovno poveži. Navedi naslov i izvođača. Ako Gemini traži Spotify ili YouTube Music, zahtjev možda ne stigne do aplikacije; ona ne može promijeniti usmjeravanje. Potreban je Android 11+ i Amazon plan s reprodukcijom na zahtjev. Testirano na stvarnom telefonu uz Desktop Head Unit, još ne u autu. Testiraj dok vozilo miruje.</string>
+    <string name="help_body">U Android Autu zatraži od Geminija pjesmu putem aplikacije Music Bridge. Pri prvom zahtjevu Music Bridge pokušava uspostaviti vezu s Amazon Musicom.\n\nAko nedostaje, više puta dodirni verziju Android Auto, u postavkama za razvojne programere dopusti nepoznate izvore i ponovno poveži. Navedi naslov i izvođača. Ako Gemini traži Spotify ili YouTube Music, zahtjev možda ne stigne do aplikacije; ona ne može promijeniti usmjeravanje. Potreban je Android 11+ i Amazon plan s reprodukcijom na zahtjev. Testiraj dok vozilo miruje.</string>
     <string name="privacy_project">Privatnost i projekt</string>
     <string name="support_title">Pomoć i podrška</string>
     <string name="support_action">Pomoć i podrška</string>
@@ -62,9 +59,7 @@
     <string name="close">Gotovo</string>
     <string name="cancel">Odustani</string>
     <string name="no_activity">Nema aplikacije za ovu radnju.</string>
-    <string name="error_request">Prepoznavanje isključeno ili nejasan zahtjev: navedi naslov i izvođača odvojeno ili u navodnicima.</string>
-    <string name="error_identification">Prepoznavanje isključeno ili nejasan zahtjev: navedi naslov i izvođača odvojeno ili u navodnicima.</string>
-    <string name="error_amazon">Pokreni jednom pjesmu u Amazon Music i vrati se. Vezu otkrivamo automatski.</string>
-    <string name="error_lookup">Prepoznavanje isključeno ili nejasan zahtjev: navedi naslov i izvođača odvojeno ili u navodnicima.</string>
+    <string name="error_request">Još nije primljen zahtjev. Pusti Poker Face od Lady Gaga putem Music Bridge.</string>
+    <string name="error_amazon">Amazon Music ne odgovara. Kad se parkiraš, provjeri prijavu u Amazon Music i dozvolu za Music Bridge pa pokušaj ponovno.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

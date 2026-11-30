@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Una conexión más sencilla entre tu voz y Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Por configurar</string>
-    <string name="status_almost">Casi listo</string>
-    <string name="status_ready">Conectado a Amazon Music</string>
+    <string name="status_ready">Comandos de voz</string>
     <string name="install_title">Instalar Amazon Music</string>
     <string name="install_body">Instala Amazon Music e inicia sesión. Se detectará automáticamente.</string>
     <string name="install_action">Instalar Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Identificación de canciones</string>
     <string name="metadata_body">Identifica título y artista cuando sea necesario. Usa opcionalmente el catálogo público de Apple.</string>
     <string name="metadata_action">Identificación de canciones</string>
+    <string name="metadata_upgrade">Comprobar también las peticiones completas</string>
     <string name="metadata_skip">Ahora no</string>
     <string name="metadata_consent_title">Identificación de canciones?</string>
-    <string name="metadata_consent">Si faltan el título o el artista separados, el texto de búsqueda se envía por HTTPS al catálogo público iTunes de Apple (Italia). Apple también recibe tu dirección IP. No se envían audio del micrófono, credenciales de Amazon ni una cuenta Apple. La música permanece en Amazon Music. Se rechazan coincidencias ambiguas. Es opcional y puedes desactivarlo en los ajustes cuando quieras.</string>
+    <string name="metadata_consent">Para buscar coincidencias aproximadas, Music Bridge puede enviar el texto de búsqueda, el título y el artista al catálogo público iTunes de Apple (Italia) por HTTPS, aunque ya tenga ambos datos. Apple también recibe tu dirección IP. No se envían audio del micrófono, credenciales de Amazon ni una cuenta Apple. La música permanece en Amazon Music. Es opcional y puedes desactivarlo en los ajustes cuando quieras.</string>
     <string name="metadata_allow">Activar y continuar</string>
     <string name="metadata_setting">Identificación de canciones</string>
     <string name="metadata_setting_body">Identifica título y artista cuando sea necesario. Usa opcionalmente el catálogo público de Apple.</string>
-    <string name="amazon_title">Abrir Amazon Music</string>
-    <string name="amazon_body">Reproduce una canción una vez en Amazon Music y vuelve aquí. Detectaremos la conexión automáticamente.</string>
-    <string name="amazon_action">Abrir Amazon Music</string>
     <string name="ready_title">Listo en el teléfono</string>
-    <string name="ready_body">Abre Music Bridge en Android Auto y pide a Gemini un título y un artista.</string>
-    <string name="ready_limited">Identificación automática desactivada o petición ambigua: indica título y artista separados o entre comillas.</string>
+    <string name="ready_body">En Android Auto, pide a Gemini una canción a través de Music Bridge. Con la primera petición, Music Bridge intenta conectarse a Amazon Music.</string>
+    <string name="ready_limited">La identificación en línea está desactivada. Amazon Music busca con las palabras que ha entendido Gemini.</string>
     <string name="ready_action">Guía rápida</string>
     <string name="voice_label">Guía rápida</string>
     <string name="voice_phrase">Pide a Music Bridge que reproduzca Poker Face de Lady Gaga.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Beta experimental · Gemini puede rechazar solicitudes.</string>
     <string name="settings_caption">Music Bridge %1$s · Gratis y de código abierto</string>
     <string name="quick_help">Guía rápida</string>
-    <string name="help_body">Configura la aplicación y reproduce una canción en Amazon Music una vez. Abre Music Bridge en Android Auto. Si no aparece, activa sus opciones de desarrollador tocando repetidamente la versión y permite fuentes desconocidas. Conecta de nuevo el teléfono. Pide título y artista. Si Gemini exige Spotify o YouTube Music, la petición puede no llegar a Music Bridge. La aplicación no puede cambiar ese enrutamiento. Requiere Android 11+ y un plan Amazon con reproducción a la carta. Probado con teléfono real y Desktop Head Unit; aún no en un coche. Configura y prueba con el vehículo parado.</string>
+    <string name="help_body">En Android Auto, pide a Gemini una canción a través de Music Bridge. Con la primera petición, Music Bridge intenta conectarse a Amazon Music.\n\nSi no aparece, activa sus opciones de desarrollador tocando repetidamente la versión y permite fuentes desconocidas. Conecta de nuevo el teléfono. Pide título y artista. Si Gemini exige Spotify o YouTube Music, la petición puede no llegar a Music Bridge. La aplicación no puede cambiar ese enrutamiento. Requiere Android 11+ y un plan Amazon con reproducción a la carta. Configura y prueba con el vehículo parado.</string>
     <string name="privacy_project">Privacidad y proyecto</string>
     <string name="support_title">Ayuda y soporte</string>
     <string name="support_action">Ayuda y soporte</string>
@@ -62,9 +59,7 @@
     <string name="close">Listo</string>
     <string name="cancel">Cancelar</string>
     <string name="no_activity">No hay una aplicación para abrir esta acción.</string>
-    <string name="error_request">Identificación automática desactivada o petición ambigua: indica título y artista separados o entre comillas.</string>
-    <string name="error_identification">Identificación automática desactivada o petición ambigua: indica título y artista separados o entre comillas.</string>
-    <string name="error_amazon">Reproduce una canción una vez en Amazon Music y vuelve aquí. Detectaremos la conexión automáticamente.</string>
-    <string name="error_lookup">Identificación automática desactivada o petición ambigua: indica título y artista separados o entre comillas.</string>
+    <string name="error_request">No se ha recibido ninguna solicitud. Pide a Music Bridge que reproduzca Poker Face de Lady Gaga.</string>
+    <string name="error_amazon">Amazon Music no responde. Con el coche parado, comprueba tu sesión de Amazon Music y el permiso de Music Bridge y vuelve a intentarlo.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

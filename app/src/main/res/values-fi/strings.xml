@@ -9,8 +9,7 @@
     <string name="hero_subtitle">Helpompi yhteys äänesi ja Amazon Musicin välillä.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Määritys tarvitaan</string>
-    <string name="status_almost">Melkein valmis</string>
-    <string name="status_ready">Yhdistetty Amazon Musiciin</string>
+    <string name="status_ready">Äänikomennot</string>
     <string name="install_title">Asenna Amazon Music</string>
     <string name="install_body">Asenna Amazon Music ja kirjaudu sisään. Sovellus tunnistetaan automaattisesti.</string>
     <string name="install_action">Asenna Amazon Music</string>
@@ -24,18 +23,16 @@
     <string name="metadata_title">Kappaleiden tunnistus</string>
     <string name="metadata_body">Tunnistaa nimen ja artistin tarvittaessa Applen valinnaisen julkisen luettelon avulla.</string>
     <string name="metadata_action">Kappaleiden tunnistus</string>
+    <string name="metadata_upgrade">Tarkista myös täydelliset pyynnöt</string>
     <string name="metadata_skip">Ei nyt</string>
     <string name="metadata_consent_title">Kappaleiden tunnistus?</string>
-    <string name="metadata_consent">Jos nimi tai artisti puuttuu, hakuteksti lähetetään HTTPS-yhteydellä Applen julkiseen iTunes-luetteloon (Italia). Apple saa myös IP-osoitteesi. Mikrofonin ääntä, Amazon-kirjautumistietoja tai Apple-tiliä ei lähetetä. Musiikki pysyy Amazon Musicissa. Epäselvät osumat hylätään. Valinnainen; voit poistaa käytöstä asetuksissa milloin tahansa.</string>
+    <string name="metadata_consent">Etsiessään lähellä olevia osumia Music Bridge voi lähettää hakutekstin, kappaleen nimen ja esittäjän HTTPS-yhteydellä Applen julkiseen iTunes-luetteloon (Italia), vaikka molemmat tiedot olisivat jo saatavilla. Apple saa myös IP-osoitteesi. Mikrofonin ääntä, Amazon-kirjautumistietoja tai Apple-tiliä ei lähetetä. Musiikki pysyy Amazon Musicissa. Valinnainen; voit poistaa käytöstä asetuksissa milloin tahansa.</string>
     <string name="metadata_allow">Ota käyttöön ja jatka</string>
     <string name="metadata_setting">Kappaleiden tunnistus</string>
     <string name="metadata_setting_body">Tunnistaa nimen ja artistin tarvittaessa Applen valinnaisen julkisen luettelon avulla.</string>
-    <string name="amazon_title">Avaa Amazon Music</string>
-    <string name="amazon_body">Toista kappale kerran Amazon Musicissa ja palaa tänne. Yhteys tunnistetaan automaattisesti.</string>
-    <string name="amazon_action">Avaa Amazon Music</string>
     <string name="ready_title">Valmis puhelimessa</string>
-    <string name="ready_body">Avaa Music Bridge Android Autossa ja pyydä Geminiltä kappaleen nimi ja artisti.</string>
-    <string name="ready_limited">Tunnistus pois käytöstä tai epäselvä pyyntö: anna nimi ja artisti erikseen tai lainausmerkeissä.</string>
+    <string name="ready_body">Pyydä Geminiä toistamaan kappale Music Bridgen kautta Android Autossa. Ensimmäisen pyynnön yhteydessä Music Bridge yrittää muodostaa yhteyden Amazon Musiciin.</string>
+    <string name="ready_limited">Verkkotunnistus on pois päältä. Amazon Music hakee Geminin kuulemien sanojen perusteella.</string>
     <string name="ready_action">Pikaohje</string>
     <string name="voice_label">Pikaohje</string>
     <string name="voice_phrase">Soita Poker Face esittäjältä Lady Gaga Music Bridgellä.</string>
@@ -49,7 +46,7 @@
     <string name="beta_note">Kokeellinen beta · Gemini voi hylätä pyynnön.</string>
     <string name="settings_caption">Music Bridge %1$s · Maksuton ja avoin lähdekoodi</string>
     <string name="quick_help">Pikaohje</string>
-    <string name="help_body">Määritä sovellus ja käynnistä musiikki Amazon Musicissa. Avaa Music Bridge Android Autossa. Jos se puuttuu, napauta Android Auton versiota toistuvasti, salli tuntemattomat lähteet kehittäjäasetuksissa ja yhdistä uudelleen. Anna nimi ja artisti. Jos Gemini vaatii Spotifyta tai YouTube Musicia, pyyntö ei ehkä saavu sovellukselle; sovellus ei voi muuttaa reititystä. Vaatii Android 11+:n ja Amazon-tilauksen, joka sallii yksittäisen kappaleen valinnan. Testattu oikealla puhelimella ja Desktop Head Unitilla, ei vielä autossa. Testaa auton ollessa paikallaan.</string>
+    <string name="help_body">Pyydä Geminiä toistamaan kappale Music Bridgen kautta Android Autossa. Ensimmäisen pyynnön yhteydessä Music Bridge yrittää muodostaa yhteyden Amazon Musiciin.\n\nJos se puuttuu, napauta Android Auton versiota toistuvasti, salli tuntemattomat lähteet kehittäjäasetuksissa ja yhdistä uudelleen. Anna nimi ja artisti. Jos Gemini vaatii Spotifyta tai YouTube Musicia, pyyntö ei ehkä saavu sovellukselle; sovellus ei voi muuttaa reititystä. Vaatii Android 11+:n ja Amazon-tilauksen, joka sallii yksittäisen kappaleen valinnan. Testaa auton ollessa paikallaan.</string>
     <string name="privacy_project">Tietosuoja ja projekti</string>
     <string name="support_title">Ohje ja tuki</string>
     <string name="support_action">Ohje ja tuki</string>
@@ -62,9 +59,7 @@
     <string name="close">Valmis</string>
     <string name="cancel">Peruuta</string>
     <string name="no_activity">Toiminnolle ei ole saatavilla sovellusta.</string>
-    <string name="error_request">Tunnistus pois käytöstä tai epäselvä pyyntö: anna nimi ja artisti erikseen tai lainausmerkeissä.</string>
-    <string name="error_identification">Tunnistus pois käytöstä tai epäselvä pyyntö: anna nimi ja artisti erikseen tai lainausmerkeissä.</string>
-    <string name="error_amazon">Toista kappale kerran Amazon Musicissa ja palaa tänne. Yhteys tunnistetaan automaattisesti.</string>
-    <string name="error_lookup">Tunnistus pois käytöstä tai epäselvä pyyntö: anna nimi ja artisti erikseen tai lainausmerkeissä.</string>
+    <string name="error_request">Pyyntöjä ei ole vielä vastaanotettu. Soita Poker Face esittäjältä Lady Gaga Music Bridgellä.</string>
+    <string name="error_amazon">Amazon Music ei vastaa. Tarkista auton ollessa pysäköitynä, että olet kirjautunut Amazon Musiciin ja antanut Music Bridgelle luvan. Yritä uudelleen.</string>
     <string name="request_amazon">Amazon Music</string>
 </resources>

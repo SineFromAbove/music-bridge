@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-/** Explicit on-device integration checks; playback changes are confined to two requested test tracks. */
+/** On-device integration checks. Only explicitly selected playback scenarios request music. */
 public final class BridgeDeviceChecks extends Instrumentation {
     private MediaBrowserCompat browser;
     private MediaControllerCompat controller;
@@ -38,10 +38,14 @@ public final class BridgeDeviceChecks extends Instrumentation {
             prefs = target.getSharedPreferences("probe", Context.MODE_PRIVATE);
             verifyGoogleVisibility();
             connect();
+            runOnMainSync(() -> ColdSessionChecks.verify(target));
+            note("OK: una sessione inattiva non scavalca la connessione per la prima richiesta");
             catalogHasNoPlayableDefault();
             rejectGenericPlay();
             rejectLegacyItem();
-            if (options != null && "true".equals(options.getString("commands"))) {
+            if (options != null && options.containsKey("firstRequest")) {
+                verifyFirstRequest(options.getString("firstRequest"));
+            } else if (options != null && "true".equals(options.getString("commands"))) {
                 check(amazon() != null, "No readable Amazon session");
                 verifyTrack("Bad Romance", "Lady Gaga", false, "Music Bridge, mi fai sentire Bad Romance di Lady Gaga per favore?");
                 verifyTrack("Poker Face", "Lady Gaga", false, "Spiele Poker Face von Lady Gaga auf Music Bridge");
@@ -136,6 +140,24 @@ public final class BridgeDeviceChecks extends Instrumentation {
 
     private void verifyTrack(String title, String artist) throws Exception {
         verifyTrack(title, artist, true);
+    }
+
+    private void verifyFirstRequest(String scenario) throws Exception {
+        check(prefs.getBoolean("onlineMetadata", false),
+            "Questa prova verifica il catalogo online. Occorre il consenso nell’app.");
+        MediaController initial = amazon();
+        PlaybackState state = initial == null ? null : initial.getPlaybackState();
+        check(state == null || state.getState() == PlaybackState.STATE_NONE
+                || (state.getActions() & PlaybackState.ACTION_PLAY_FROM_SEARCH) == 0,
+            "Amazon ha già una sessione utilizzabile. Questa prova richiede un avvio a freddo.");
+        note("Prima richiesta: nessuna sessione Amazon utilizzabile; nessun avvio manuale.");
+        if ("alternate".equals(scenario)) {
+            verifyTrack("Bad Romance", "Lady Gaga", false, "Metti Bad Romance di Leidi Gaga");
+        } else {
+            check("true".equals(scenario), "firstRequest deve essere true o alternate");
+            verifyTrack("Che Guaio L'Amore", "Seltsam", false, "Che guaio l'amore di Seltz Men");
+        }
+        note("Prima richiesta: titolo, artista e riproduzione confermati dai metadati Amazon.");
     }
 
     private void verifyRawTrack(String title, String artist) throws Exception {

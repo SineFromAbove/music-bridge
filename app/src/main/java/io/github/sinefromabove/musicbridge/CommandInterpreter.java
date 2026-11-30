@@ -3,6 +3,9 @@ package io.github.sinefromabove.musicbridge;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Comparator;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -40,6 +43,45 @@ final class CommandInterpreter {
     };
     private static final Pattern SPACE = Pattern.compile("[\\p{Z}\\s]+");
     private static final Pattern QUOTED = Pattern.compile("^[\"“«]([^\"”»]+)[\"”»]\\s+(.+?)\\s+[\"“«]([^\"”»]+)[\"”»]$");
+    private static final Pattern SEPARATOR = separatorPattern();
+    private static final Pattern NON_PLAYBACK = Pattern.compile(
+        "(?iu)^(?:do not play|don['’]t play|non riprodurre|non mettere|no reproduzcas|ne joue pas)(?: |$).*");
+    private static final Pattern TWO_REQUESTS = Pattern.compile("(?iu)\\s+(?:and|e|et|und|y)\\s+");
+
+    private static Pattern separatorPattern() {
+        Set<String> words = new TreeSet<>(Comparator.comparingInt(String::length).reversed().thenComparing(String::compareTo));
+        for (String[] grammar : GRAMMAR)
+            for (String word : grammar[2].split("\\|")) words.add(word);
+        List<String> options = new ArrayList<>();
+        for (String word : words) options.add(Pattern.quote(word));
+        return Pattern.compile("(?iu) (?:" + String.join("|", options) + ") ");
+    }
+
+    /** A possible field boundary in the spoken text, not an identification in the catalog. */
+    static String[] spokenPair(String body) {
+        Matcher separators = SEPARATOR.matcher(body);
+        String[] result = null;
+        // The last separator preserves titles such as "Stand by Me by Ben E. King".
+        while (separators.find()) {
+            String title = body.substring(0, separators.start()).trim();
+            String artist = body.substring(separators.end()).trim();
+            if (!title.isEmpty() && !artist.isEmpty()) result = new String[]{title, artist};
+        }
+        return result;
+    }
+
+    static boolean hasSongRequest(String raw) {
+        String cleaned = clean(raw);
+        if (MetadataMatcher.key(cleaned).isEmpty() || NON_PLAYBACK.matcher(cleaned).matches()) return false;
+        for (String[] grammar : GRAMMAR)
+            for (String verb : grammar[1].split("\\|")) if (cleaned.equalsIgnoreCase(verb)) return false;
+        Matcher joins = TWO_REQUESTS.matcher(cleaned);
+        while (joins.find()) {
+            if (SEPARATOR.matcher(cleaned.substring(0, joins.start())).find()
+                && SEPARATOR.matcher(cleaned.substring(joins.end())).find()) return false;
+        }
+        return true;
+    }
 
     static String clean(String text) {
         return text == null ? "" : SPACE.matcher(text).replaceAll(" ").trim().replaceFirst("[.!?]+$", "").trim();
@@ -87,15 +129,29 @@ final class CommandInterpreter {
         return found;
     }
     static boolean matches(String raw, String title, String artist) {
-        for (String body : alternatives(raw)) {
-            String wanted = MetadataMatcher.key(body);
-            if (wanted.equals(MetadataMatcher.key(title + " " + artist))
-                || wanted.equals(MetadataMatcher.key(artist + " " + title))) return true;
-            if (wanted.equals(MetadataMatcher.key(title + " című számot " + artist + " előadásában"))) return true;
-            for (String[] grammar : GRAMMAR) for (String sep : grammar[2].split("\\|"))
-                if (wanted.equals(MetadataMatcher.key(title + " " + sep + " " + artist))) return true;
+        List<String> keys = new ArrayList<>();
+        for (String body : alternatives(raw)) keys.add(MetadataMatcher.key(body));
+        return matchesKeys(keys, MetadataMatcher.key(title), MetadataMatcher.key(artist));
+    }
+
+    static boolean matchesKeys(List<String> queries, String title, String artist) {
+        if (queries.contains(title + artist) || queries.contains(artist + title)
+            || queries.contains(title + "cimuszamot" + artist + "eloadasaban")) return true;
+        // A separator can be checked solely in the gap between the two known fields.
+        for (String wanted : queries) {
+            if (wanted.length() <= title.length() + artist.length()
+                || !wanted.startsWith(title) || !wanted.endsWith(artist)) continue;
+            String gap = wanted.substring(title.length(), wanted.length() - artist.length());
+            if (SEPARATOR_KEYS.contains(gap)) return true;
         }
         return false;
+    }
+    private static final Set<String> SEPARATOR_KEYS = separatorKeys();
+    private static Set<String> separatorKeys() {
+        Set<String> result = new TreeSet<>();
+        for (String[] grammar : GRAMMAR)
+            for (String word : grammar[2].split("\\|")) result.add(MetadataMatcher.key(word));
+        return result;
     }
     private static String prefix(String text, String options) {
         String best = text;
