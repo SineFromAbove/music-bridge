@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="ml_connect">Collega MusicLink</string>
+    <string name="ml_manage">Gestisci chiave MusicLink</string>
+    <string name="ml_consent">Deezer riceve la ricerca del brano. MusicLink riceve il codice della registrazione e la tua chiave personale per trovare la traccia su Amazon Music. Salvando attivi la ricerca con la tua quota. Rimuovi la chiave per tornare alla ricerca standard.</string>
+    <string name="ml_dashboard">Ottieni la tua chiave API</string>
+    <string name="ml_key">Chiave API personale</string>
+    <string name="ml_save">Salva chiave</string>
+    <string name="ml_saved">Chiave salvata</string>
+    <string name="ml_save_error">Controlla la chiave e riprova a salvarla.</string>
+    <string name="ml_remove">Rimuovi chiave</string>
+    <string name="ml_missing">MusicLink non ha trovato una traccia Amazon Music univoca.</string>
+    <string name="ml_invalid">Controlla o sostituisci la chiave MusicLink nelle impostazioni.</string>
+    <string name="ml_limit">Limite di richieste MusicLink raggiunto. Riprova più tardi o controlla la tua quota.</string>
+    <string name="ml_network">Ricerca online del brano non disponibile. Riprova più tardi.</string>
+</resources>

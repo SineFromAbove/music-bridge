@@ -36,6 +36,7 @@ public final class BridgeDeviceChecks extends Instrumentation {
         try {
             target = getTargetContext();
             prefs = target.getSharedPreferences("probe", Context.MODE_PRIVATE);
+            verifyMusicLink();
             verifyGoogleVisibility();
             connect();
             runOnMainSync(() -> ColdSessionChecks.verify(target));
@@ -43,7 +44,26 @@ public final class BridgeDeviceChecks extends Instrumentation {
             catalogHasNoPlayableDefault();
             rejectGenericPlay();
             rejectLegacyItem();
-            if (options != null && options.containsKey("firstRequest")) {
+            if (options != null && "true".equals(options.getString("musiclinkFallback"))) {
+                check(new PersonalKey(target).configured(), "Manca la chiave MusicLink sul telefono");
+                if ("true".equals(options.getString("omitLink"))) {
+                    MissingLinkResponse.install();
+                    MediaController player = amazon();
+                    if (player != null) {
+                        player.getTransportControls().pause();
+                        long until = SystemClock.elapsedRealtime() + 3000;
+                        while (isPlaying(player) && SystemClock.elapsedRealtime() < until) SystemClock.sleep(100);
+                        check(!isPlaying(player), "Amazon non ha messo in pausa il brano precedente");
+                    }
+                }
+                verifyTrack("Che Guaio L'Amore", "Seltsam", false, "Che guaio l'amore di Seltz Men");
+                if ("true".equals(options.getString("omitLink"))) {
+                    if ("true".equals(options.getString("locked"))) {
+                        check(!MissingLinkResponse.used && !MissingLinkResponse.requestedTrackDetails,
+                            "Il percorso bloccato ha richiesto il link o i dettagli del brano");
+                    } else check(MissingLinkResponse.used, "Risposta simulata non utilizzata");
+                }
+            } else if (options != null && options.containsKey("firstRequest")) {
                 verifyFirstRequest(options.getString("firstRequest"));
             } else if (options != null && "true".equals(options.getString("commands"))) {
                 check(amazon() != null, "No readable Amazon session");
@@ -66,6 +86,38 @@ public final class BridgeDeviceChecks extends Instrumentation {
             result.putString("stream", report.toString());
             finish(code, result);
         }
+    }
+
+    private static boolean isPlaying(MediaController player) {
+        PlaybackState state = player.getPlaybackState();
+        return state != null && state.getState() == PlaybackState.STATE_PLAYING;
+    }
+
+    private void verifyMusicLink() throws Exception {
+        // Use the test APK's preferences so a user's saved key is untouched.
+        PersonalKey key = new PersonalKey(getContext());
+        try {
+            key.save("test-token-one");
+            check("test-token-one".equals(key.read()), "MusicLink key round trip");
+            check(!key.preferences.getString("value", "").contains("test-token"), "MusicLink key stored in clear");
+            key.save("test-token-two");
+            check("test-token-two".equals(key.read()), "MusicLink replacement");
+        } finally { key.remove(); }
+        check(!key.configured(), "MusicLink removal");
+        String code = "IT0002600001";
+        org.json.JSONObject song = new org.json.JSONObject().put("isrc", code).put("type", "track")
+            .put("platforms", new org.json.JSONObject().put("amazon_music",
+                "https://music.amazon.it/albums/B000000001?trackAsin=B000000002"));
+        org.json.JSONObject response = new org.json.JSONObject().put("data", new org.json.JSONArray().put(song));
+        check("https://music.amazon.it/tracks/B000000002?do=play".equals(MusicLink.trackUrl(response, code)), "MusicLink track URL");
+        try {
+            MusicLink.trackUrl(response, "IT0002600002");
+            throw new AssertionError("MusicLink accepted another recording");
+        } catch (MusicLink.Problem expected) { check(expected.message == R.string.ml_missing, "Wrong error"); }
+        song.remove("platforms");
+        check(MusicLink.trackUrl(response, code) == null, "Missing Amazon link must trigger catalog search");
+        check(MusicLink.amazonUrl("https://music.amazon.it/albums/B000000001") == null, "Album accepted");
+        note("OK: MusicLink key storage, replacement, removal and recording selection");
     }
 
     private void connect() throws Exception {
@@ -170,6 +222,8 @@ public final class BridgeDeviceChecks extends Instrumentation {
 
     private void verifyTrack(String title, String artist, boolean structured, String searchText) throws Exception {
         CountDownLatch found = new CountDownLatch(1);
+        requireLockIfRequested();
+        long startTime = SystemClock.elapsedRealtime();
         String[] id = new String[1];
         Bundle extras = new Bundle();
         if (structured) {
@@ -192,6 +246,7 @@ public final class BridgeDeviceChecks extends Instrumentation {
         long until = SystemClock.elapsedRealtime() + 25_000;
         String last = "nessun metadato";
         while (SystemClock.elapsedRealtime() < until) {
+            requireLockIfRequested();
             MediaController amazon = amazon();
             MediaMetadata metadata = amazon == null ? null : amazon.getMetadata();
             PlaybackState state = amazon == null ? null : amazon.getPlaybackState();
@@ -202,6 +257,7 @@ public final class BridgeDeviceChecks extends Instrumentation {
                 if (forwarded() > before && state != null && state.getState() == PlaybackState.STATE_PLAYING
                     && SearchRequest.sameTitle(title, actualTitle)
                     && MainActivity.normalized(artist).equals(MainActivity.normalized(actualArtist == null ? "" : actualArtist))) {
+                    note("Tempo dalla ricerca alla riproduzione osservata: " + (SystemClock.elapsedRealtime() - startTime) + " ms");
                     note("OK: ricerca " + (structured ? "strutturata" : "solo testo, come Gemini")
                         + " -> nuovo ID -> Amazon dichiara in riproduzione " + last);
                     return;
@@ -210,6 +266,12 @@ public final class BridgeDeviceChecks extends Instrumentation {
             SystemClock.sleep(500);
         }
         throw new AssertionError("Richiesto " + title + " / " + artist + "; osservato " + last);
+    }
+
+    private void requireLockIfRequested() {
+        if (options == null || !"true".equals(options.getString("locked"))) return;
+        android.app.KeyguardManager lock = target.getSystemService(android.app.KeyguardManager.class);
+        check(lock.isDeviceLocked() && lock.isKeyguardLocked(), "Il telefono deve rimanere bloccato");
     }
 
     private MediaController amazon() {

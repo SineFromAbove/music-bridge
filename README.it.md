@@ -1,5 +1,7 @@
 # Music Bridge
 
+Dalla versione 0.7.0-beta.1 puoi attivare MusicLink da **Impostazioni → Collega MusicLink**. Crea una chiave personale nella [dashboard MusicLink](https://musiclink.one/dashboard) e salvala sul telefono. Deezer identifica la registrazione e MusicLink cerca il brano su Amazon Music. Se manca il link, Amazon Music cerca automaticamente il titolo e l'artista identificati. A telefono bloccato, Music Bridge invia titolo e artista ad Amazon Music appena Deezer identifica il brano. Questa ricerca non consuma la quota MusicLink. Rimuovendo la chiave ripristini la ricerca standard. La riproduzione in auto con questa modalità è ancora da verificare.
+
 [English](README.md) · [Scarica APK beta](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
 
 App Android gratuita e open source che riceve le richieste da Android Auto, identifica il brano quando possibile e si collega ad Amazon Music per riprodurlo.

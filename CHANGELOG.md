@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-beta.1 — personal MusicLink lookup and faster locked playback
+
+- Connect a personal MusicLink key in Settings. Deezer identifies the recording. With the phone unlocked, MusicLink looks up its Amazon Music track link. If the link is missing, the bridge searches Amazon with the identified title and artist.
+- With the phone locked, skip the recording details and link lookup. Send the identified title and artist directly to Amazon and detect a ready player sooner.
+- On the test phone, cold playback of Seltsam's *Che Guaio L'Amore* took about 5.6 seconds from bridge request to Amazon reporting playback, previously about 8.6 seconds. Gemini listening and transcription time is outside this measurement.
+
 ## 0.6.0-beta.1 — first-request playback
 
 - Attempt to restore the Amazon player when the first song request arrives. The phone setup no longer asks the driver to start playback in either app.
