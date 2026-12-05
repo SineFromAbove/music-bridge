@@ -1,5 +1,7 @@
 # Music Bridge
 
+Experimental personal MusicLink lookup is available in 0.7.0-beta.1 under **Settings → Connect MusicLink**. Create a key in the [MusicLink dashboard](https://musiclink.one/dashboard) and save it on the phone. Deezer identifies the recording, then MusicLink finds its Amazon Music track. If the link is missing, Amazon Music automatically searches for the identified title and artist. While the phone is locked, Music Bridge sends the identified title and artist straight to Amazon Music without using your MusicLink quota. Removing the key restores standard search. Playback from a moving vehicle still needs testing.
+
 [Italiano](README.it.md) · [Download the beta APK](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
 
 A free, open-source Android app that takes song requests from Android Auto, identifies the track when possible and connects to Amazon Music to start playback.

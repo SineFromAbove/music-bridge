@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="ml_connect">Connect MusicLink</string>
+    <string name="ml_manage">Manage MusicLink key</string>
+    <string name="ml_consent">Deezer receives the song search. MusicLink receives the recording ID and your personal key to find the Amazon Music track. Saving enables this lookup and uses your own quota. Remove the key to resume standard search.</string>
+    <string name="ml_dashboard">Get a personal API key</string>
+    <string name="ml_key">Personal API key</string>
+    <string name="ml_save">Save key</string>
+    <string name="ml_saved">Key saved</string>
+    <string name="ml_save_error">Enter a valid key and try saving again.</string>
+    <string name="ml_remove">Remove key</string>
+    <string name="ml_missing">MusicLink could not confirm an Amazon Music track.</string>
+    <string name="ml_invalid">Check or replace your MusicLink key in Settings.</string>
+    <string name="ml_limit">MusicLink request limit reached. Try again later or check your quota.</string>
+    <string name="ml_network">Online song lookup is unavailable. Try again later.</string>
+    <string name="ml_title" translatable="false">MusicLink</string>
+    <string name="ml_credit" translatable="false">Powered by MusicLink</string>
+</resources>

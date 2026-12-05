@@ -53,6 +53,9 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private final ThreadPoolExecutor lookupExecutor = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
         new LinkedBlockingQueue<>(1), new ThreadPoolExecutor.DiscardOldestPolicy());
     private Future<?> lookupTask;
+    private PersonalKey personalKey;
+    private final SharedPreferences.OnSharedPreferenceChangeListener keyListener =
+        (preferences, name) -> cancelPending();
     private AmazonBrowserConnection coldConnection;
     private int requestSequence;
     private boolean destroyed;
@@ -71,12 +74,14 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         @Override public void run() {
             attach();
             if (coldConnection != null) coldConnection.poll(amazon);
-            handler.postDelayed(this, 1500);
+            handler.postDelayed(this, coldConnection != null && coldConnection.waiting() ? 250 : 1500);
         }
     };
 
     @Override public void onCreate() {
         super.onCreate();
+        personalKey = new PersonalKey(this);
+        personalKey.preferences.registerOnSharedPreferenceChangeListener(keyListener);
         prefs = getSharedPreferences("probe", MODE_PRIVATE);
         prefs.registerOnSharedPreferenceChangeListener(preferenceListener);
         prefs.edit().remove("bridgePreparedQuery").remove("bridgePreparedTitle").remove("bridgePreparedArtist").apply();
@@ -239,6 +244,10 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         SearchRequest search = request(rawQuery, incoming);
         if (search == null) { failure(R.string.error_request); return; }
         final int sequence = requestSequence;
+        if (personalKey.configured()) {
+            resolveMusicLink(search, sequence);
+            return;
+        }
         final String album = search.title.isEmpty() || search.artist.isEmpty() ? "" : string(incoming, MediaStore.EXTRA_MEDIA_ALBUM);
         if (prefs.getBoolean("onlineMetadata", false) && (search.title.isEmpty() || search.artist.isEmpty()
             || prefs.getBoolean("correctStructuredMetadata", false))) {
@@ -264,6 +273,36 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 }
             });
         } else deliver(search.bestEffort(), album);
+    }
+
+    private void resolveMusicLink(SearchRequest search, int sequence) {
+        connecting();
+        android.app.KeyguardManager keyguard = getSystemService(android.app.KeyguardManager.class);
+        lookupTask = lookupExecutor.submit(() -> {
+            try {
+                boolean startedLocked = keyguard.isKeyguardLocked();
+                MusicLink.Track track = new MusicLink().resolve(search, startedLocked ? null : personalKey);
+                handler.post(() -> {
+                    if (destroyed || sequence != requestSequence || !personalKey.configured()) return;
+                    boolean locked = startedLocked || keyguard.isKeyguardLocked();
+                    if (track.url == null || locked) {
+                        String reason = locked ? "Telefono bloccato" : "MusicLink senza link Amazon";
+                        record(reason + ": ricerca di " + track.song.title + " / " + track.song.artist);
+                        deliver(track.song, "");
+                        return;
+                    }
+                    try {
+                        MediaMetadata before = amazon == null ? null : amazon.getMetadata();
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(track.url))
+                            .setPackage(AMAZON).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        recordSubmission(track.song, before, "MusicLink");
+                    } catch (RuntimeException unavailable) { failure(R.string.error_amazon); }
+                });
+            } catch (Exception error) {
+                int message = error instanceof MusicLink.Problem ? ((MusicLink.Problem) error).message : R.string.ml_network;
+                handler.post(() -> { if (!destroyed && sequence == requestSequence) failure(message); });
+            }
+        });
     }
 
     private void cancelPending() {
@@ -308,6 +347,8 @@ public final class BridgeService extends MediaBrowserServiceCompat {
             }
         });
         coldConnection.start(search, searchExtras(search, album));
+        handler.removeCallbacks(poll);
+        handler.post(poll);
     }
 
     private boolean sessionAccessGranted() {
@@ -422,6 +463,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
 
     @Override public void onDestroy() {
+        personalKey.preferences.unregisterOnSharedPreferenceChangeListener(keyListener);
         prefs.unregisterOnSharedPreferenceChangeListener(preferenceListener);
         destroyed = true; cancelPending(); lookupExecutor.shutdownNow();
         handler.removeCallbacksAndMessages(null); detach(); session.setActive(false); session.release(); super.onDestroy();

@@ -88,10 +88,11 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void update() {
-        boolean metadata = prefs.getBoolean("onlineMetadata", false);
+        boolean linked = new PersonalKey(this).configured();
+        boolean metadata = linked || prefs.getBoolean("onlineMetadata", false);
         MediaController amazon = amazonSession();
         SetupState.Step step = SetupState.next(amazonInstalled(), accessEnabled(), metadata,
-            prefs.getBoolean("metadataChoiceMade", false), prefs.contains("correctStructuredMetadata"));
+            linked || prefs.getBoolean("metadataChoiceMade", false), linked || prefs.contains("correctStructuredMetadata"));
         if (step != displayedStep || metadata != displayedMetadata) {
             boolean changed = displayedStep != null;
             displayedStep = step; displayedMetadata = metadata;
@@ -216,6 +217,11 @@ public final class MainActivity extends AppCompatActivity {
                 update();
             }
         });
+        PersonalKey key = new PersonalKey(this);
+        action(sheet.root, key.configured() ? R.string.ml_manage : R.string.ml_connect, false, () -> {
+            sheet.dialog.dismiss();
+            musicLink(key);
+        });
         action(sheet.root, R.string.quick_help, false, () -> { sheet.dialog.dismiss(); help(); });
         action(sheet.root, R.string.privacy_project, false, () -> open(new Intent(Intent.ACTION_VIEW,
             Uri.parse("https://github.com/SineFromAbove/music-bridge/blob/main/PRIVACY.md"))));
@@ -223,6 +229,37 @@ public final class MainActivity extends AppCompatActivity {
         action(sheet.root, R.string.close, true, sheet.dialog::dismiss);
         show(sheet);
     }
+    private void musicLink(PersonalKey key) {
+        Sheet sheet = sheet(R.string.ml_title);
+        sheet.dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        paragraph(sheet.root, getString(R.string.ml_consent));
+        action(sheet.root, R.string.ml_dashboard, false, () -> open(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://musiclink.one/dashboard"))));
+        android.widget.EditText field = new android.widget.EditText(this);
+        field.setSingleLine(true);
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        field.setSaveEnabled(false);
+        field.setHint(R.string.ml_key);
+        sheet.root.addView(field, matchWrap());
+        action(sheet.root, R.string.ml_save, true, () -> {
+            try {
+                key.save(field.getText().toString().trim());
+                sheet.dialog.dismiss();
+                Toast.makeText(this, R.string.ml_saved, Toast.LENGTH_SHORT).show();
+            } catch (Exception error) { field.setError(getString(R.string.ml_save_error)); }
+        });
+        if (key.configured()) action(sheet.root, R.string.ml_remove, false, () -> {
+            key.remove();
+            sheet.dialog.dismiss();
+            settings();
+        });
+        action(sheet.root, R.string.ml_credit, false, () -> open(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://musiclink.one/"))));
+        action(sheet.root, R.string.cancel, false, sheet.dialog::dismiss);
+        show(sheet);
+    }
+
     private void help() {
         Sheet sheet = sheet(R.string.quick_help);
         paragraph(sheet.root, getString(R.string.help_body));

@@ -46,6 +46,7 @@ final class AmazonBrowserConnection {
     private SearchRequest request;
     private Bundle searchExtras;
     private boolean finished;
+    private boolean searchPageAttempted;
     private long idleSearchAllowedAt = Long.MAX_VALUE;
     private int attempt;
 
@@ -68,7 +69,7 @@ final class AmazonBrowserConnection {
         }
         handler.postDelayed(timeout, CONNECTION_TIMEOUT_MS);
         handler.postDelayed(openSearchPage, SEARCH_PAGE_DELAY_MS);
-        if (services.isEmpty()) { listener.onDiagnostic("Nessun browser disponibile, attendo la sessione pubblica"); return; }
+        if (services.isEmpty()) { handler.post(openSearchPage); return; }
         connectNext();
     }
 
@@ -86,7 +87,11 @@ final class AmazonBrowserConnection {
         ComponentName service = services.poll();
         // Even a refused browser bind can launch Amazon and restore its public, notification-authorized session.
         // Keep polling that session until the original request expires.
-        if (service == null) { listener.onDiagnostic("In attesa della sessione pubblica dopo la connessione browser"); return; }
+        if (service == null) {
+            listener.onDiagnostic("In attesa della sessione pubblica dopo la connessione browser");
+            handler.post(openSearchPage);
+            return;
+        }
         listener.onDiagnostic("Connessione a " + service.flattenToShortString());
         browser = new MediaBrowserCompat(context, service, new MediaBrowserCompat.ConnectionCallback() {
             @Override public void onConnected() {
@@ -191,7 +196,9 @@ final class AmazonBrowserConnection {
     }
 
     private void openSearchPage() {
-        if (finished || !listener.canOpenSearchPage()) return;
+        handler.removeCallbacks(openSearchPage);
+        if (finished || searchPageAttempted || !listener.canOpenSearchPage()) return;
+        searchPageAttempted = true;
         String country = context.getResources().getConfiguration().getLocales().get(0).getCountry();
         Intent page = publicSearch(country, request.query);
         if (page.resolveActivity(context.getPackageManager()) == null) {
