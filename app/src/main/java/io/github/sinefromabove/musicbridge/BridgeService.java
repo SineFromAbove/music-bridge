@@ -244,6 +244,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         SearchRequest search = request(rawQuery, incoming);
         if (search == null) { failure(R.string.error_request); return; }
         final int sequence = requestSequence;
+        LiveRecording live = LiveRecording.parse(search);
+        if (live != null) {
+            resolveLive(live, sequence);
+            return;
+        }
         if (search.specificEdition()) {
             deliver(search.originalForAmazon(), string(incoming, MediaStore.EXTRA_MEDIA_ALBUM));
             return;
@@ -277,6 +282,27 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 }
             });
         } else deliver(search.bestEffort(), album);
+    }
+
+    private void resolveLive(LiveRecording live, int sequence) {
+        boolean useDeezer = personalKey.configured();
+        boolean italian = "it".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+        connecting();
+        lookupTask = lookupExecutor.submit(() -> {
+            SearchRequest found = null;
+            if (useDeezer) {
+                try { found = new MusicLink().deezerLive(live); }
+                catch (Exception unavailable) { /* Continue with the Amazon catalog. */ }
+            }
+            if (found == null && italian && !Thread.currentThread().isInterrupted()) {
+                try { found = AmazonLiveSearch.lookup(live); }
+                catch (java.io.IOException unavailable) { /* Hand the original live search to Amazon. */ }
+            }
+            SearchRequest selected = found == null ? live.localSearch() : found;
+            handler.post(() -> {
+                if (!destroyed && sequence == requestSequence) deliver(selected, "");
+            });
+        });
     }
 
     private void resolveMusicLink(SearchRequest search, int sequence) {

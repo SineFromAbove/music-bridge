@@ -31,6 +31,22 @@ final class MusicLink {
         Track(SearchRequest song, String url) { this.song = song; this.url = url; }
     }
 
+    SearchRequest deezerLive(LiveRecording live) throws Exception {
+        String term = "artist:\"" + live.artist.replace("\"", "") + "\" track:\"" + live.title.replace("\"", "") + "\" live";
+        JSONArray rows = get(DEEZER + "search?limit=25&q=" + URLEncoder.encode(term, "UTF-8"), null).getJSONArray("data");
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.getJSONObject(i);
+            String artist = row.getJSONObject("artist").optString("name");
+            String version = row.optString("title_version");
+            if (live.matches(row.optString("title_short"), version, artist)) {
+                String title = row.optString("title");
+                if (!title.contains(version)) title = row.optString("title_short") + " " + version;
+                return SearchRequest.from(null, title, artist);
+            }
+        }
+        return null;
+    }
+
     Track resolve(SearchRequest request, PersonalKey linkKey) throws Exception {
         CatalogQuery query = new CatalogQuery(request);
         List<SearchRequest> songs = new ArrayList<>();

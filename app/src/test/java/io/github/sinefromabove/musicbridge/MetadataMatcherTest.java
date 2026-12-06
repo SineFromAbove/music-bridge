@@ -66,6 +66,12 @@ public class MetadataMatcherTest {
         assertEquals("Seltsam", match.artist);
     }
     @Test public void originalAmazonSearchPreservesEditionAndArtist() {
+        LiveRecording live = LiveRecording.parse(SearchRequest.from("Riproduci Hotel California live degli Eagles su Music Bridge", "", ""));
+        assertNotNull(live);
+        assertTrue(live.matches("Hotel California", "(Live On MTV, 1994)", "Eagles"));
+        assertFalse(live.matches("Hotel California", "(2013 Remaster)", "Eagles"));
+        assertFalse(live.matches("Hotel California", "(Live)", "Cover Band"));
+        assertNull(LiveRecording.parse(SearchRequest.from("Hotel California live a Roma degli Eagles", "", "")));
         for (String phrase : Arrays.asList("Metti Bad Romance live a Roma di Lady Gaga su Music Bridge",
                 "Metti Bad Romance Amazon Original di Lady Gaga su Music Bridge")) {
             SearchRequest request = SearchRequest.from(phrase, "", "");
