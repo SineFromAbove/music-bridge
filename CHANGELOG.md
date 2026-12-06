@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.1 — original Amazon searches and personal usage
+
+- Send the original search to Amazon when the Deezer match is absent, weak or ambiguous. Explicit live and Amazon Original requests go directly to Amazon with the edition intact.
+- Use the identified title and artist when MusicLink reaches a rate or monthly limit. Respect the retry interval or month reset.
+- Show a monthly count for this phone and key, plus links to official MusicLink account usage and upgrade options. Music Bridge is independent of MusicLink.
+
 ## 0.7.0-beta.1 — personal MusicLink lookup and faster locked playback
 
 - Connect a personal MusicLink key in Settings. Deezer identifies the recording. With the phone unlocked, MusicLink looks up its Amazon Music track link. If the link is missing, the bridge searches Amazon with the identified title and artist.

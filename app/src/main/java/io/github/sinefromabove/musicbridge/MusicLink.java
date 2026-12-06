@@ -31,6 +31,22 @@ final class MusicLink {
         Track(SearchRequest song, String url) { this.song = song; this.url = url; }
     }
 
+    SearchRequest deezerLive(LiveRecording live) throws Exception {
+        String term = "artist:\"" + live.artist.replace("\"", "") + "\" track:\"" + live.title.replace("\"", "") + "\" live";
+        JSONArray rows = get(DEEZER + "search?limit=25&q=" + URLEncoder.encode(term, "UTF-8"), null).getJSONArray("data");
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.getJSONObject(i);
+            String artist = row.getJSONObject("artist").optString("name");
+            String version = row.optString("title_version");
+            if (live.matches(row.optString("title_short"), version, artist)) {
+                String title = row.optString("title");
+                if (!title.contains(version)) title = row.optString("title_short") + " " + version;
+                return SearchRequest.from(null, title, artist);
+            }
+        }
+        return null;
+    }
+
     Track resolve(SearchRequest request, PersonalKey linkKey) throws Exception {
         CatalogQuery query = new CatalogQuery(request);
         List<SearchRequest> songs = new ArrayList<>();
@@ -49,25 +65,31 @@ final class MusicLink {
             best = MetadataMatcher.rank(query, songs);
             if (best.score == 1 || (best.song != null && best.score >= .80 && !term.equals(query.terms.get(0)))) break;
         }
-        if (best.song == null) throw new Problem(R.string.ml_missing);
+        if (!convincing(query, best, songs)) return new Track(request.originalForAmazon(), null);
         // Locked playback uses the identified fields. Resolving a URL cannot change its destination.
-        if (linkKey == null) return new Track(best.song, null);
+        if (linkKey == null || linkKey.rateLimited()) return new Track(best.song, null);
+        String snapshot = linkKey.savedValue();
         String key;
-        try { key = linkKey.read(); }
+        try { key = linkKey.read(snapshot); }
         catch (Exception unreadable) { throw new Problem(R.string.ml_invalid); }
         Long id = ids.get(identity(best.song));
-        if (id == null) throw new Problem(R.string.ml_missing);
+        if (id == null) return new Track(best.song, null);
         JSONObject details = get(DEEZER + "track/" + id, null);
         String isrc = details.optString("isrc");
-        if (!isrc.matches("[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")) throw new Problem(R.string.ml_missing);
+        if (!isrc.matches("[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")) return new Track(best.song, null);
         JSONObject response;
         try {
-            response = get(RESOLVE + isrc, key);
+            response = get(RESOLVE + isrc, key, linkKey, snapshot);
         } catch (Problem unavailable) {
-            if (unavailable.message != R.string.ml_missing) throw unavailable;
+            if (unavailable.message != R.string.ml_missing && unavailable.message != R.string.ml_limit) throw unavailable;
             return new Track(best.song, null);
         }
-        return new Track(best.song, trackUrl(response, isrc));
+        try {
+            return new Track(best.song, trackUrl(response, isrc));
+        } catch (Problem mismatch) {
+            if (mismatch.message != R.string.ml_missing) throw mismatch;
+            return new Track(request.originalForAmazon(), null);
+        }
     }
 
     static String trackUrl(JSONObject response, String isrc) throws Problem {
@@ -87,6 +109,17 @@ final class MusicLink {
         }
         if (!recognized && rows.length() > 0) throw new Problem(R.string.ml_missing);
         return url;
+    }
+
+    static boolean convincing(CatalogQuery query, MetadataMatcher.Match best, List<SearchRequest> songs) {
+        if (best.song == null || best.score < .70) return false;
+        String winner = identity(best.song);
+        for (SearchRequest other : songs) {
+            if (identity(other).equals(winner)) continue;
+            MetadataMatcher.Match alternative = MetadataMatcher.rank(query, java.util.Collections.singletonList(other));
+            if (best.score - alternative.score < .035) return false;
+        }
+        return true;
     }
 
     private static String identity(SearchRequest song) {
@@ -114,6 +147,10 @@ final class MusicLink {
     }
 
     private JSONObject get(String address, String key) throws Exception {
+        return get(address, key, null, null);
+    }
+
+    private JSONObject get(String address, String key, PersonalKey usage, String snapshot) throws Exception {
         if (Thread.currentThread().isInterrupted()) throw new IOException();
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setInstanceFollowRedirects(false);
@@ -122,9 +159,16 @@ final class MusicLink {
         connection.setRequestProperty("Accept", "application/json");
         if (key != null) connection.setRequestProperty("Authorization", "Bearer " + key);
         try {
+            if (usage != null) {
+                connection.connect();
+                usage.countRequest(snapshot);
+            }
             int code = connection.getResponseCode();
             if (key != null && (code == 401 || code == 403)) throw new Problem(R.string.ml_invalid);
-            if (key != null && code == 429) throw new Problem(R.string.ml_limit);
+            if (usage != null && code == 429) {
+                usage.recordLimit(snapshot, connection.getHeaderField("Retry-After"));
+                throw new Problem(R.string.ml_limit);
+            }
             if (code == 404) throw new Problem(R.string.ml_missing);
             if (code != 200) throw new IOException();
             try (InputStream input = connection.getInputStream()) {

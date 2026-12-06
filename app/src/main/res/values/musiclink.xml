@@ -14,4 +14,10 @@
     <string name="ml_network">Online song lookup is unavailable. Try again later.</string>
     <string name="ml_title" translatable="false">MusicLink</string>
     <string name="ml_credit" translatable="false">Powered by MusicLink</string>
+    <string name="ml_usage">Requests sent by this phone with this key this month (UTC): %1$d. The Free plan includes 300 per month, shared across account keys. Your dashboard shows your actual plan and total.</string>
+    <string name="ml_limited">MusicLink reported a limit. Amazon search is active. Results and response times may vary.</string>
+    <string name="ml_recheck">Retry MusicLink on the next search</string>
+    <string name="ml_account">View account usage and limit</string>
+    <string name="ml_independent">Music Bridge is independent of MusicLink. Plans and billing are managed by MusicLink.</string>
+    <string name="ml_plans">View plans or upgrade on MusicLink</string>
 </resources>

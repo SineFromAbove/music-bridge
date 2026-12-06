@@ -12,4 +12,10 @@
     <string name="ml_invalid">Controlla o sostituisci la chiave MusicLink nelle impostazioni.</string>
     <string name="ml_limit">Limite di richieste MusicLink raggiunto. Riprova più tardi o controlla la tua quota.</string>
     <string name="ml_network">Ricerca online del brano non disponibile. Riprova più tardi.</string>
+    <string name="ml_usage">Richieste inviate da questo telefono con questa chiave nel mese corrente (UTC): %1$d. Il piano Free include 300 richieste al mese, condivise tra le chiavi dello stesso account. La dashboard mostra il tuo piano e il consumo totale.</string>
+    <string name="ml_limited">MusicLink ha segnalato un limite. La ricerca su Amazon è attiva. Risultati e tempi possono variare.</string>
+    <string name="ml_recheck">Riprova MusicLink alla prossima ricerca</string>
+    <string name="ml_account">Vedi utilizzo e limite del tuo account</string>
+    <string name="ml_independent">Music Bridge è indipendente da MusicLink e non è affiliata al servizio. MusicLink gestisce piani e pagamenti.</string>
+    <string name="ml_plans">Vedi i piani o fai l’upgrade su MusicLink</string>
 </resources>

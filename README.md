@@ -1,6 +1,8 @@
 # Music Bridge
 
-Experimental personal MusicLink lookup is available in 0.7.0-beta.1 under **Settings → Connect MusicLink**. Create a key in the [MusicLink dashboard](https://musiclink.one/dashboard) and save it on the phone. Deezer identifies the recording, then MusicLink finds its Amazon Music track. If the link is missing, Amazon Music automatically searches for the identified title and artist. While the phone is locked, Music Bridge sends the identified title and artist straight to Amazon Music without using your MusicLink quota. Removing the key restores standard search. Playback from a moving vehicle still needs testing.
+In 1.0.0-rc.1, missing or uncertain Deezer matches and explicit live or Amazon Original requests go to Amazon with the original wording. When MusicLink reports a limit, the app continues with Amazon search. Results and timing can vary. Settings shows the number of requests sent by this phone with the current key this UTC month, plus official account usage and upgrade links. Music Bridge is independent of MusicLink.
+
+Experimental personal MusicLink lookup is available in 0.7.0-beta.1 under **Settings → Connect MusicLink**. Create a key in the [MusicLink dashboard](https://musiclink.one/dashboard) and save it on the phone. Deezer identifies the recording, then MusicLink finds its Amazon Music track. If the link is missing, Amazon Music automatically searches for the identified title and artist. While the phone is locked, Music Bridge sends the identified title and artist straight to Amazon Music without using your MusicLink quota. Removing the key restores standard search. The maintainer tests releases in the car. The signed RC is prepared for the next locked-phone trial.
 
 [Italiano](README.it.md) · [Download the beta APK](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
 
@@ -10,7 +12,7 @@ A free, open-source Android app that takes song requests from Android Auto, iden
 
 ## What worked
 
-On the 0.6 preview, the Italian command **“Riproduci Che guaio l’amore di Seltz Men su Music Bridge”** went through Gemini in the Android Auto simulator with the Amazon player idle. Gemini sent “che guaio l'amore salesman”. The bridge identified Seltsam and Amazon reported *Che Guaio L'Amore* playing. A second cold voice request played *Bad Romance* by Lady Gaga. No manual playback was used. A vehicle retest of 0.6 is pending.
+On the 0.6 preview, the Italian command **“Riproduci Che guaio l’amore di Seltz Men su Music Bridge”** went through Gemini in the Android Auto simulator with the Amazon player idle. Gemini sent “che guaio l'amore salesman”. The bridge identified Seltsam and Amazon reported *Che Guaio L'Amore* playing. A second cold voice request played *Bad Romance* by Lady Gaga. No manual playback was used. The maintainer also tests releases in the car.
 
 On one Android phone connected to Google's official Android Auto Desktop Head Unit, the Italian phrase **“Chiedi a Music Bridge di riprodurre Poker Face di Lady Gaga”** reached the bridge and Amazon reported the correct track playing. The same route worked for *Bad Romance* by Lady Gaga and *Due Vite* by Marco Mengoni. In the first vehicle test of the previous beta, the driver reported having to start playback manually and frequent misidentification, including “Seltz Men” for Seltsam. The shorter “Riproduci … su Music Bridge” has also been refused by Gemini.
 

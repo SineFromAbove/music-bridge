@@ -156,7 +156,7 @@ final class AmazonBrowserConnection {
     }
 
     static String choosePlayable(SearchRequest search, List<MediaBrowserCompat.MediaItem> items) {
-        if (items == null || items.isEmpty()) return null;
+        if (search.originalSearch || items == null || items.isEmpty()) return null;
         List<SearchRequest> songs = new ArrayList<>();
         List<String> ids = new ArrayList<>();
         String titleOnlyId = null;

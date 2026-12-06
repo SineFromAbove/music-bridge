@@ -3,9 +3,25 @@ package io.github.sinefromabove.musicbridge;
 /** A search received from a controller, never from saved diagnostic fields. */
 final class SearchRequest {
     final String query, title, artist;
+    final boolean originalSearch;
+    private static final java.util.regex.Pattern EDITION = java.util.regex.Pattern.compile(
+        "(?iu)\\b(live|dal vivo|en vivo|ao vivo|en direct|amazon originals?|amazon music originals?|acoustic|acustic[oa]|unplugged|remix|remaster(?:ed)?)\\b");
+
+    boolean specificEdition() { return EDITION.matcher(query + " " + title).find(); }
+
+    SearchRequest originalForAmazon() {
+        String text = CommandInterpreter.searchText(query);
+        if (!artist.isEmpty() && sameTitle(text, title)) text += " " + artist;
+        return new SearchRequest(text, title, artist, true);
+    }
 
     private SearchRequest(String query, String title, String artist) {
+        this(query, title, artist, false);
+    }
+
+    private SearchRequest(String query, String title, String artist, boolean originalSearch) {
         this.query = query; this.title = title; this.artist = artist;
+        this.originalSearch = originalSearch;
     }
 
     static SearchRequest from(String raw, String title, String artist) {
