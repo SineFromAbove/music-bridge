@@ -1,6 +1,8 @@
 # Music Bridge
 
-Dalla versione 0.7.0-beta.1 puoi attivare MusicLink da **Impostazioni → Collega MusicLink**. Crea una chiave personale nella [dashboard MusicLink](https://musiclink.one/dashboard) e salvala sul telefono. Deezer identifica la registrazione e MusicLink cerca il brano su Amazon Music. Se manca il link, Amazon Music cerca automaticamente il titolo e l'artista identificati. A telefono bloccato, Music Bridge invia titolo e artista ad Amazon Music appena Deezer identifica il brano. Questa ricerca non consuma la quota MusicLink. Rimuovendo la chiave ripristini la ricerca standard. La riproduzione in auto con questa modalità è ancora da verificare.
+Nella 1.0.0-rc.1 Amazon riceve la richiesta originale quando Deezer non trova una corrispondenza convincente o quando chiedi una versione live o Amazon Original. Se MusicLink raggiunge un limite, la ricerca prosegue su Amazon con tempi e risultati variabili. Nelle impostazioni trovi il conteggio mensile locale (UTC) della chiave, la dashboard con il limite effettivo e il collegamento ai piani. Music Bridge è indipendente da MusicLink.
+
+Dalla versione 0.7.0-beta.1 puoi attivare MusicLink da **Impostazioni → Collega MusicLink**. Crea una chiave personale nella [dashboard MusicLink](https://musiclink.one/dashboard) e salvala sul telefono. Deezer identifica la registrazione e MusicLink cerca il brano su Amazon Music. Se manca il link, Amazon Music cerca automaticamente il titolo e l'artista identificati. A telefono bloccato, Music Bridge invia titolo e artista ad Amazon Music appena Deezer identifica il brano. Questa ricerca non consuma la quota MusicLink. Rimuovendo la chiave ripristini la ricerca standard. Il manutentore prova regolarmente le release in auto. La RC firmata è preparata per la prossima prova a telefono bloccato.
 
 [English](README.md) · [Scarica APK beta](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
 
@@ -14,7 +16,7 @@ Con il telefono reale collegato al simulatore ufficiale Android Auto, sulla 0.6 
 
 > Riproduci Che guaio l’amore di Seltsam su Music Bridge.
 
-Nel test l’artista è stato pronunciato «Seltz Men». Gemini ha inviato al ponte «che guaio l'amore salesman». Amazon ha dichiarato in riproduzione il brano corretto di Seltsam. Anche *Bad Romance* di Lady Gaga è partito al primo comando dopo aver arrestato Amazon Music. La formula «Chiedi a Music Bridge di riprodurre…» aveva funzionato in prove precedenti ma, in questa sessione, Gemini non ha inoltrato quella richiesta. Il primo test in auto della beta precedente aveva evidenziato gli errori sul nome dell’artista e la necessità di avviare manualmente la riproduzione. La versione 0.6 resta da provare nel veicolo.
+Nel test l’artista è stato pronunciato «Seltz Men». Gemini ha inviato al ponte «che guaio l'amore salesman». Amazon ha dichiarato in riproduzione il brano corretto di Seltsam. Anche *Bad Romance* di Lady Gaga è partito al primo comando dopo aver arrestato Amazon Music. La formula «Chiedi a Music Bridge di riprodurre…» aveva funzionato in prove precedenti ma, in questa sessione, Gemini non ha inoltrato quella richiesta. Il primo test in auto della beta precedente aveva evidenziato gli errori sul nome dell’artista e la necessità di avviare manualmente la riproduzione. Le prove del manutentore proseguono in auto a ogni release.
 
 La prova vocale usava il riconoscimento online, **disattivato inizialmente**. La versione 0.6 prova a correggere anche una trascrizione imperfetta. Se il catalogo è disattivato o indisponibile, inoltra ad Amazon la ricerca corrente. [Dettagli delle prove](docs/TESTING.md).
 

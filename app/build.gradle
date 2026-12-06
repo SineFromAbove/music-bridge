@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.sinefromabove.musicbridge'
         minSdk 30
         targetSdk 36
-        versionCode 13
-        versionName '0.7.0-beta.1'
+        versionCode 14
+        versionName '1.0.0-rc.1'
         testInstrumentationRunner project.hasProperty('uiChecks')
             ? 'io.github.sinefromabove.musicbridge.UiDeviceChecks'
             : 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'

@@ -55,7 +55,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private Future<?> lookupTask;
     private PersonalKey personalKey;
     private final SharedPreferences.OnSharedPreferenceChangeListener keyListener =
-        (preferences, name) -> cancelPending();
+        (preferences, name) -> { if (name == null || "value".equals(name)) cancelPending(); };
     private AmazonBrowserConnection coldConnection;
     private int requestSequence;
     private boolean destroyed;
@@ -244,6 +244,10 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         SearchRequest search = request(rawQuery, incoming);
         if (search == null) { failure(R.string.error_request); return; }
         final int sequence = requestSequence;
+        if (search.specificEdition()) {
+            deliver(search.originalForAmazon(), string(incoming, MediaStore.EXTRA_MEDIA_ALBUM));
+            return;
+        }
         if (personalKey.configured()) {
             resolveMusicLink(search, sequence);
             return;
@@ -287,7 +291,8 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                     boolean locked = startedLocked || keyguard.isKeyguardLocked();
                     if (track.url == null || locked) {
                         String reason = locked ? "Telefono bloccato" : "MusicLink senza link Amazon";
-                        record(reason + ": ricerca di " + track.song.title + " / " + track.song.artist);
+                        record(track.song.originalSearch ? "Ricerca Amazon con richiesta originale: " + track.song.query
+                            : reason + ": ricerca di " + track.song.title + " / " + track.song.artist);
                         deliver(track.song, "");
                         return;
                     }

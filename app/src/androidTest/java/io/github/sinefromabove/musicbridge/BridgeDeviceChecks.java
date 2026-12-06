@@ -100,7 +100,17 @@ public final class BridgeDeviceChecks extends Instrumentation {
             key.save("test-token-one");
             check("test-token-one".equals(key.read()), "MusicLink key round trip");
             check(!key.preferences.getString("value", "").contains("test-token"), "MusicLink key stored in clear");
+            String snapshot = key.savedValue();
+            key.countRequest(snapshot);
+            key.recordLimit(snapshot, null);
+            check(key.rateLimited() && key.requestsThisMonth() == 1, "Monthly MusicLink limit");
+            key.save("test-token-one");
+            check(key.requestsThisMonth() == 1, "Saving the same key reset the counter");
+            key.retryAfterUpgrade();
+            check(!key.rateLimited(), "MusicLink retry after upgrade");
             key.save("test-token-two");
+            key.countRequest(snapshot);
+            check(key.requestsThisMonth() == 0, "Previous key affected new counter");
             check("test-token-two".equals(key.read()), "MusicLink replacement");
         } finally { key.remove(); }
         check(!key.configured(), "MusicLink removal");

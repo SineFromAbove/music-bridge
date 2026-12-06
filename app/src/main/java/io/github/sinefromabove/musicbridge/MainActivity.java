@@ -233,6 +233,22 @@ public final class MainActivity extends AppCompatActivity {
         Sheet sheet = sheet(R.string.ml_title);
         sheet.dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         paragraph(sheet.root, getString(R.string.ml_consent));
+        if (key.configured()) {
+            paragraph(sheet.root, getString(R.string.ml_usage, key.requestsThisMonth()));
+            if (key.rateLimited()) {
+                paragraph(sheet.root, getString(R.string.ml_limited));
+                action(sheet.root, R.string.ml_recheck, false, () -> {
+                    key.retryAfterUpgrade();
+                    sheet.dialog.dismiss();
+                    musicLink(key);
+                });
+            }
+            action(sheet.root, R.string.ml_account, false, () -> open(new Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://musiclink.one/dashboard/usage"))));
+        }
+        paragraph(sheet.root, getString(R.string.ml_independent));
+        action(sheet.root, R.string.ml_plans, false, () -> open(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://musiclink.one/pricing"))));
         action(sheet.root, R.string.ml_dashboard, false, () -> open(new Intent(Intent.ACTION_VIEW,
             Uri.parse("https://musiclink.one/dashboard"))));
         android.widget.EditText field = new android.widget.EditText(this);

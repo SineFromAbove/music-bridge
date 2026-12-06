@@ -65,6 +65,25 @@ public class MetadataMatcherTest {
         assertNotNull(match);
         assertEquals("Seltsam", match.artist);
     }
+    @Test public void originalAmazonSearchPreservesEditionAndArtist() {
+        for (String phrase : Arrays.asList("Metti Bad Romance live a Roma di Lady Gaga su Music Bridge",
+                "Metti Bad Romance Amazon Original di Lady Gaga su Music Bridge")) {
+            SearchRequest request = SearchRequest.from(phrase, "", "");
+            assertTrue(request.specificEdition());
+            assertEquals(phrase.substring(6, phrase.indexOf(" su Music Bridge")), request.originalForAmazon().query);
+            assertTrue(request.originalForAmazon().originalSearch);
+        }
+        assertEquals("Unknown song Seltsam", SearchRequest.from("Unknown song", "Unknown song", "Seltsam").originalForAmazon().query);
+    }
+    @Test public void weakOrAmbiguousCatalogMatchUsesAmazonButSeltsamStillMatches() {
+        CatalogQuery query = new CatalogQuery(SearchRequest.from("Che guaio l'amore di Seltz Men", "", ""));
+        java.util.List<SearchRequest> songs = Arrays.asList(song("Che Guaio L'Amore", "Seltsam"), song("Che Guaio", "Elsa"));
+        assertTrue(MusicLink.convincing(query, MetadataMatcher.rank(query, songs), songs));
+        query = new CatalogQuery(SearchRequest.from("Bad Romance", "", ""));
+        songs = Arrays.asList(song("Bad Romance", "Lady Gaga"), song("Bad Romance", "Other Artist"));
+        assertFalse(MusicLink.convincing(query, MetadataMatcher.rank(query, songs), songs));
+    }
+
     @Test public void noCatalogStillForwardsCurrentRequestAndNoOldMetadata() {
         SearchRequest search = SearchRequest.from("Metti Che Guaio L'Amore di Seltz Men", "Bad Romance", "Lady Gaga").bestEffort();
         assertEquals("Che Guaio L'Amore Seltz Men", search.query);
