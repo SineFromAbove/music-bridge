@@ -77,6 +77,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     private boolean foregroundRequest;
     private final Runnable requestExpired = () -> { cancelPending(); failure(R.string.error_amazon); };
     private boolean allowCatalogRetry;
+    private String pendingCachedId;
+    private boolean mayStartSelectedAsin;
+    private String selectedAsin;
+    private boolean triedAlternateAsin;
+    private String rejectedCachedId;
     private long observedBuffer = -1;
     private final Runnable verificationDeadline = this::verifyAfterDelay;
     private int requestSequence;
@@ -401,6 +406,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
 
     private void cancelPending() {
         requestSequence++;
+        mayStartSelectedAsin = false;
+        selectedAsin = null;
+        triedAlternateAsin = false;
+        pendingCachedId = null;
+        rejectedCachedId = null;
         requestedLive = null;
         amazonTrack = null;
         endRequestWork();
@@ -477,7 +487,11 @@ public final class BridgeService extends MediaBrowserServiceCompat {
             if (mediaId == null) controller.getTransportControls().playFromSearch(search.query, searchExtras(search, album));
             else controller.getTransportControls().playFromMediaId(mediaId, searchExtras(search, album));
             recordSubmission(search, before, mediaId == null ? "sessione Amazon" : "brano del catalogo Amazon");
-        } catch (RuntimeException error) { record("Inoltro: " + error.getClass().getSimpleName()); failure(R.string.error_amazon); }
+        } catch (RuntimeException error) {
+            record("Inoltro: " + error.getClass().getSimpleName());
+            if (pendingCachedId != null) retryWithoutCachedId(search);
+            else failure(R.string.error_amazon);
+        }
     }
 
     private void recordSubmission(SearchRequest search, MediaMetadata before, String route) {
@@ -496,19 +510,23 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         handler.postDelayed(verificationDeadline, 7000);
     }
 
+    private static boolean matches(SearchRequest search, MediaMetadata metadata) {
+        return metadata != null && search.matchesPlayback(metadata.getString(MediaMetadata.METADATA_KEY_TITLE),
+            metadata.getString(MediaMetadata.METADATA_KEY_ARTIST));
+    }
+
     private boolean confirmPlayback() {
         if (awaitingPlayback == null || amazon == null) return false;
         PlaybackState state = amazon.getPlaybackState();
         MediaMetadata metadata = amazon.getMetadata();
-        if (state == null || state.getState() != PlaybackState.STATE_PLAYING || metadata == null
-            || !awaitingPlayback.matchesPlayback(metadata.getString(MediaMetadata.METADATA_KEY_TITLE),
-                metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))) return false;
+        if (state == null || state.getState() != PlaybackState.STATE_PLAYING || !matches(awaitingPlayback, metadata)) return false;
         String id = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-        if (id != null && !id.isEmpty() && liveRequest(awaitingPlayback)) {
+        if (id != null && !id.isEmpty() && !id.equals(rejectedCachedId) && liveRequest(awaitingPlayback)) {
             sessionIds.put(recordingKey(metadata.getString(MediaMetadata.METADATA_KEY_TITLE),
                 metadata.getString(MediaMetadata.METADATA_KEY_ARTIST)), id);
         }
         awaitingPlayback = null;
+        pendingCachedId = null;
         handler.removeCallbacks(verificationDeadline);
         record("Riproduzione confermata: " + metadata.getString(MediaMetadata.METADATA_KEY_TITLE)
             + " / " + metadata.getString(MediaMetadata.METADATA_KEY_ARTIST));
@@ -520,13 +538,40 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         if (awaitingPlayback == null || confirmPlayback()) return;
         SearchRequest search = awaitingPlayback;
         PlaybackState state = amazon == null ? null : amazon.getPlaybackState();
-        if (state != null && loading(state.getState()) && state.getBufferedPosition() > observedBuffer) {
+        MediaMetadata metadata = amazon == null ? null : amazon.getMetadata();
+        boolean expectedTrack = matches(search, metadata);
+        if (mayStartSelectedAsin && expectedTrack && state != null && state.getState() == PlaybackState.STATE_PAUSED
+            && (state.getActions() & PlaybackState.ACTION_PLAY) != 0 && sessionAccessGranted()) {
+            mayStartSelectedAsin = false;
+            try {
+                amazon.getTransportControls().play();
+                record("ASIN live selezionato ma in pausa. Avvio della registrazione verificata.");
+                handler.postDelayed(verificationDeadline, 7000);
+                return;
+            } catch (RuntimeException unavailable) { record("Avvio del live selezionato non accettato"); }
+        }
+        if (selectedAsin != null && !triedAlternateAsin && requestedLive != null && expectedTrack
+            && state != null && state.getState() == PlaybackState.STATE_PAUSED && sessionAccessGranted()) {
+            triedAlternateAsin = true;
+            record("Edizione live selezionata ma ancora in pausa. Cerco un’altra traccia live verificata.");
+            lookupLiveLink(search, requestSequence, requestedLive, selectedAsin);
+            return;
+        }
+        if (state != null && loading(state.getState()) && state.getBufferedPosition() > observedBuffer
+            && (pendingCachedId == null || expectedTrack)) {
             observedBuffer = state.getBufferedPosition();
             record("Amazon sta caricando, buffer=" + observedBuffer);
             handler.postDelayed(verificationDeadline, 7000);
             return;
         }
-        if (!allowCatalogRetry || state == null || !recoverable(state.getState())
+        if (pendingCachedId != null) {
+            retryWithoutCachedId(search);
+            return;
+        }
+        // Gemini may leave the preceding song paused while waiting for the new request.
+        boolean previousPaused = state != null && state.getState() == PlaybackState.STATE_PAUSED
+            && liveRequest(search) && !expectedTrack;
+        if (!allowCatalogRetry || state == null || !(recoverable(state.getState()) || previousPaused)
             || !sessionAccessGranted()) {
             awaitingPlayback = null;
             failure(liveRequest(search) ? R.string.live_unconfirmed : R.string.error_amazon);
@@ -536,6 +581,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         String knownId = sessionIds.get(recordingKey(search.title, search.artist));
         if (liveRequest(search) && knownId != null && (state.getActions() & PlaybackState.ACTION_PLAY_FROM_MEDIA_ID) != 0) {
             record("Recupero live tramite ID della sessione Amazon");
+            pendingCachedId = knownId;
             submit(amazon, search, "", knownId);
             allowCatalogRetry = false;
             return;
@@ -576,6 +622,20 @@ public final class BridgeService extends MediaBrowserServiceCompat {
         coldConnection.start(search, searchExtras(search, ""), true);
     }
 
+    private void retryWithoutCachedId(SearchRequest search) {
+        String key = recordingKey(search.title, search.artist);
+        if (pendingCachedId.equals(sessionIds.get(key))) sessionIds.remove(key);
+        rejectedCachedId = pendingCachedId;
+        pendingCachedId = null;
+        allowCatalogRetry = false;
+        record("ID della sessione non confermato e scartato. Recupero con ASIN live verificato.");
+        if (sessionAccessGranted()) recoverLiveLink(search, requestSequence);
+        else {
+            awaitingPlayback = null;
+            failure(R.string.error_amazon);
+        }
+    }
+
     private void recoverLiveLink(SearchRequest search, int sequence) {
         LiveRecording live = requestedLive != null ? requestedLive : LiveRecording.exactRequest(search);
         if (amazonTrack != null || live == null ||
@@ -583,9 +643,13 @@ public final class BridgeService extends MediaBrowserServiceCompat {
             playLiveLink(amazonTrack);
             return;
         }
+        lookupLiveLink(search, sequence, live, null);
+    }
+
+    private void lookupLiveLink(SearchRequest search, int sequence, LiveRecording live, String excludedAsin) {
         lookupTask = lookupExecutor.submit(() -> {
             AmazonLiveSearch.Track found = null;
-            try { found = AmazonLiveSearch.lookup(live); }
+            try { found = AmazonLiveSearch.lookup(live, excludedAsin); }
             catch (java.io.IOException unavailable) { /* Report the unresolved live request. */ }
             AmazonLiveSearch.Track track = found;
             handler.post(() -> {
@@ -603,6 +667,8 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 Uri uri = Uri.parse("https://music.amazon.it/tracks/" + track.asin);
                 amazon.getTransportControls().playFromUri(uri, searchExtras(track.song, ""));
                 recordSubmission(track.song, amazon.getMetadata(), "URI del brano live Amazon");
+                mayStartSelectedAsin = true;
+                selectedAsin = track.asin;
                 allowCatalogRetry = false;
                 return;
             } catch (RuntimeException unavailable) { record("URI del live non accettato"); }

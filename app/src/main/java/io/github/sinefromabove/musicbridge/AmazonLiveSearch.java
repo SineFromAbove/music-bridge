@@ -24,6 +24,10 @@ final class AmazonLiveSearch {
     }
 
     static Track lookup(LiveRecording request) throws IOException {
+        return lookup(request, null);
+    }
+
+    static Track lookup(LiveRecording request, String excludedAsin) throws IOException {
         String query = URLEncoder.encode(request.title + " " + request.artist + " live", "UTF-8");
         HttpURLConnection connection = (HttpURLConnection) new URL(
             "https://www.amazon.it/s?k=" + query + "&i=digital-music").openConnection();
@@ -44,17 +48,19 @@ final class AmazonLiveSearch {
                     if (Thread.currentThread().isInterrupted()) throw new IOException("Cancelled");
                     size += count;
                     if (size >= nextCheck) {
-                        Track found = select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)));
+                        Track found = select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)), excludedAsin);
                         if (found != null && found.song.title.toLowerCase(java.util.Locale.ROOT).contains("amazon music original")) return found;
                         nextCheck = size * 2;
                     }
                 }
-                return select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)));
+                return select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)), excludedAsin);
             }
         } finally { connection.disconnect(); }
     }
 
-    static Track select(LiveRecording request, Document page) {
+    static Track select(LiveRecording request, Document page) { return select(request, page, null); }
+
+    static Track select(LiveRecording request, Document page, String excludedAsin) {
         Track first = null;
         for (Element card : page.select("[data-component-type=s-search-result]")) {
             Element heading = card.selectFirst("h2[aria-label], h2 span");
@@ -68,7 +74,7 @@ final class AmazonLiveSearch {
                 if (!request.matches(title.substring(0, edition.start()), edition.group(1), credit.text())) continue;
                 String href = card.selectFirst("a[href*=trackAsin]").attr("href");
                 Matcher id = TRACK_ASIN.matcher(href);
-                if (!id.find()) continue;
+                if (!id.find() || id.group(1).equals(excludedAsin)) continue;
                 SearchRequest song = SearchRequest.from(null, title, credit.text());
                 if (song == null) continue;
                 Track match = new Track(song, id.group(1));

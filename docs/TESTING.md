@@ -1,5 +1,13 @@
 # Testing and evidence
 
+## Cached live ID failure (1.0.0-rc.7)
+
+On the locked test phone, Gemini received prerecorded Italian voice requests through the Android Auto Desktop Head Unit. A local fault-injection build seeded an ineffective media ID and made the first search start the studio recording. The service log showed a media-ID submission, eviction after missing confirmation, then one URI submission for a verified Amazon live track. The Amazon session reported the live edition playing for Eagles, Emma and Imagine Dragons.
+
+A second test kept the preceding song in place and seeded an ineffective ID. Starting from *Voyage voyage* by Desireless, the request for *Hotel California live degli Eagles* recovered to *Hotel California (Live) [1999 Remaster]* by Eagles. The same test for Emma recovered to *L’Amore Non Mi Basta – Live @ Roma 2026 (Amazon Music Original)*. The signed distribution APK contains neither the injected ID nor the altered first search.
+
+With an empty bridge cache, a separate test requested *Sally live di Vasco Rossi*. Amazon.it returned track ASIN `B082RJX6LD` for *Live Europe Indoor '09*. The Amazon session selected it but stayed paused even after a play command. Since the request allowed any live edition, the bridge excluded that ASIN, matched *Sally (LIVE SANSIRO 2024)* by the same artist, and sent its track ASIN `B0DXZGSZTZ`. The session then reported that recording playing in two consecutive samples with the phone locked.
+
 ## Live recovery on a locked phone (1.0.0-rc.6)
 
 The Android Auto Desktop Head Unit played prerecorded Italian speech into Gemini on the connected phone. The observer checked the Android keyguard and sampled the Amazon Music media session. Success required a change from the preceding recording and two consecutive samples with the expected live title, artist and `PLAYING` state.

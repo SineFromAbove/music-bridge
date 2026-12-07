@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.7 — retry after an ineffective live media ID
+
+- When a cached Amazon media ID fails to start the requested live recording, evict it and try the verified live track ASIN once. A later request or a pause from the bridge cancels outstanding recovery.
+- Continue recovery when Gemini leaves the preceding song paused. Keep waiting while the expected track is loading and its buffer advances, up to the request deadline.
+- If Amazon selects the verified live track but leaves it paused, request playback once. For a request allowing any live version, try one other matching track if the first stays paused.
+
 ## 1.0.0-rc.6 — live recording recovery
 
 - Check the title, artist and playback state reported by Amazon Music after submitting a request. Keep Android Auto in the connecting state while waiting for the requested recording.
