@@ -1,5 +1,21 @@
 # Testing and evidence
 
+## Live recovery on a locked phone (1.0.0-rc.6)
+
+The Android Auto Desktop Head Unit played prerecorded Italian speech into Gemini on the connected phone. The observer checked the Android keyguard and sampled the Amazon Music media session. Success required a change from the preceding recording and two consecutive samples with the expected live title, artist and `PLAYING` state.
+
+To exercise recovery deliberately, a separate local test build replaced only the initial live search with a search for the studio title and artist. Gemini still issued the live request and the bridge retained that live request for verification and ID recovery. The released APK contains the normal first search.
+
+| Artist | Studio recording observed playing | Live recording subsequently observed playing |
+| --- | --- | --- |
+| Eagles | Hotel California (2013 Remaster) | Hotel California (Live) [1999 Remaster] |
+| Emma | L’Amore Non Mi Basta, from *Schiena* | L’Amore Non Mi Basta – Live @ Roma 2026 (Amazon Music Original) |
+| Imagine Dragons | I’m So Sorry, from *Smoke + Mirrors* | I’m So Sorry (Live), from *Smoke + Mirrors Live (Live At The Air Canada Centre)* |
+
+On the normal signed APK, two consecutive rounds started the requested live recordings by Emma, Eagles, Imagine Dragons and Vasco Rossi. The first phrasing for Queen’s *Radio Ga Ga* left the preceding track playing. “Riproduci il brano Radio Ga Ga live dei Queen con Music Bridge” started *Radio Ga Ga (Live Aid)*.
+
+These are playback metadata from one phone and an Italian Amazon account. In-car acoustics and other Amazon regions require separate testing.
+
 ## First request after stopping Amazon Music (0.6.0-beta.1)
 
 The driver reported that the previous beta required manual playback before voice requests would work in the car. A request for *Che Guaio L'Amore* by Seltsam was heard as “Seltz Men”. On the attached OPPO Find X8 Pro, the previous beta also rejected that delivered text; it independently rejected the correct title and artist when Amazon exposed an empty session.

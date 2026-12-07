@@ -63,9 +63,14 @@ final class MusicLink {
                 ids.putIfAbsent(identity(song), id);
             }
             best = MetadataMatcher.rank(query, songs);
-            if (best.score == 1 || (best.song != null && best.score >= .80 && !term.equals(query.terms.get(0)))) break;
+            if (best.score == 1 || firstExactTitle(request, songs) != null
+                || (best.song != null && best.score >= .80 && !term.equals(query.terms.get(0)))) break;
         }
-        if (!convincing(query, best, songs)) return new Track(request.originalForAmazon(), null);
+        if (!convincing(query, best, songs)) {
+            SearchRequest titleMatch = firstExactTitle(request, songs);
+            if (titleMatch == null) return new Track(request.originalForAmazon(), null);
+            best.song = titleMatch;
+        }
         // Locked playback uses the identified fields. Resolving a URL cannot change its destination.
         if (linkKey == null || linkKey.rateLimited()) return new Track(best.song, null);
         String snapshot = linkKey.savedValue();
@@ -120,6 +125,17 @@ final class MusicLink {
             if (best.score - alternative.score < .035) return false;
         }
         return true;
+    }
+
+    // For a title-only request several credited artists may be valid. Preserve the catalogue's
+    // relevance order among exact titles. An explicit artist must always constrain the match.
+    static SearchRequest firstExactTitle(SearchRequest request, List<SearchRequest> songs) {
+        String text = CommandInterpreter.searchText(request.query);
+        if (!request.artist.isEmpty() || request.specificEdition() || CommandInterpreter.spokenPair(text) != null) return null;
+        for (SearchRequest song : songs) {
+            if (SearchRequest.sameTitle(text, song.title)) return song;
+        }
+        return null;
     }
 
     private static String identity(SearchRequest song) {

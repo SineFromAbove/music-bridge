@@ -1,5 +1,7 @@
 plugins { id 'com.android.application' }
 
+def playDistribution = providers.gradleProperty('playDistribution').map { it.toBoolean() }.getOrElse(false)
+
 android {
     namespace 'io.github.sinefromabove.musicbridge'
     compileSdk 36
@@ -7,8 +9,9 @@ android {
         applicationId 'io.github.sinefromabove.musicbridge'
         minSdk 30
         targetSdk 36
-        versionCode 16
-        versionName '1.0.0-rc.3'
+        versionCode playDistribution ? 23 : 22
+        buildConfigField 'String', 'MUSICLINK_PLANS_URL', playDistribution ? '""' : '"https://musiclink.one/pricing"'
+        versionName '1.0.0-rc.6'
         testInstrumentationRunner project.hasProperty('uiChecks')
             ? 'io.github.sinefromabove.musicbridge.UiDeviceChecks'
             : 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'

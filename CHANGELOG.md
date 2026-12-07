@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.6 — live recording recovery
+
+- Check the title, artist and playback state reported by Amazon Music after submitting a request. Keep Android Auto in the connecting state while waiting for the requested recording.
+- If a live request starts a studio recording, retry using a matching Amazon media ID. With Italian app language, the bridge can also obtain a matching Amazon track identifier from public digital music listings and send its track URI to Amazon Music.
+- Report an unconfirmed live recording when recovery fails. A request still needs to reach Music Bridge from Gemini for this recovery to run.
+
 ## 1.0.0-rc.1 — original Amazon searches and personal usage
 
 - Send the original search to Amazon when the Deezer match is absent, weak or ambiguous. Explicit live and Amazon Original requests go directly to Amazon with the edition intact.

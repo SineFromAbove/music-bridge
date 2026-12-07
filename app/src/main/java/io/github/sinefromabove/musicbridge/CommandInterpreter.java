@@ -14,7 +14,7 @@ final class CommandInterpreter {
     // language | play forms | title/artist separators | provider suffixes | polite endings
     static final String[][] GRAMMAR = {
         {"en", "play|put on|please play|can you play|could you play|i want to hear|i would like to listen to|ask Music Bridge to play", "by", "on Music Bridge|using Music Bridge|with Music Bridge|on Amazon Music", "please"},
-        {"it", "riproduci|metti|fammi ascoltare|mi fai ascoltare|mi fai sentire|vorrei sentire|vorrei ascoltare|puoi riprodurre|potresti riprodurre|per favore riproduci|chiedi a Music Bridge di riprodurre", "di", "su Music Bridge|con Music Bridge|su Amazon Music", "per favore|grazie"},
+        {"it", "riproduci|metti|fammi ascoltare|mi fai ascoltare|mi fai sentire|vorrei sentire|vorrei ascoltare|puoi riprodurre|potresti riprodurre|per favore riproduci|chiedi a Music Bridge di riprodurre", "di|degli|delle|della|dello|dei|del", "su Music Bridge|con Music Bridge|su Amazon Music", "per favore|grazie"},
         {"fr", "joue|mets|lance|je veux écouter|peux-tu jouer|demande à Music Bridge de jouer", "de|par", "sur Music Bridge|avec Music Bridge|sur Amazon Music", "s’il te plaît|s'il te plaît"},
         {"de", "spiele|spiel|bitte spiele|ich möchte hören|kannst du spielen|bitte Music Bridge zu spielen", "von", "auf Music Bridge|mit Music Bridge|auf Amazon Music", "bitte"},
         {"es", "reproduce|pon|quiero escuchar|puedes reproducir|pide a Music Bridge que reproduzca", "de|por", "en Music Bridge|con Music Bridge|en Amazon Music", "por favor"},

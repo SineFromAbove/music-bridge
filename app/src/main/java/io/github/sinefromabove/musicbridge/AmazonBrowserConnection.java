@@ -19,7 +19,6 @@ import android.service.media.MediaBrowserService;
 import android.support.v4.media.MediaBrowserCompat;
 import android.support.v4.media.MediaDescriptionCompat;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
@@ -46,6 +45,7 @@ final class AmazonBrowserConnection {
     private SearchRequest request;
     private Bundle searchExtras;
     private boolean finished;
+    private boolean catalogOnly;
     private boolean searchPageAttempted;
     private long idleSearchAllowedAt = Long.MAX_VALUE;
     private int attempt;
@@ -57,6 +57,11 @@ final class AmazonBrowserConnection {
     }
 
     void start(SearchRequest request, Bundle extras) {
+        start(request, extras, false);
+    }
+
+    void start(SearchRequest request, Bundle extras, boolean catalogOnly) {
+        this.catalogOnly = catalogOnly;
         this.request = request;
         searchExtras = extras;
         Intent search = new Intent(MediaBrowserService.SERVICE_INTERFACE).setPackage(PACKAGE);
@@ -68,8 +73,7 @@ final class AmazonBrowserConnection {
             }
         }
         handler.postDelayed(timeout, CONNECTION_TIMEOUT_MS);
-        handler.postDelayed(openSearchPage, SEARCH_PAGE_DELAY_MS);
-        if (services.isEmpty()) { handler.post(openSearchPage); return; }
+        if (!catalogOnly) handler.postDelayed(openSearchPage, SEARCH_PAGE_DELAY_MS);
         connectNext();
     }
 
@@ -88,6 +92,7 @@ final class AmazonBrowserConnection {
         // Even a refused browser bind can launch Amazon and restore its public, notification-authorized session.
         // Keep polling that session until the original request expires.
         if (service == null) {
+            if (catalogOnly) { unavailable(); return; }
             listener.onDiagnostic("In attesa della sessione pubblica dopo la connessione browser");
             handler.post(openSearchPage);
             return;
@@ -120,7 +125,7 @@ final class AmazonBrowserConnection {
     }
 
     void poll(MediaController activeSession) {
-        if (finished) return;
+        if (finished || catalogOnly) return;
         if (readyForSearch(activeSession)) submit(activeSession, null);
         else if (readyForSearch(browserSession)) submit(browserSession, null);
         else if (activeSession != null && SystemClock.elapsedRealtime() >= idleSearchAllowedAt) {
@@ -151,15 +156,13 @@ final class AmazonBrowserConnection {
     }
 
     private void tryNextAfterSearch() {
-        if (!services.isEmpty()) connectNext();
+        if (!services.isEmpty() || catalogOnly) connectNext();
         // Remain bound until the deadline, allowing Amazon to finish publishing a usable session.
     }
 
     static String choosePlayable(SearchRequest search, List<MediaBrowserCompat.MediaItem> items) {
-        if (search.originalSearch || items == null || items.isEmpty()) return null;
-        List<SearchRequest> songs = new ArrayList<>();
-        List<String> ids = new ArrayList<>();
-        String titleOnlyId = null;
+        if (items == null || items.isEmpty()) return null;
+        String id = null, identity = null;
         for (int i = 0; i < Math.min(items.size(), 50); i++) {
             MediaBrowserCompat.MediaItem item = items.get(i);
             if (item == null || !item.isPlayable() || item.getMediaId() == null || item.getMediaId().isEmpty()) continue;
@@ -168,20 +171,12 @@ final class AmazonBrowserConnection {
             Bundle extras = description.getExtras();
             String artist = extras == null ? null : extras.getString(MediaMetadata.METADATA_KEY_ARTIST);
             if (artist == null || artist.isEmpty()) artist = description.getSubtitle() == null ? "" : description.getSubtitle().toString();
-            if (artist.isEmpty() && titleOnlyId == null && SearchRequest.sameTitle(title, search.title.isEmpty() ? search.query : search.title)) {
-                titleOnlyId = item.getMediaId();
-            }
-            SearchRequest candidate = SearchRequest.from(null, title, artist);
-            if (candidate == null) continue;
-            songs.add(candidate);
-            ids.add(item.getMediaId());
+            if (!search.matchesPlayback(title, artist)) continue;
+            String current = MetadataMatcher.key(title) + "|" + MetadataMatcher.key(artist);
+            if (identity != null && !identity.equals(current)) return null;
+            if (id == null) { id = item.getMediaId(); identity = current; }
         }
-        SearchRequest best = MetadataMatcher.rank(new CatalogQuery(search), songs).song;
-        if (best != null) for (int i = 0; i < songs.size(); i++) {
-            SearchRequest song = songs.get(i);
-            if (SearchRequest.sameTitle(song.title, best.title) && song.artist.equals(best.artist)) return ids.get(i);
-        }
-        return titleOnlyId;
+        return id;
     }
 
     private final Runnable nextService = this::connectNext;
@@ -219,7 +214,7 @@ final class AmazonBrowserConnection {
 
     private void onTimeout() {
         if (finished) return;
-        if (readyForSearch(browserSession)) submit(browserSession, null);
+        if (!catalogOnly && readyForSearch(browserSession)) submit(browserSession, null);
         else { listener.onDiagnostic("Nessuna sessione pronta entro il termine"); unavailable(); }
     }
 

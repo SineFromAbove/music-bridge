@@ -247,8 +247,10 @@ public final class MainActivity extends AppCompatActivity {
                 Uri.parse("https://musiclink.one/dashboard/usage"))));
         }
         paragraph(sheet.root, getString(R.string.ml_independent));
-        action(sheet.root, R.string.ml_plans, false, () -> open(new Intent(Intent.ACTION_VIEW,
-            Uri.parse("https://musiclink.one/pricing"))));
+        if (!BuildConfig.MUSICLINK_PLANS_URL.isEmpty()) {
+            action(sheet.root, R.string.ml_plans, false, () -> open(new Intent(Intent.ACTION_VIEW,
+                Uri.parse(BuildConfig.MUSICLINK_PLANS_URL))));
+        }
         action(sheet.root, R.string.ml_dashboard, false, () -> open(new Intent(Intent.ACTION_VIEW,
             Uri.parse("https://musiclink.one/dashboard"))));
         android.widget.EditText field = new android.widget.EditText(this);
@@ -352,7 +354,10 @@ public final class MainActivity extends AppCompatActivity {
     }
     private void acceptSearchIntent(Intent intent) {
         if (intent == null || !MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH.equals(intent.getAction())) return;
-        pendingQuery = intent.getStringExtra(android.app.SearchManager.QUERY);
+        String query = intent.getStringExtra(android.app.SearchManager.QUERY);
+        String title = intent.getStringExtra(MediaStore.EXTRA_MEDIA_TITLE);
+        if ((query == null || query.trim().isEmpty()) && (title == null || title.trim().isEmpty())) return;
+        pendingQuery = query;
         pendingExtras = new Bundle();
         for (String key : new String[]{MediaStore.EXTRA_MEDIA_TITLE, MediaStore.EXTRA_MEDIA_ARTIST, MediaStore.EXTRA_MEDIA_ALBUM}) {
             String value = intent.getStringExtra(key);

@@ -15,7 +15,15 @@ import org.jsoup.nodes.Element;
 final class AmazonLiveSearch {
     private static final Pattern EDITION = Pattern.compile("(?iu)\\s*(?:[-–—]|[\\(\\[])\\s*(live\\b.*)$");
 
-    static SearchRequest lookup(LiveRecording request) throws IOException {
+    private static final Pattern TRACK_ASIN = Pattern.compile("[?&]trackAsin=([A-Z0-9]{10})(?:[&#]|$)");
+
+    static final class Track {
+        final SearchRequest song;
+        final String asin;
+        Track(SearchRequest song, String asin) { this.song = song; this.asin = asin; }
+    }
+
+    static Track lookup(LiveRecording request) throws IOException {
         String query = URLEncoder.encode(request.title + " " + request.artist + " live", "UTF-8");
         HttpURLConnection connection = (HttpURLConnection) new URL(
             "https://www.amazon.it/s?k=" + query + "&i=digital-music").openConnection();
@@ -29,17 +37,25 @@ final class AmazonLiveSearch {
             try (InputStream input = connection.getInputStream()) {
                 byte[] html = new byte[1200000];
                 int size = 0, count;
+                // Results precede recommendations and footer scripts. Stop once a complete matching
+                // Original is present rather than waiting for the slow tail of a streaming page.
+                int nextCheck = 65536;
                 while (size < html.length && (count = input.read(html, size, html.length - size)) != -1) {
                     if (Thread.currentThread().isInterrupted()) throw new IOException("Cancelled");
                     size += count;
+                    if (size >= nextCheck) {
+                        Track found = select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)));
+                        if (found != null && found.song.title.toLowerCase(java.util.Locale.ROOT).contains("amazon music original")) return found;
+                        nextCheck = size * 2;
+                    }
                 }
                 return select(request, Jsoup.parse(new String(html, 0, size, java.nio.charset.StandardCharsets.UTF_8)));
             }
         } finally { connection.disconnect(); }
     }
 
-    static SearchRequest select(LiveRecording request, Document page) {
-        SearchRequest first = null;
+    static Track select(LiveRecording request, Document page) {
+        Track first = null;
         for (Element card : page.select("[data-component-type=s-search-result]")) {
             Element heading = card.selectFirst("h2[aria-label], h2 span");
             if (heading == null || card.selectFirst("a[href*=trackAsin]") == null) continue;
@@ -50,7 +66,12 @@ final class AmazonLiveSearch {
                 Element label = credit.previousElementSibling();
                 if (label == null || !"di".equalsIgnoreCase(label.text().trim())) continue;
                 if (!request.matches(title.substring(0, edition.start()), edition.group(1), credit.text())) continue;
-                SearchRequest match = SearchRequest.from(null, title, credit.text());
+                String href = card.selectFirst("a[href*=trackAsin]").attr("href");
+                Matcher id = TRACK_ASIN.matcher(href);
+                if (!id.find()) continue;
+                SearchRequest song = SearchRequest.from(null, title, credit.text());
+                if (song == null) continue;
+                Track match = new Track(song, id.group(1));
                 if (edition.group(1).toLowerCase(java.util.Locale.ROOT).contains("amazon music original")) return match;
                 if (first == null) first = match;
             }

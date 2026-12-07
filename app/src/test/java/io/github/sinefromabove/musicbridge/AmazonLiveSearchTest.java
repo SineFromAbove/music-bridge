@@ -7,7 +7,15 @@ import static org.junit.Assert.*;
 public class AmazonLiveSearchTest {
     private static String listing(String title, String artist) {
         return "<div data-component-type='s-search-result'><h2><span>" + title + "</span></h2>" +
-            "<div><span>di </span><span>" + artist + "</span></div><a href='?trackAsin=example'>MP3</a></div>";
+            "<div><span>di </span><span>" + artist + "</span></div><a href='?trackAsin=B012345678'>MP3</a></div>";
+    }
+
+    @Test public void preservesNamedLiveEditionDuringIdRecovery() {
+        LiveRecording request = LiveRecording.exactRequest(SearchRequest.from(null, "Test Song (Live at Wembley)", "Example"));
+        String wrong = listing("Test Song (Live in Paris)", "Example") + listing("Test Song (Live at Wembley)", "Another artist");
+        assertNull(AmazonLiveSearch.select(request, Jsoup.parse(wrong)));
+        assertNotNull(AmazonLiveSearch.select(request, Jsoup.parse(wrong + listing("Test Song (Live at Wembley)", "Example"))));
+        assertNull(LiveRecording.exactRequest(SearchRequest.from(null, "Live and Let Die", "Example")));
     }
 
     @Test public void prioritizesOriginalOnlyWhenTitleArtistAndLiveEditionAgree() {
@@ -17,6 +25,9 @@ public class AmazonLiveSearchTest {
         assertNull(AmazonLiveSearch.select(request, Jsoup.parse(misses)));
         String original = "Test Song - Live at the Forum (Amazon Music Original)";
         String result = misses + listing("Test Song (Live at Wembley)", "Example") + listing(original, "Example");
-        assertEquals(original, AmazonLiveSearch.select(request, Jsoup.parse(result)).title);
+        AmazonLiveSearch.Track found = AmazonLiveSearch.select(request, Jsoup.parse(result));
+        assertEquals(original, found.song.title);
+        assertEquals("B012345678", found.asin);
+        assertNull(AmazonLiveSearch.select(request, Jsoup.parse(result.replace("trackAsin=", "albumAsin="))));
     }
 }

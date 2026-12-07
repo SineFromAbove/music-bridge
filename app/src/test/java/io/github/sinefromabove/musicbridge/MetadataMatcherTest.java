@@ -5,6 +5,26 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class MetadataMatcherTest {
+    @Test public void titleOnlyUsesFirstExactTitleButNeverDiscardsRequestedArtist() {
+        java.util.List<SearchRequest> songs = Arrays.asList(song("Blinding Lights (Live)", "Cover"),
+            song("Blinding Lights", "The Weeknd"), song("Blinding Lights", "Cover"));
+        assertEquals("The Weeknd", MusicLink.firstExactTitle(SearchRequest.from("Blinding Lights", "", ""), songs).artist);
+        assertNull(MusicLink.firstExactTitle(SearchRequest.from("Blinding Lights di Cover", "", ""), songs));
+        assertNull(MusicLink.firstExactTitle(SearchRequest.from("Blinding Lights live", "", ""), songs));
+    }
+    @Test public void confirmsOnlyTheRecordingActuallyReported() {
+        SearchRequest song = SearchRequest.from(null, "La solitudine", "Laura Pausini");
+        assertTrue(song.matchesPlayback("La Solitudine", "Laura Pausini"));
+        assertFalse(song.matchesPlayback("La solitudine", "Cover Band"));
+        assertFalse(song.matchesPlayback("La solitudine (Live)", "Laura Pausini"));
+        assertFalse(song.matchesPlayback(null, null));
+        assertTrue(SearchRequest.from("Alors on danse de Stromae", "", "").matchesPlayback("Alors on danse", "Stromae"));
+        assertTrue(SearchRequest.from("Alors on danse de Stromae", "", "").matchesPlayback("Alors on danse (Radio Edit) [Explicit]", "Stromae"));
+        assertFalse(SearchRequest.from("Alors on danse live de Stromae", "", "").matchesPlayback("Alors on danse (Radio Edit)", "Stromae"));
+        assertTrue(SearchRequest.from("Hotel California live degli Eagles", "", "").matchesPlayback("Hotel California (Live On MTV, 1994)", "Eagles"));
+        assertTrue(SearchRequest.from("Blinding Lights", "", "").matchesPlayback("Blinding Lights", "The Weeknd"));
+        assertFalse(SearchRequest.from("I'm So Sorry live Imagine Dragons", "", "").matchesPlayback("Training Season", "Dua Lipa"));
+    }
     private SearchRequest song(String title, String artist) { return SearchRequest.from(null, title, artist); }
     @Test public void skipsRemixesBeforeExactResult() {
         SearchRequest result = MetadataMatcher.select("Bad Romance Lady Gaga", Arrays.asList(
@@ -66,6 +86,15 @@ public class MetadataMatcherTest {
         assertEquals("Seltsam", match.artist);
     }
     @Test public void originalAmazonSearchPreservesEditionAndArtist() {
+        SearchRequest bare = SearchRequest.from("I'm So Sorry live Imagine Dragons", "", "");
+        LiveRecording parsed = LiveRecording.parse(bare);
+        assertNotNull(parsed);
+        assertTrue(parsed.matches("I'm So Sorry", "Live in Vegas", "Imagine Dragons"));
+        assertFalse(parsed.matches("I'm So Sorry", "Studio", "Imagine Dragons"));
+        assertEquals(bare.query, parsed.localSearch().query);
+        assertTrue(parsed.localSearch().originalSearch);
+        assertNull(SearchRequest.from("music", "", ""));
+        assertNotNull(SearchRequest.from("Music", "Music", "Madonna"));
         LiveRecording live = LiveRecording.parse(SearchRequest.from("Riproduci Hotel California live degli Eagles su Music Bridge", "", ""));
         assertNotNull(live);
         assertTrue(live.matches("Hotel California", "(Live On MTV, 1994)", "Eagles"));
