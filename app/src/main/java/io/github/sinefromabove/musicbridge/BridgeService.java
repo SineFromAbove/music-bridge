@@ -75,6 +75,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
     private PowerManager.WakeLock requestWakeLock;
     private boolean foregroundRequest;
+    private boolean requestInProgress;
     private final Runnable requestExpired = () -> { cancelPending(); failure(R.string.error_amazon); };
     private boolean allowCatalogRetry;
     private String pendingCachedId;
@@ -162,6 +163,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
                 record("Ricevuto PLAY senza ricerca");
                 SearchRequest prepared = requests.takePrepared(SystemClock.elapsedRealtime());
                 if (prepared != null) forward(prepared.query, bundle(prepared));
+                else if (requestInProgress) record("PLAY senza titolo ignorato durante la ricerca in corso");
                 else { cancelPending(); failure(R.string.error_request); }
             }
             @Override public void onPause() { if (trustedCaller()) { requests.clearPrepared(); cancelPending(); if (target()) amazon.getTransportControls().pause(); } }
@@ -757,6 +759,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
 
     private void beginRequestWork() {
+        requestInProgress = true;
         requestWakeLock.acquire(60000);
         handler.postDelayed(requestExpired, 58000);
         String channel = "song_requests";
@@ -779,6 +782,7 @@ public final class BridgeService extends MediaBrowserServiceCompat {
     }
 
     private void endRequestWork() {
+        requestInProgress = false;
         handler.removeCallbacks(requestExpired);
         if (foregroundRequest) {
             stopForeground(STOP_FOREGROUND_REMOVE);

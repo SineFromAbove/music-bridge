@@ -36,6 +36,11 @@ public final class BridgeDeviceChecks extends Instrumentation {
         try {
             target = getTargetContext();
             prefs = target.getSharedPreferences("probe", Context.MODE_PRIVATE);
+            if (options != null && "true".equals(options.getString("playDuringSearch"))) {
+                connect();
+                verifyPlayDuringSearch();
+                return;
+            }
             verifyMusicLink();
             verifyGoogleVisibility();
             connect();
@@ -86,6 +91,35 @@ public final class BridgeDeviceChecks extends Instrumentation {
             result.putString("stream", report.toString());
             finish(code, result);
         }
+    }
+
+    private void verifyPlayDuringSearch() {
+        requireLockIfRequested();
+        String query = "L'amore non mi basta live di Emma";
+        long before = forwarded();
+        runOnMainSync(() -> {
+            controller.getTransportControls().playFromSearch(query, null);
+            controller.getTransportControls().play();
+        });
+        long deadline = SystemClock.elapsedRealtime() + 58000;
+        while (SystemClock.elapsedRealtime() < deadline) {
+            String log = prefs.getString("log", "");
+            int start = log.lastIndexOf("Ricevuto PLAY_FROM_SEARCH: query=" + query);
+            String current = start < 0 ? "" : log.substring(start);
+            MediaController player = amazon();
+            MediaMetadata metadata = player == null ? null : player.getMetadata();
+            if (forwarded() > before && current.contains("PLAY senza titolo ignorato durante la ricerca in corso")
+                && current.contains("Riproduzione confermata:") && metadata != null && isPlaying(player)
+                && SearchRequest.sameTitle("Emma", metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
+                && SearchRequest.sameTitle("L'Amore Non Mi Basta - Live @ Roma 2026 (Amazon Music Original)",
+                    metadata.getString(MediaMetadata.METADATA_KEY_TITLE))) {
+                requireLockIfRequested();
+                note("OK: PLAY senza titolo ignorato; Amazon riproduce il live di Emma.");
+                return;
+            }
+            SystemClock.sleep(250);
+        }
+        throw new AssertionError("Manca la conferma del live dopo PLAY_FROM_SEARCH seguito da PLAY");
     }
 
     private static boolean isPlaying(MediaController player) {

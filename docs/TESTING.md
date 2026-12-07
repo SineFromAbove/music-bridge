@@ -1,5 +1,13 @@
 # Testing and evidence
 
+## Empty PLAY during a search (1.0.0-rc.8)
+
+On the signed release APK, a media controller sent a search for Emma immediately followed by a titleless PLAY. The locked phone recorded the ignored PLAY, forwarded the search and reported Emma’s live recording playing in Amazon Music. This regression test exercises the overlap directly.
+
+With the same phone locked, prerecorded Italian speech went through Gemini in the Android Auto Desktop Head Unit. Across five attempts to switch from Vasco Rossi’s *Sally* to Emma, three searches reached Music Bridge. All three started *L’Amore Non Mi Basta - Live @ Roma 2026 (Amazon Music Original)* by Emma, confirmed by Amazon’s media session in consecutive playing samples. During one successful handoff Gemini said “Chiedo alla tua app musicale di riprodurre”.
+
+For the other two attempts the bridge recorded no search for Emma. No intelligible Gemini response explaining the missing handoff was identified. During the closely spaced attempt the simulator output contained music and its screen showed no explanatory text. In one Sally trial Amazon selected the expected track but did not sustain playback in two consecutive samples. These trials used one phone and a simulator.
+
 ## Cached live ID failure (1.0.0-rc.7)
 
 On the locked test phone, Gemini received prerecorded Italian voice requests through the Android Auto Desktop Head Unit. A local fault-injection build seeded an ineffective media ID and made the first search start the studio recording. The service log showed a media-ID submission, eviction after missing confirmation, then one URI submission for a verified Amazon live track. The Amazon session reported the live edition playing for Eagles, Emma and Imagine Dragons.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.8 — keep the active search when Android Auto sends PLAY
+
+- Ignore an unqualified PLAY during an active song request. The search, Amazon handoff and playback verification continue. A prepared search followed by PLAY still starts that search, and an idle PLAY without a prepared item still reports a missing request.
+
 ## 1.0.0-rc.7 — retry after an ineffective live media ID
 
 - When a cached Amazon media ID fails to start the requested live recording, evict it and try the verified live track ASIN once. A later request or a pause from the bridge cancels outstanding recovery.
