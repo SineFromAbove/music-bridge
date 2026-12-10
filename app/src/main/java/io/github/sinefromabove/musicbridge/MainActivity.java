@@ -262,6 +262,7 @@ public final class MainActivity extends AppCompatActivity {
         paragraph(sheet.root, getString(R.string.ml_independent));
         boolean configured = key.configured();
         if (configured) {
+            if (key.rateLimited()) paragraph(sheet.root, getString(R.string.ml_limited));
             action(sheet.root, R.string.ml_account, false, () -> {
                 sheet.dialog.dismiss();
                 musicLinkUsage(key);
@@ -270,7 +271,7 @@ public final class MainActivity extends AppCompatActivity {
             action(sheet.root, R.string.ml_plans, false, () -> open(new Intent(Intent.ACTION_VIEW,
                 Uri.parse(BuildConfig.MUSICLINK_PLANS_URL))));
         }
-        action(sheet.root, configured ? R.string.ml_view_key : R.string.ml_dashboard, false,
+        if (!configured || !key.rateLimited()) action(sheet.root, configured ? R.string.ml_view_key : R.string.ml_dashboard, false,
             () -> open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://musiclink.one/dashboard"))));
 
         com.google.android.material.textfield.TextInputLayout keyInput =
@@ -297,6 +298,8 @@ public final class MainActivity extends AppCompatActivity {
                     key.save(field.getText().toString().trim());
                     sheet.dialog.dismiss();
                     musicLink(key);
+                } catch (IllegalArgumentException invalid) {
+                    keyInput.setError(getString(R.string.ml_invalid_input));
                 } catch (Exception error) { keyInput.setError(getString(R.string.ml_save_error)); }
             });
         }
@@ -345,15 +348,15 @@ public final class MainActivity extends AppCompatActivity {
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_TEXT, report), getString(R.string.share_report)));
             });
+            action(confirm.root, R.string.clear_report, false, () -> {
+                SharedPreferences.Editor cleanup = prefs.edit().clear();
+                for (String key : new String[]{"onlineMetadata", "metadataChoiceMade", "correctStructuredMetadata"}) {
+                    if (prefs.contains(key)) cleanup.putBoolean(key, prefs.getBoolean(key, false));
+                }
+                cleanup.apply();
+                Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show(); confirm.dialog.dismiss(); sheet.dialog.dismiss(); update();
+            });
             action(confirm.root, R.string.cancel, false, confirm.dialog::dismiss); show(confirm);
-        });
-        action(sheet.root, R.string.clear_report, false, () -> {
-            SharedPreferences.Editor cleanup = prefs.edit().clear();
-            for (String key : new String[]{"onlineMetadata", "metadataChoiceMade", "correctStructuredMetadata"}) {
-                if (prefs.contains(key)) cleanup.putBoolean(key, prefs.getBoolean(key, false));
-            }
-            cleanup.apply();
-            Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show(); sheet.dialog.dismiss(); update();
         });
         action(sheet.root, R.string.close, false, sheet.dialog::dismiss); show(sheet);
     }

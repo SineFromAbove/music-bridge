@@ -9,9 +9,9 @@ android {
         applicationId 'io.github.sinefromabove.musicbridge'
         minSdk 30
         targetSdk 36
-        versionCode playDistribution ? 29 : 28
+        versionCode playDistribution ? 31 : 30
         buildConfigField 'String', 'MUSICLINK_PLANS_URL', playDistribution ? '""' : '"https://musiclink.one/pricing"'
-        versionName '1.0.0'
+        versionName '1.0.1'
         testInstrumentationRunner project.hasProperty('uiChecks')
             ? 'io.github.sinefromabove.musicbridge.UiDeviceChecks'
             : 'io.github.sinefromabove.musicbridge.BridgeDeviceChecks'

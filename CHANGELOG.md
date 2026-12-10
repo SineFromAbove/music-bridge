@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — phone interface updates
+
+- Updated Italian Home, permission prompts and Android Auto guidance.
+- Show MusicLink quota warnings directly in key management and identify invalid key formats.
+- Moved local report deletion to the diagnostic report panel.
+
 ## 1.0.0 — first stable release
 
 - Updated phone Home, setup and support screens, with an animated logo and a playback card that opens Amazon Music.

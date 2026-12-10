@@ -19,4 +19,5 @@
     <string name="ml_independent">Music Bridge è indipendente da MusicLink e non è affiliata al servizio. MusicLink gestisce piani e pagamenti.</string>
     <string name="ml_plans">Vedi i piani o fai l’upgrade su MusicLink</string>
     <string name="ml_view_key">Visualizza la tua chiave API</string>
+    <string name="ml_invalid_input">Chiave non riconosciuta.</string>
 </resources>
