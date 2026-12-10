@@ -14,7 +14,3 @@ keystore.properties
 .env*
 captures/
 .DS_Store
-
-# Local Ember typography for device builds
-/app/src/release/res/font/ember_modern_*
-/app/src/release/res/values/ember_preview.xml
