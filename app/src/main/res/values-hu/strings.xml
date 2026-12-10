@@ -62,4 +62,5 @@
     <string name="error_request">Még nem érkezett kérés. Játszd le a Poker Face című számot Lady Gaga előadásában a Music Bridge alkalmazásban.</string>
     <string name="error_amazon">Az Amazon Music nem válaszol. Parkolás után ellenőrizd az Amazon Music-bejelentkezést és a Music Bridge engedélyét, majd próbáld újra.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">API-kulcs megtekintése</string>
 </resources>

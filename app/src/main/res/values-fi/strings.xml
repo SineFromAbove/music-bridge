@@ -62,4 +62,5 @@
     <string name="error_request">Pyyntöjä ei ole vielä vastaanotettu. Soita Poker Face esittäjältä Lady Gaga Music Bridgellä.</string>
     <string name="error_amazon">Amazon Music ei vastaa. Tarkista auton ollessa pysäköitynä, että olet kirjautunut Amazon Musiciin ja antanut Music Bridgelle luvan. Yritä uudelleen.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Näytä API-avaimesi</string>
 </resources>

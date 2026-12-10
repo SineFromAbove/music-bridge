@@ -20,4 +20,5 @@
     <string name="ml_account">View account usage and limit</string>
     <string name="ml_independent">Music Bridge is independent of MusicLink. Plans and billing are managed by MusicLink.</string>
     <string name="ml_plans">View plans or upgrade on MusicLink</string>
+    <string name="ml_view_key">View your API key</string>
 </resources>

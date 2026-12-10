@@ -1,14 +1,14 @@
 # Music Bridge
 
-Nella 1.0.0-rc.1 Amazon riceve la richiesta originale quando Deezer non trova una corrispondenza convincente o quando chiedi una versione live o Amazon Original. Se MusicLink raggiunge un limite, la ricerca prosegue su Amazon con tempi e risultati variabili. Nelle impostazioni trovi il conteggio mensile locale (UTC) della chiave, la dashboard con il limite effettivo e il collegamento ai piani. Music Bridge è indipendente da MusicLink.
+Music Bridge 1.0.0 è la prima versione stabile. Puoi installare l’APK firmato sopra la RC mantenendo la configurazione.
 
-Dalla versione 0.7.0-beta.1 puoi attivare MusicLink da **Impostazioni → Collega MusicLink**. Crea una chiave personale nella [dashboard MusicLink](https://musiclink.one/dashboard) e salvala sul telefono. Deezer identifica la registrazione e MusicLink cerca il brano su Amazon Music. Se manca il link, Amazon Music cerca automaticamente il titolo e l'artista identificati. A telefono bloccato, Music Bridge invia titolo e artista ad Amazon Music appena Deezer identifica il brano. Questa ricerca non consuma la quota MusicLink. Rimuovendo la chiave ripristini la ricerca standard. Il manutentore prova regolarmente le release in auto. La RC firmata è preparata per la prossima prova a telefono bloccato.
+MusicLink è facoltativo e usa la tua chiave personale. Da **Impostazioni → Gestisci chiave MusicLink** puoi consultare il contatore mensile del telefono, aprire la dashboard o rimuovere la chiave. Quando la quota si esaurisce, la ricerca prosegue su Amazon. Per le richieste live e Amazon Original il ponte conserva le parole originali.
 
-[English](README.md) · [Scarica APK beta](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
+[English](README.md) · [Scarica l’APK firmato](https://github.com/SineFromAbove/music-bridge/releases/latest) · [Privacy](PRIVACY.md)
 
 App Android gratuita e open source che riceve le richieste da Android Auto, identifica il brano quando possibile e si collega ad Amazon Music per riprodurlo.
 
-**È una soluzione sperimentale.** Gemini deve inviare il comando a Music Bridge: può rifiutare l'app prima ancora che il ponte riceva qualcosa. Il progetto non modifica le app supportate da Gemini e non garantisce la registrazione scelta da Amazon.
+**Compatibilità dei comandi vocali.** Gemini deve inviare il comando a Music Bridge: può rifiutare l'app prima ancora che il ponte riceva qualcosa. Il progetto non modifica le app supportate da Gemini e non garantisce la registrazione scelta da Amazon.
 
 ## Prova verificata
 

@@ -62,4 +62,5 @@
     <string name="error_request">Запитів ще не отримано. Увімкни Poker Face від Lady Gaga у Music Bridge.</string>
     <string name="error_amazon">Amazon Music не відповідає. На стоянці перевір вхід до Amazon Music і дозвіл для Music Bridge та спробуй ще раз.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Переглянути ключ API</string>
 </resources>

@@ -62,4 +62,5 @@
     <string name="error_request">Все още няма получена заявка. Пусни Poker Face от Lady Gaga в Music Bridge.</string>
     <string name="error_amazon">Amazon Music не отговаря. След като паркираш, провери дали си влязъл в Amazon Music и дали Music Bridge има разрешение, и опитай отново.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Виж своя API ключ</string>
 </resources>

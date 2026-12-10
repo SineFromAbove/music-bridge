@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 — first stable release
+
+- Updated phone Home, setup and support screens, with an animated logo and a playback card that opens Amazon Music.
+- Simplified MusicLink setup and key management. Account usage includes the local monthly request counter and quota recovery.
+- Includes the RC.8 voice request and live recording recovery changes. The public APK uses Android system fonts.
+
+
 ## 1.0.0-rc.8 — keep the active search when Android Auto sends PLAY
 
 - Ignore an unqualified PLAY during an active song request. The search, Amazon handoff and playback verification continue. A prepared search followed by PLAY still starts that search, and an idle PLAY without a prepared item still reports a missing request.

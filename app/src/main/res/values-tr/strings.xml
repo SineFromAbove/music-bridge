@@ -62,4 +62,5 @@
     <string name="error_request">Henüz istek alınmadı. Music Bridge ile Lady Gaga Poker Face çal.</string>
     <string name="error_amazon">Amazon Music yanıt vermedi. Park ettikten sonra Amazon Music oturumunu ve Music Bridge iznini kontrol edip yeniden dene.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">API anahtarını görüntüle</string>
 </resources>

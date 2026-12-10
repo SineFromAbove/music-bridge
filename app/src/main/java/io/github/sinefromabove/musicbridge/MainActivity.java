@@ -1,8 +1,6 @@
 package io.github.sinefromabove.musicbridge;
 
 import android.app.NotificationManager;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -40,6 +38,7 @@ public final class MainActivity extends AppCompatActivity {
     private TextView status, setupTitle, description, trackTitle, trackArtist;
     private MaterialButton primary, skip;
     private View nowCard;
+    private PlaybackBarsView playbackBars;
     private SetupState.Step displayedStep;
     private boolean displayedMetadata;
     private MediaBrowserCompat browser;
@@ -54,8 +53,9 @@ public final class MainActivity extends AppCompatActivity {
         super.onCreate(saved);
         prefs = getSharedPreferences("probe", MODE_PRIVATE);
         setContentView(R.layout.activity_main);
-        View scroll = findViewById(R.id.main_scroll);
-        scroll.setOnApplyWindowInsetsListener((view, insets) -> {
+        configureIndependenceNote(findViewById(R.id.home_independence_note));
+        View viewport = findViewById(R.id.home_viewport);
+        viewport.setOnApplyWindowInsetsListener((view, insets) -> {
             android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets;
         });
@@ -65,14 +65,15 @@ public final class MainActivity extends AppCompatActivity {
         primary = findViewById(R.id.primary_action);
         skip = findViewById(R.id.skip_action);
         nowCard = findViewById(R.id.now_card);
+        nowCard.setOnClickListener(view -> {
+            Intent launch = getPackageManager().getLaunchIntentForPackage(AMAZON);
+            if (launch != null) open(launch);
+            else Toast.makeText(this, R.string.no_activity, Toast.LENGTH_LONG).show();
+        });
+        playbackBars = findViewById(R.id.playback_bars);
         trackTitle = findViewById(R.id.track_title);
         trackArtist = findViewById(R.id.track_artist);
         findViewById(R.id.settings_button).setOnClickListener(view -> settings());
-        findViewById(R.id.copy_button).setOnClickListener(view -> {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), getString(R.string.voice_phrase)));
-            Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
-        });
         skip.setOnClickListener(view -> {
             prefs.edit().putBoolean("metadataChoiceMade", true)
                 .putBoolean("correctStructuredMetadata", false).apply();
@@ -120,12 +121,17 @@ public final class MainActivity extends AppCompatActivity {
         }
         MediaMetadata song = amazon == null ? null : amazon.getMetadata();
         String title = song == null ? null : song.getString(MediaMetadata.METADATA_KEY_TITLE);
-        if (title == null || title.trim().isEmpty()) { nowCard.setVisibility(View.GONE); return; }
+        if (title == null || title.trim().isEmpty()) {
+            playbackBars.setPlaying(false);
+            nowCard.setVisibility(View.GONE);
+            return;
+        }
         nowCard.setVisibility(View.VISIBLE);
         setTextIfChanged(trackTitle, title);
         String artist = song.getString(MediaMetadata.METADATA_KEY_ARTIST);
         PlaybackState playback = amazon.getPlaybackState();
         int state = playback == null ? PlaybackState.STATE_NONE : playback.getState();
+        playbackBars.setPlaying(state == PlaybackState.STATE_PLAYING);
         String stateLabel = getString(state == PlaybackState.STATE_PLAYING ? R.string.now_playing :
             state == PlaybackState.STATE_PAUSED ? R.string.now_paused : R.string.now_other);
         setTextIfChanged(trackArtist, (artist == null || artist.trim().isEmpty() ? "" : artist + " · ") + stateLabel);
@@ -196,12 +202,20 @@ public final class MainActivity extends AppCompatActivity {
         Sheet sheet = sheet(R.string.settings_title);
         paragraph(sheet.root, getString(R.string.settings_caption, BuildConfig.VERSION_NAME));
         MaterialSwitch recognition = new MaterialSwitch(this);
+        recognition.setTextAppearance(R.style.Bridge_Strong);
         recognition.setText(R.string.metadata_setting);
         recognition.setTextColor(getColor(R.color.bridge_text));
-        recognition.setTextSize(16); recognition.setMinHeight(dp(64));
+        recognition.setTextSize(16); recognition.setMinHeight(dp(48));
+        recognition.setSwitchPadding(dp(12));
         recognition.setChecked(prefs.getBoolean("onlineMetadata", false));
-        sheet.root.addView(recognition, matchWrap());
-        paragraph(sheet.root, getString(R.string.metadata_setting_body));
+        LinearLayout.LayoutParams switchParams = matchWrap();
+        switchParams.topMargin = dp(12);
+        sheet.root.addView(recognition, switchParams);
+        TextView detail = new TextView(this);
+        detail.setTextAppearance(R.style.Bridge_Body);
+        detail.setText(R.string.metadata_setting_body);
+        detail.setPadding(0, 0, dp(64), dp(12));
+        sheet.root.addView(detail, matchWrap());
         MaterialButton upgrade = action(sheet.root, R.string.metadata_upgrade, false, () -> {
             sheet.dialog.dismiss();
             explainMetadata(null);
@@ -222,61 +236,96 @@ public final class MainActivity extends AppCompatActivity {
             sheet.dialog.dismiss();
             musicLink(key);
         });
-        action(sheet.root, R.string.quick_help, false, () -> { sheet.dialog.dismiss(); help(); });
         action(sheet.root, R.string.privacy_project, false, () -> open(new Intent(Intent.ACTION_VIEW,
             Uri.parse("https://github.com/SineFromAbove/music-bridge/blob/main/PRIVACY.md"))));
         action(sheet.root, R.string.support_action, false, () -> { sheet.dialog.dismiss(); support(); });
         action(sheet.root, R.string.close, true, sheet.dialog::dismiss);
+        sheet.root.addView(new android.widget.Space(this), new LinearLayout.LayoutParams(1, 0, 1));
+        TextView footer = new TextView(this);
+        configureIndependenceNote(footer);
+        footer.setPadding(dp(16), dp(24), dp(16), 0);
+        sheet.root.addView(footer, matchWrap());
         show(sheet);
+    }
+
+    private void configureIndependenceNote(TextView footer) {
+        footer.setTextAppearance(R.style.Bridge_Body);
+        footer.setText(R.string.independence_note);
+        footer.setTextSize(11);
+        footer.setGravity(Gravity.CENTER);
+        footer.setLineSpacing(0f, 1f);
     }
     private void musicLink(PersonalKey key) {
         Sheet sheet = sheet(R.string.ml_title);
         sheet.dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         paragraph(sheet.root, getString(R.string.ml_consent));
-        if (key.configured()) {
-            paragraph(sheet.root, getString(R.string.ml_usage, key.requestsThisMonth()));
-            if (key.rateLimited()) {
-                paragraph(sheet.root, getString(R.string.ml_limited));
-                action(sheet.root, R.string.ml_recheck, false, () -> {
-                    key.retryAfterUpgrade();
-                    sheet.dialog.dismiss();
-                    musicLink(key);
-                });
-            }
-            action(sheet.root, R.string.ml_account, false, () -> open(new Intent(Intent.ACTION_VIEW,
-                Uri.parse("https://musiclink.one/dashboard/usage"))));
-        }
         paragraph(sheet.root, getString(R.string.ml_independent));
-        if (!BuildConfig.MUSICLINK_PLANS_URL.isEmpty()) {
+        boolean configured = key.configured();
+        if (configured) {
+            action(sheet.root, R.string.ml_account, false, () -> {
+                sheet.dialog.dismiss();
+                musicLinkUsage(key);
+            });
+        } else if (!BuildConfig.MUSICLINK_PLANS_URL.isEmpty()) {
             action(sheet.root, R.string.ml_plans, false, () -> open(new Intent(Intent.ACTION_VIEW,
                 Uri.parse(BuildConfig.MUSICLINK_PLANS_URL))));
         }
-        action(sheet.root, R.string.ml_dashboard, false, () -> open(new Intent(Intent.ACTION_VIEW,
-            Uri.parse("https://musiclink.one/dashboard"))));
-        android.widget.EditText field = new android.widget.EditText(this);
-        field.setSingleLine(true);
-        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        field.setSaveEnabled(false);
-        field.setHint(R.string.ml_key);
-        sheet.root.addView(field, matchWrap());
-        action(sheet.root, R.string.ml_save, true, () -> {
-            try {
-                key.save(field.getText().toString().trim());
+        action(sheet.root, configured ? R.string.ml_view_key : R.string.ml_dashboard, false,
+            () -> open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://musiclink.one/dashboard"))));
+
+        com.google.android.material.textfield.TextInputLayout keyInput =
+            (com.google.android.material.textfield.TextInputLayout) getLayoutInflater()
+                .inflate(R.layout.musiclink_key_input, sheet.root, false);
+        android.widget.EditText field = keyInput.getEditText();
+        sheet.root.addView(keyInput);
+        if (configured) {
+            keyInput.setHintEnabled(false);
+            field.setKeyListener(null);
+            field.setFocusable(false);
+            field.setClickable(false);
+            field.setLongClickable(false);
+            field.setTransformationMethod(null);
+            field.setText(R.string.ml_saved);
+            action(sheet.root, R.string.ml_remove, true, () -> {
+                key.remove();
                 sheet.dialog.dismiss();
-                Toast.makeText(this, R.string.ml_saved, Toast.LENGTH_SHORT).show();
-            } catch (Exception error) { field.setError(getString(R.string.ml_save_error)); }
-        });
-        if (key.configured()) action(sheet.root, R.string.ml_remove, false, () -> {
-            key.remove();
-            sheet.dialog.dismiss();
-            settings();
-        });
-        action(sheet.root, R.string.ml_credit, false, () -> open(new Intent(Intent.ACTION_VIEW,
-            Uri.parse("https://musiclink.one/"))));
+                musicLink(key);
+            });
+        } else {
+            action(sheet.root, R.string.ml_save, true, () -> {
+                try {
+                    key.save(field.getText().toString().trim());
+                    sheet.dialog.dismiss();
+                    musicLink(key);
+                } catch (Exception error) { keyInput.setError(getString(R.string.ml_save_error)); }
+            });
+        }
         action(sheet.root, R.string.cancel, false, sheet.dialog::dismiss);
         show(sheet);
     }
+
+    private void musicLinkUsage(PersonalKey key) {
+        Sheet sheet = sheet(R.string.ml_account);
+        detailCard(sheet.root, getString(R.string.ml_usage, key.requestsThisMonth()));
+        if (key.rateLimited()) {
+            paragraph(sheet.root, getString(R.string.ml_limited));
+            action(sheet.root, R.string.ml_recheck, false, () -> {
+                key.retryAfterUpgrade();
+                sheet.dialog.dismiss();
+                musicLinkUsage(key);
+            });
+        }
+        action(sheet.root, R.string.ml_account, true, () -> open(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://musiclink.one/dashboard/usage"))));
+        action(sheet.root, R.string.ml_credit, false, () -> open(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://musiclink.one/"))));
+        action(sheet.root, R.string.close, false, () -> {
+            sheet.dialog.dismiss();
+            musicLink(key);
+        });
+        show(sheet);
+    }
+
 
     private void help() {
         Sheet sheet = sheet(R.string.quick_help);
@@ -286,7 +335,7 @@ public final class MainActivity extends AppCompatActivity {
     private void support() {
         Sheet sheet = sheet(R.string.support_title);
         paragraph(sheet.root, getString(R.string.support_body));
-        paragraph(sheet.root, prefs.getString("bridgeStatus", getString(R.string.no_request)));
+        detailCard(sheet.root, prefs.getString("bridgeStatus", getString(R.string.no_request)));
         action(sheet.root, R.string.share_report, true, () -> {
             Sheet confirm = sheet(R.string.share_report);
             paragraph(confirm.root, getString(R.string.report_warning));
@@ -318,10 +367,15 @@ public final class MainActivity extends AppCompatActivity {
         ScrollView scroll = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(28), dp(24), dp(28), dp(36));
+        root.setPadding(dp(24), dp(24), dp(24), dp(28));
+        if (title == R.string.settings_title) {
+            scroll.setFillViewport(true);
+            root.setMinimumHeight(dp(636));
+        }
         scroll.addView(root); dialog.setContentView(scroll);
         TextView heading = new TextView(this);
         heading.setTextAppearance(R.style.Bridge_Headline); heading.setText(title);
+        heading.setAllCaps(true);
         root.addView(heading, matchWrap());
         return new Sheet(dialog, root);
     }
@@ -335,10 +389,31 @@ public final class MainActivity extends AppCompatActivity {
         view.setText(text); view.setPadding(0, dp(16), 0, dp(8));
         root.addView(view, matchWrap());
     }
+    private void detailCard(LinearLayout root, String text) {
+        TextView view = new TextView(this);
+        view.setTextAppearance(R.style.Bridge_Body);
+        view.setBackgroundResource(R.drawable.sheet_detail_background);
+        view.setTextColor(getColor(R.color.bridge_text));
+        view.setPadding(dp(16), dp(16), dp(16), dp(16));
+        view.setText(text);
+        LinearLayout.LayoutParams params = matchWrap();
+        params.topMargin = dp(8);
+        root.addView(view, params);
+    }
+
     private MaterialButton action(LinearLayout root, int text, boolean filled, Runnable run) {
         MaterialButton button = new MaterialButton(this, null, filled ?
             com.google.android.material.R.attr.materialButtonStyle : androidx.appcompat.R.attr.borderlessButtonStyle);
-        button.setText(text); button.setAllCaps(false); button.setMinHeight(dp(filled ? 60 : 48));
+        button.setTextAppearance(R.style.Bridge_Strong);
+        button.setText(text);
+        button.setAllCaps(filled);
+        button.setMinHeight(dp(filled ? 60 : 48));
+        button.setTextColor(getColor(filled ? R.color.bridge_on_primary : R.color.bridge_primary));
+        if (filled) {
+            button.setCornerRadius(dp(30));
+            button.setInsetTop(0);
+            button.setInsetBottom(0);
+        }
         button.setGravity(Gravity.CENTER); button.setOnClickListener(view -> run.run());
         LinearLayout.LayoutParams params = matchWrap(); params.topMargin = dp(8);
         root.addView(button, params);

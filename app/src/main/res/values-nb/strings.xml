@@ -62,4 +62,5 @@
     <string name="error_request">Ingen forespørsel mottatt ennå. Spill Poker Face av Lady Gaga på Music Bridge.</string>
     <string name="error_amazon">Amazon Music svarer ikke. Når bilen er parkert, sjekk at du er logget inn i Amazon Music og at Music Bridge har tillatelse. Prøv igjen.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Vis API-nøkkelen din</string>
 </resources>

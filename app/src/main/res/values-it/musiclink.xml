@@ -3,7 +3,7 @@
     <string name="ml_manage">Gestisci chiave MusicLink</string>
     <string name="ml_consent">Deezer riceve la ricerca del brano. MusicLink riceve il codice della registrazione e la tua chiave personale per trovare la traccia su Amazon Music. Salvando attivi la ricerca con la tua quota. Rimuovi la chiave per tornare alla ricerca standard.</string>
     <string name="ml_dashboard">Ottieni la tua chiave API</string>
-    <string name="ml_key">Chiave API personale</string>
+    <string name="ml_key">Inserisci la chiave API personale</string>
     <string name="ml_save">Salva chiave</string>
     <string name="ml_saved">Chiave salvata</string>
     <string name="ml_save_error">Controlla la chiave e riprova a salvarla.</string>
@@ -18,4 +18,5 @@
     <string name="ml_account">Vedi utilizzo e limite del tuo account</string>
     <string name="ml_independent">Music Bridge è indipendente da MusicLink e non è affiliata al servizio. MusicLink gestisce piani e pagamenti.</string>
     <string name="ml_plans">Vedi i piani o fai l’upgrade su MusicLink</string>
+    <string name="ml_view_key">Visualizza la tua chiave API</string>
 </resources>

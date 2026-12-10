@@ -3,10 +3,10 @@
     <string name="access_label">Music Bridge · accesso alla musica</string>
     <string name="car_help">Chiedi un brano a Gemini</string>
     <string name="car_subtitle">Riproduci titolo di artista su Music Bridge</string>
-    <string name="settings_title">Poche cose. Tutto qui.</string>
+    <string name="settings_title">Impostazioni</string>
     <string name="settings_action">Impostazioni e aiuto</string>
-    <string name="hero_title">La tua musica.\nAnche in auto.</string>
-    <string name="hero_subtitle">Un collegamento più semplice tra la tua voce e Amazon Music.</string>
+    <string name="hero_title">La tua musica,\nanche in auto.</string>
+    <string name="hero_subtitle">Un collegamento più semplice tra la tua voce, Android Auto e Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Da configurare</string>
     <string name="status_ready">Pronto per i comandi vocali</string>
@@ -31,7 +31,7 @@
     <string name="metadata_setting">Riconoscimento automatico dei brani</string>
     <string name="metadata_setting_body">Usa il catalogo pubblico di Apple per cercare corrispondenze con la richiesta vocale.</string>
     <string name="ready_title">Sul telefono è tutto pronto.</string>
-    <string name="ready_body">In Android Auto, chiedi a Gemini di riprodurre un brano con Music Bridge. Al primo comando, Music Bridge prova a collegarsi ad Amazon Music.</string>
+    <string name="ready_body">In Android Auto, chiedi a Gemini\ndi riprodurre un brano con Music Bridge.</string>
     <string name="ready_limited">In Android Auto, chiedi un brano con Music Bridge. Con il riconoscimento online disattivato, Amazon Music cerca usando le parole capite da Gemini.</string>
     <string name="ready_action">Come usarlo in auto</string>
     <string name="voice_label">PROVA A DIRE</string>
@@ -62,4 +62,5 @@
     <string name="error_request">Non è arrivata una richiesta valida. Specifica titolo e artista. Nessun brano predefinito avviato.</string>
     <string name="error_amazon">Amazon Music non ha risposto. Da fermo, controlla di aver effettuato l’accesso ad Amazon Music e autorizzato Music Bridge, poi riprova.</string>
     <string name="request_amazon">Richiesta ad Amazon Music</string>
+    <string name="independence_note">Music Bridge è un progetto indipendente, senza affiliazione con Amazon, Amazon Music, Apple, Deezer o MusicLink.</string>
 </resources>

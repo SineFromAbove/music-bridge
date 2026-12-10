@@ -62,4 +62,5 @@
     <string name="error_request">Ühtegi päringut pole veel saabunud. Mängi Poker Face esitajalt Lady Gaga Music Bridge’is.</string>
     <string name="error_amazon">Amazon Music ei vasta. Kui auto on pargitud, kontrolli Amazon Musicusse sisselogimist ja Music Bridge’i luba ning proovi uuesti.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Vaata oma API-võtit</string>
 </resources>

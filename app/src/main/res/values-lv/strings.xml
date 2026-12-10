@@ -62,4 +62,5 @@
     <string name="error_request">Vēl nav saņemts pieprasījums. Atskaņo Poker Face izpilda Lady Gaga ar Music Bridge.</string>
     <string name="error_amazon">Amazon Music neatbild. Kad auto ir novietots stāvvietā, pārbaudi pieteikšanos Amazon Music un Music Bridge atļauju un mēģini vēlreiz.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Skatīt savu API atslēgu</string>
 </resources>

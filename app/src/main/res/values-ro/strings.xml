@@ -62,4 +62,5 @@
     <string name="error_request">Nicio cerere primită încă. Cere Music Bridge să redea Poker Face de Lady Gaga.</string>
     <string name="error_amazon">Amazon Music nu răspunde. Cu mașina oprită, verifică autentificarea în Amazon Music și permisiunea Music Bridge, apoi încearcă din nou.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Vezi cheia ta API</string>
 </resources>

@@ -62,4 +62,5 @@
     <string name="error_request">Zatiaľ neprišla žiadna požiadavka. Prehraj Poker Face od Lady Gaga cez Music Bridge.</string>
     <string name="error_amazon">Amazon Music neodpovedá. Po zastavení skontroluj prihlásenie v Amazon Music a povolenie Music Bridge a skús to znova.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Zobraziť kľúč API</string>
 </resources>

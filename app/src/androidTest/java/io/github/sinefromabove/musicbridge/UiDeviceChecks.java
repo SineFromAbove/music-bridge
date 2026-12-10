@@ -39,8 +39,8 @@ public final class UiDeviceChecks extends Instrumentation {
                 View root = activity.getWindow().getDecorView();
                 check(activity.findViewById(R.id.primary_action) instanceof MaterialButton, "Material primary action missing");
                 check(count(root, EditText.class) == 0, "Developer search fields leaked into home");
-                ScrollView scroll = activity.findViewById(R.id.main_scroll);
-                capture(scroll.getChildAt(0), "home.png");
+                HomeViewport viewport = activity.findViewById(R.id.home_viewport);
+                capture(viewport, "home.png");
                 Drawable icon = activity.getPackageManager().getApplicationIcon(activity.getApplicationInfo());
                 Bitmap bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
                 icon.setBounds(0, 0, 512, 512); icon.draw(new Canvas(bitmap)); save(bitmap, "icon.png");

@@ -62,4 +62,5 @@
     <string name="error_request">Nog geen opdracht ontvangen. Speel Poker Face van Lady Gaga op Music Bridge.</string>
     <string name="error_amazon">Amazon Music reageert niet. Controleer bij stilstand of je bent aangemeld bij Amazon Music en Music Bridge toestemming heeft. Probeer het opnieuw.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Je API-sleutel bekijken</string>
 </resources>

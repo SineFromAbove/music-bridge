@@ -62,4 +62,5 @@
     <string name="error_request">Zahteva še ni bila prejeta. Predvajaj Poker Face od Lady Gaga prek Music Bridge.</string>
     <string name="error_amazon">Amazon Music se ne odziva. Ko parkiraš, preveri prijavo v Amazon Music in dovoljenje za Music Bridge ter poskusi znova.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Prikaži ključ API</string>
 </resources>

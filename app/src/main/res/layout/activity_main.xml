@@ -1,65 +1,68 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<io.github.sinefromabove.musicbridge.HomeViewport xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main_scroll" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true" android:clipToPadding="false">
+    android:id="@+id/home_viewport" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="24dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical">
-            <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_launcher_monochrome" app:tint="@color/bridge_primary" android:importantForAccessibility="no" />
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:layout_marginStart="10dp" android:text="@string/app_name" android:textSize="21sp" android:fontFamily="sans-serif-medium" android:textColor="@color/bridge_text" />
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="24dp" android:paddingBottom="16dp">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:layout_marginHorizontal="48dp" android:gravity="center">
+                <ImageView android:layout_width="56dp" android:layout_height="56dp" android:scaleX="1.55" android:scaleY="1.55"
+                    android:src="@drawable/ic_launcher_monochrome" app:tint="@color/bridge_primary" android:importantForAccessibility="no" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp"
+                    android:text="@string/home_wordmark" android:textSize="28sp"
+                    android:fontFamily="?attr/bridgeBoldFont" app:fontFamily="?attr/bridgeBoldFont"
+                    android:textFontWeight="700" android:textColor="@color/bridge_text" />
+            </LinearLayout>
             <com.google.android.material.button.MaterialButton android:id="@+id/settings_button"
-                style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+                style="@style/Widget.Material3Expressive.Button.IconButton.Tonal" android:layout_gravity="end|center_vertical"
                 android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="@string/settings_action"
                 app:icon="@drawable/ic_settings" app:iconTint="@color/bridge_text" />
-        </LinearLayout>
+        </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-            android:layout_marginTop="24dp" android:background="@drawable/hero_background" android:padding="24dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hero_route"
-                android:textSize="11sp" android:letterSpacing="0.08" android:textColor="@color/bridge_primary" android:fontFamily="sans-serif-medium" />
-            <io.github.sinefromabove.musicbridge.BridgeArtworkView android:layout_width="match_parent" android:layout_height="132dp"
-                android:layout_marginTop="8dp" android:importantForAccessibility="no" />
+            android:minHeight="284dp" android:gravity="center" android:layout_marginTop="24dp"
+            android:background="@drawable/hero_background" android:paddingHorizontal="24dp" android:paddingTop="28dp" android:paddingBottom="24dp">
+            <io.github.sinefromabove.musicbridge.BridgeArtworkView android:layout_width="match_parent" android:layout_height="108dp"
+                android:importantForAccessibility="no" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hero_title"
-                android:textAppearance="@style/Bridge.Headline" android:textSize="34sp" android:lineSpacingExtra="0dp" />
+                android:textAppearance="@style/Bridge.Headline" android:gravity="center" android:layout_marginTop="16dp" android:textSize="32sp" android:includeFontPadding="false" android:lineSpacingExtra="0dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hero_subtitle"
-                android:layout_marginTop="10dp" android:textAppearance="@style/Bridge.Body" />
+                android:gravity="center" android:layout_marginTop="14dp" android:textAppearance="@style/Bridge.Body" />
         </LinearLayout>
         <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" app:cardCornerRadius="28dp" app:cardBackgroundColor="@color/bridge_surface"
+            android:layout_marginTop="24dp" app:cardCornerRadius="28dp" app:cardBackgroundColor="@color/bridge_surface"
             app:strokeWidth="0dp" app:cardElevation="0dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-                <TextView android:id="@+id/connection_status" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:background="@drawable/status_background" android:textColor="@color/bridge_primary" android:textSize="12sp"
-                    android:fontFamily="sans-serif-medium" android:accessibilityLiveRegion="polite" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+                <TextView android:id="@+id/connection_status" style="@style/Bridge.StatusBadge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
                 <TextView android:id="@+id/setup_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp" android:textAppearance="@style/Bridge.Headline" android:textSize="24sp" />
+                    android:layout_marginTop="18dp" android:textAppearance="@style/Bridge.Headline" android:gravity="center" android:textSize="22sp" />
                 <TextView android:id="@+id/setup_description" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp" android:textAppearance="@style/Bridge.Body" />
+                    android:gravity="center" android:layout_marginTop="14dp" android:textAppearance="@style/Bridge.Body" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/primary_action" style="@style/Bridge.PrimaryButton"
-                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="true" android:layout_marginTop="24dp"
                     app:icon="@drawable/ic_arrow" app:iconGravity="textEnd" app:iconPadding="12dp" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/skip_action" style="@style/Bridge.TextButton"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/metadata_skip" android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <LinearLayout android:id="@+id/now_card" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:padding="20dp" android:orientation="horizontal" android:gravity="center_vertical"
-            android:background="@drawable/status_background" android:visibility="gone">
-            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_wave" android:importantForAccessibility="no" />
-            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="16dp">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/now_label" android:textSize="11sp" android:letterSpacing="0.1" android:textColor="@color/bridge_muted" />
-                <TextView android:id="@+id/track_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/bridge_text" android:textSize="17sp" android:fontFamily="sans-serif-medium" />
-                <TextView android:id="@+id/track_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textAppearance="@style/Bridge.Body" />
+            android:focusable="true" android:foreground="?attr/selectableItemBackground" android:clipToOutline="true"
+            android:layout_marginTop="16dp" android:padding="20dp" android:orientation="vertical"
+            android:background="@drawable/sheet_detail_background" android:visibility="gone">
+            <TextView style="@style/Bridge.StatusBadge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:text="@string/now_label" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <io.github.sinefromabove.musicbridge.PlaybackBarsView android:id="@+id/playback_bars" android:layout_width="36dp" android:layout_height="36dp" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="16dp">
+                    <TextView android:id="@+id/track_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/bridge_text" android:textSize="17sp" android:textAppearance="@style/Bridge.Strong" />
+                    <TextView android:id="@+id/track_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textAppearance="@style/Bridge.Body" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp" android:layout_marginTop="26dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/voice_label" android:textSize="11sp" android:letterSpacing="0.15" android:textColor="@color/bridge_primary" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/voice_phrase" android:textSize="22sp" android:textColor="@color/bridge_text" android:fontFamily="sans-serif-medium" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/voice_note" android:textAppearance="@style/Bridge.Body" android:textSize="12sp" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/copy_button" style="@style/Bridge.TextButton"
-                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/copy_phrase" />
-        </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
-            android:text="@string/beta_note" android:textColor="@color/bridge_muted" android:textSize="12sp" android:gravity="center" />
+        <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+        <android.widget.TextView android:id="@+id/home_independence_note" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp" android:paddingHorizontal="14dp" />
     </LinearLayout>
-</ScrollView>
+</io.github.sinefromabove.musicbridge.HomeViewport>

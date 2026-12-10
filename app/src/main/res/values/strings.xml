@@ -4,10 +4,10 @@
     <string name="access_label">Music Bridge · media session access</string>
     <string name="car_help">Ask Gemini for a song</string>
     <string name="car_subtitle">Ask Music Bridge to play a title by an artist</string>
-    <string name="settings_title">A few things. That’s all.</string>
+    <string name="settings_title">Settings</string>
     <string name="settings_action">Settings and help</string>
-    <string name="hero_title">Your music.\nYour way there.</string>
-    <string name="hero_subtitle">A simpler connection between your voice and Amazon Music.</string>
+    <string name="hero_title">Your music,\neven in the car.</string>
+    <string name="hero_subtitle">A simpler connection between your voice, Android Auto and Amazon Music.</string>
     <string name="hero_route">AMAZON MUSIC  /  ANDROID AUTO</string>
     <string name="status_setup">Let’s get connected</string>
     <string name="status_ready">Ready for voice requests</string>
@@ -32,7 +32,7 @@
     <string name="metadata_setting">Automatic song recognition</string>
     <string name="metadata_setting_body">Use Apple’s public catalogue to find likely matches for a voice request.</string>
     <string name="ready_title">All set on your phone.</string>
-    <string name="ready_body">In Android Auto, ask Gemini to play a song through Music Bridge. The first request will try to connect to Amazon Music.</string>
+    <string name="ready_body">In Android Auto, ask Gemini to play a song with Music Bridge.</string>
     <string name="ready_limited">Ask for a song through Music Bridge in Android Auto. With online recognition off, Amazon Music searches using the words Gemini heard.</string>
     <string name="ready_action">How to use it in the car</string>
     <string name="voice_label">TRY SAYING</string>
@@ -63,4 +63,6 @@
     <string name="error_request">No valid song request received. Specify a title and artist. No default song was started.</string>
     <string name="error_amazon">Amazon Music did not respond. When parked, check that you are signed in and have granted Music Bridge access, then try again.</string>
     <string name="request_amazon">Request to Amazon Music</string>
+    <string name="independence_note">Music Bridge is an independent project with no affiliation with Amazon, Amazon Music, Apple, Deezer or MusicLink.</string>
+    <string name="home_wordmark" translatable="false">music bridge</string>
 </resources>

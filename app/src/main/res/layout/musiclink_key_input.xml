@@ -1,0 +1,14 @@
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="16dp" android:hint="@string/ml_key"
+    android:importantForAutofill="noExcludeDescendants"
+    app:boxCornerRadiusTopStart="20dp" app:boxCornerRadiusTopEnd="20dp"
+    app:boxCornerRadiusBottomStart="20dp" app:boxCornerRadiusBottomEnd="20dp">
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:singleLine="true" android:inputType="textPassword"
+        android:importantForAutofill="no" android:saveEnabled="false"
+        android:fontFamily="?attr/bridgeBodyFont" android:textColor="@color/bridge_text" />
+</com.google.android.material.textfield.TextInputLayout>

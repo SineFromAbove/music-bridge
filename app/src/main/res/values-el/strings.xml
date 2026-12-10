@@ -62,4 +62,5 @@
     <string name="error_request">Δεν έχει ληφθεί αίτημα. Παίξε Poker Face από Lady Gaga στο Music Bridge.</string>
     <string name="error_amazon">Το Amazon Music δεν απαντά. Όταν σταματήσεις, έλεγξε τη σύνδεση του λογαριασμού στο Amazon Music και την άδεια του Music Bridge και δοκίμασε ξανά.</string>
     <string name="request_amazon">Amazon Music</string>
+    <string name="ml_view_key">Προβολή κλειδιού API</string>
 </resources>

@@ -1,14 +1,14 @@
 # Music Bridge
 
-In 1.0.0-rc.1, missing or uncertain Deezer matches and explicit live or Amazon Original requests go to Amazon with the original wording. When MusicLink reports a limit, the app continues with Amazon search. Results and timing can vary. Settings shows the number of requests sent by this phone with the current key this UTC month, plus official account usage and upgrade links. Music Bridge is independent of MusicLink.
+Music Bridge 1.0.0 is the first stable release. The signed APK updates existing RC installations directly.
 
-Experimental personal MusicLink lookup is available in 0.7.0-beta.1 under **Settings → Connect MusicLink**. Create a key in the [MusicLink dashboard](https://musiclink.one/dashboard) and save it on the phone. Deezer identifies the recording, then MusicLink finds its Amazon Music track. If the link is missing, Amazon Music automatically searches for the identified title and artist. While the phone is locked, Music Bridge sends the identified title and artist straight to Amazon Music without using your MusicLink quota. Removing the key restores standard search. The maintainer tests releases in the car. The signed RC is prepared for the next locked-phone trial.
+Optional MusicLink lookup uses your personal API key. Under **Settings → Manage MusicLink key**, you can check this phone’s monthly request count, open the account dashboard or remove the key. If the quota runs out, the app continues with Amazon search. Explicit live and Amazon Original requests preserve the original wording.
 
-[Italiano](README.it.md) · [Download the beta APK](https://github.com/SineFromAbove/music-bridge/releases) · [Privacy](PRIVACY.md)
+[Italiano](README.it.md) · [Download the signed APK](https://github.com/SineFromAbove/music-bridge/releases/latest) · [Privacy](PRIVACY.md)
 
 A free, open-source Android app that takes song requests from Android Auto, identifies the track when possible and connects to Amazon Music to start playback.
 
-**Experimental workaround.** Gemini must actually send the request to Music Bridge. It can refuse unsupported music apps before this app receives anything. This project cannot change Gemini's supported-app list or guarantee the selected Amazon recording.
+**Voice command compatibility.** Gemini must actually send the request to Music Bridge. It can refuse unsupported music apps before this app receives anything. This project cannot change Gemini's supported-app list or guarantee the selected Amazon recording.
 
 ## What worked
 
