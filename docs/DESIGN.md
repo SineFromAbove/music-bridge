@@ -2,7 +2,7 @@
 
 The phone interface uses Material Components for Android 1.14.0 with the real `Theme.Material3Expressive.Dark.NoActionBar` theme, expressive Material buttons, cards, switches and bottom sheets. This retains the Java media bridge while replacing the diagnostic phone UI.
 
-Reference: [Start building with Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive). The design uses a single expressive hero, distinct surface tones, emphasized typography, generous touch targets and short state transitions that respect disabled system animations. Content scrolls and uses scalable text; no fixed-height text containers.
+Reference: [Start building with Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive). The design uses a single expressive hero, distinct surface tones, generous touch targets and short state transitions that respect disabled system animations. Content scrolls and uses scalable text; no fixed-height text containers.
 
 The user-supplied Amazon Music APK was inspected read-only for visual reference. Its resource table declares `cyan_accent` #25D1DA, `vivace_blue_light` #6AE8EE, `background_dark_blue` #090B0F and `cyan_charcoal` #14191A. These informed the turquoise/navy palette. No Amazon code, artwork or packaged assets are redistributed. Static resource declarations do not establish every runtime screen colour. The ARM64 and density splits were unnecessary for this colour reference.
 
